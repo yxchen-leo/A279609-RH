@@ -6,7 +6,7 @@ Does the integer part of the Lagarias difference ever decrease along the colossa
 
 ## The result
 
-Let $H_n$ be the $n$th harmonic number and $\sigma(n)$ the sum of the positive divisors of $n$. Write
+For each positive integer $n$, define the harmonic number $H_n = \sum_{k=1}^{n} 1/k$. Let $\sigma(n)$ be the sum of the positive divisors of $n$. Write
 
 $$
 D(n)=H_n+e^{H_n}\log H_n-\sigma(n),\qquad F(n)=\lfloor D(n)\rfloor.
@@ -45,7 +45,7 @@ From the repository root, use Python 3.10 or later with the standard library.
 python -I verification/check.py
 ```
 
-This checks file digests, compares the program in Appendix A with [verify.py](verification/verify.py), and checks all 6,663 prime multipliers against the Lean data. It also regenerates [Extended.lean](lean/Extended.lean) in a temporary directory. The extension adds 857 transitions, making 7,520 in total from 2, to reach the analytic threshold $\log n\ge 74\,500$. The Lean kernel checks the integer witnesses.
+This checks file digests, compares the program in Appendix A with [verify.py](verification/verify.py), and checks all 6,663 prime multipliers against the Lean data. It also regenerates [Extended.lean](lean/Extended.lean) in a temporary directory. The extension adds 857 transitions, making 7,520 in total from 2, to reach the analytic threshold $`\log n \ge 74\,500`$. The Lean kernel checks the integer witnesses.
 
 ## Check the proof in Lean
 

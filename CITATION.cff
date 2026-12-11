@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint when using these results."
+title: "A279609-RH: Lean proofs and verification programs"
+type: software
+authors:
+  - family-names: "Chen"
+    given-names: "Yanxi"
+repository-code: "https://github.com/yxchen-leo/A279609-RH"
+keywords:
+  - "OEIS A279609"
+  - "Riemann hypothesis"
+  - "colossally abundant numbers"
+  - "Lean 4"
+preferred-citation:
+  type: unpublished
+  authors:
+    - family-names: "Chen"
+      given-names: "Yanxi"
+  title: "The Riemann hypothesis and the Lagarias difference on colossally abundant numbers"
+  year: 2026
+  month: 12
+  url: "https://github.com/yxchen-leo/A279609-RH/blob/main/paper/A279609.pdf"

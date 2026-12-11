@@ -1,0 +1,10 @@
+# Preserve the exact bytes named in the two SHA256SUMS files.
+lean/** -text
+paper/** -text
+*.pdf binary
+*.md text eol=lf
+*.cff text eol=lf
+verification/*.py text eol=lf
+verification/*.txt text eol=lf
+.gitattributes text eol=lf
+.gitignore text eol=lf

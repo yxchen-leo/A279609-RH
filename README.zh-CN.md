@@ -2,9 +2,9 @@
 
 **Chen Yanxi** · [英文论文](paper/A279609.pdf) · [Lean 主定理](lean/Equivalence.lean) · [核验记录](lean/Verification.txt) · [English](README.md)
 
-[OEIS A279609](https://oeis.org/A279609) 按从小到大的顺序取所有 colossally abundant numbers（下称 CA 数），计算调和数表达式与约数和的差，再向下取整。这里以英文论文的定义为准。整数 $n>1$ 是 CA 数，当且仅当存在 $\varepsilon>0$，使得 $\sigma(n)/n^{1+\varepsilon}$ 在所有大于 1 的整数中取得最大值。若有并列，全部计入。
+[OEIS A279609](https://oeis.org/A279609) 按从小到大的顺序取所有 colossally abundant numbers（下称 CA 数），计算调和数表达式与约数和的差，再向下取整。这里以英文论文的定义为准。整数 $n>1$ 是 CA 数，当且仅当存在 $\varepsilon>0$ 使得 $\sigma(n)/n^{1+\varepsilon}$ 在所有大于 1 的整数中取得最大值。若有并列，全部计入。
 
-令 $H_n$ 为第 $n$ 个调和数，$\sigma(n)$ 为正约数之和，并记
+用 $H_n$ 表示第 $n$ 个调和数，用 $\sigma(n)$ 表示 $n$ 的所有正约数之和。定义
 
 $$
 D(n)=H_n+e^{H_n}\log H_n-\sigma(n),\qquad F(n)=\lfloor D(n)\rfloor.
@@ -13,9 +13,9 @@ $$
 **定理 1 证明以下四个命题等价。**
 
 1. 黎曼猜想成立。
-2. 在按大小排列的 CA 数上，$F$ 单调不减。
-3. 在同一序列上，$F$ 从某一项起单调不减。
-4. 在全部 CA 数上，$D$ 有下界。
+2. 函数 $F$ 在从小到大排列的 CA 数上单调不减。
+3. 函数 $F$ 在同一序列上从某一项起单调不减。
+4. 函数 $D$ 在全部 CA 数上有下界。
 
 等价性本身没有确定黎曼猜想的真值。反方向的证明只需第 4 条。它先将 CA 数上的估计推广到所有充分大的整数，再利用黎曼猜想不成立时的振荡结论推出矛盾。
 

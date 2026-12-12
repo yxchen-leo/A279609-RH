@@ -1,5 +1,9 @@
-import Startup
-import Numbers
+module
+
+public import Startup
+public import Numbers
+
+@[expose] public section
 
 /-! # A certificate for the strict Lagarias inequality up to 5040 -/
 namespace A279609Small

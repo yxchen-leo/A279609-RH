@@ -52,6 +52,12 @@ $$
 
 这里 $`\gamma`$ 是欧拉常数。证明先比较实数差值的增量，再取整得到单调性。[式（12）的 Lean 证明](lean/Growth.lean)
 
+## Palomar 形式化证明
+
+[独立题面](lean/Challenge.lean) 只导入 Mathlib，列出定理 1 的三个等价条件。题面保留的唯一待证位置供 Comparator 对照使用。[证明入口](lean/Solution.lean) 导入论文的 Lean 证明，利用取整公式将数列的两种写法对应起来。证明不导入题面。
+
+本次适配使用 Lean 4.35.0。原论文第 8 节记录的是 [Lean 4.33.1 版本](https://github.com/yxchen-leo/A279609-RH/tree/73d4a7aa3ce18e2d4f246a3053d3c1aeaf73880f)。适配范围和复现方法见[迁移说明](lean/PORTING.md)。
+
 ## 如何核验
 
 在仓库根目录运行以下命令，需要 Python 3.10 或更高版本。
@@ -66,4 +72,4 @@ python -I verification/check.py
 
 Lean 分 14 块核算前三个乘积之后的数值表，两项最小裕量均出现在最后一步。引理 10 的证明还使用了独立的严格增长证书。Python 程序、堆实现和 SHA-256 哈希由复现脚本另行核对，未对程序本身作形式化验证。
 
-论文采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 许可。投稿时尚未经过人工数学核查。论文写作和证明开发使用了 OpenAI Codex，来源及署名见 [NOTICE](NOTICE.md)。
+Lean 证明代码采用 [Apache-2.0](LICENSE) 许可。论文采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 许可。投稿时尚未经过人工数学核查。论文写作和证明开发使用了 OpenAI Codex，来源及署名见 [NOTICE](NOTICE.md)。

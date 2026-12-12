@@ -1,4 +1,8 @@
-import Reverse
+module
+
+public import Reverse
+
+@[expose] public section
 
 /-!
 # Proposition 5. Large negative values on colossally abundant numbers

@@ -1,4 +1,8 @@
-import ReverseCore
+module
+
+public import ReverseCore
+
+@[expose] public section
 
 /-!
 # Exhaustion of the CA numbers in a certified interval

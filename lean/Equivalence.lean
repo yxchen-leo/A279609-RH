@@ -1,7 +1,11 @@
-import Oscillation
-import ForwardCore
-import Extended
-import Robin1984.Equivalence.LargeHeightRobin
+module
+
+public import Oscillation
+public import ForwardCore
+public import Extended
+public import Robin1984.Equivalence.LargeHeightRobin
+
+@[expose] public section
 
 /-!
 # The Riemann hypothesis and OEIS A279609

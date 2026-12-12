@@ -1,4 +1,8 @@
-import A279609
+module
+
+public import A279609
+
+@[expose] public section
 
 /-! # The count of primes in the initial heap -/
 namespace A279609Sieve

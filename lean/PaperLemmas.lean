@@ -1,4 +1,8 @@
-import ReverseEndpoints
+module
+
+public import ReverseEndpoints
+
+@[expose] public section
 
 /-!
 # Statements in the coordinates of the paper

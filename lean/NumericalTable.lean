@@ -1,4 +1,8 @@
-import A279609
+module
+
+public import A279609
+
+@[expose] public section
 
 /-!
 # The integer enclosures in the numerical table

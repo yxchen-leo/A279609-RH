@@ -1,11 +1,15 @@
-import Equivalence
-import Background
-import Analytic
-import Details
-import SupportPath
-import Rounding
-import PrimeCount
-import NumericalTable
+module
+
+public import Equivalence
+public import Background
+public import Analytic
+public import Details
+public import SupportPath
+public import Rounding
+public import PrimeCount
+public import NumericalTable
+
+@[expose] public section
 
 /-!
 # The proof in the order of the manuscript

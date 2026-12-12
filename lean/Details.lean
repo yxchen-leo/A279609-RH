@@ -1,5 +1,9 @@
-import PaperLemmas
-import Intervals
+module
+
+public import PaperLemmas
+public import Intervals
+
+@[expose] public section
 
 /-! # Supporting calculations for Sections 3 to 5 -/
 namespace A279609Details

@@ -20,8 +20,11 @@ def check_files():
     for folder in [LEAN, ROOT / "paper"]:
         for entry in (folder / "SHA256SUMS").read_text(encoding="utf-8").splitlines():
             digest, name = entry.split("  ", 1)
-            require(Path(name).name == name, "unexpected path in manifest")
-            actual = sha256((folder / name).read_bytes()).hexdigest()
+            target = (folder / name).resolve(strict=True)
+            require(not Path(name).is_absolute() and ".." not in Path(name).parts
+                    and target.is_relative_to(folder.resolve()) and target.is_file(),
+                    "unexpected path in manifest")
+            actual = sha256(target.read_bytes()).hexdigest()
             require(actual == digest, f"checksum mismatch for {name}")
     print("Lean and manuscript file checksums agree.")
 

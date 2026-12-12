@@ -1,4 +1,8 @@
-import Intervals
+module
+
+public import Intervals
+
+@[expose] public section
 
 /-! # Soundness of directed rounding and of the two comparison tests -/
 namespace A279609Rounding

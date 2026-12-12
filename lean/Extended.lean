@@ -1,4 +1,8 @@
-import A279609
+module
+
+public import A279609
+
+@[expose] public section
 
 /-!
 An independent extension of the finite check to meet the analytic height

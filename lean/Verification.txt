@@ -1,84 +1,73 @@
+Lean 4.35.0 · A279609 · local build
+
+The entry point is A279609Registry.criteria (Solution.lean).
+Lean eb6cafb7290e8bd5f2937522d8d804f58f02bafc
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+
+Each module was elaborated from source with the pinned Mathlib cache.
+The local build used lean -j1 -o with the project module path and set
+Elab.async=false for the 29 manuscript modules. Diagnostics are omitted
+below. The Challenge is a separate specification with an intentional hole.
+These local axiom reports do not establish the result of Palomar's checks.
+
+The previous Lean 4.33.1 audit and per-module replay remain available at
+https://github.com/yxchen-leo/A279609-RH/blob/73d4a7aa3ce18e2d4f246a3053d3c1aeaf73880f/lean/Verification.txt
+
 == A279609 ==
-def OMA.S_oeis_a279609.Monotonicity : Prop :=
-∀ (m n : ℕ),
-  OMA.S_oeis_a279609.IsCA m → OMA.S_oeis_a279609.IsCA n → m < n → OMA.S_oeis_a279609.F m ≤ OMA.S_oeis_a279609.F n
-A279609FromRobin.monotone
-  (robin_inequality :
-    ∀ (n : ℕ),
-      5040 < n →
-        ↑((ArithmeticFunction.sigma 1) n) < Real.exp Real.eulerMascheroniConstant * ↑n * Real.log (Real.log ↑n)) :
-  OMA.S_oeis_a279609.Monotonicity
 'A279609Replay.h1' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CA279609.supportBound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A279609.smoothBound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A279609FromRobin.monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
-
-== ReverseCore ==
-
-== ReverseBound ==
 
 == ReverseEndpoints ==
 'A279609Converse.bounded_of_eventual_monotonicity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A279609Converse.bound_on_all_integers' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 == Reverse ==
-A279609Converse.rh_of_monotonicity (h : OMA.S_oeis_a279609.Monotonicity) : RiemannHypothesis
 'A279609Converse.rh_of_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A279609Converse.rh_of_boundedBelow' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A279609Converse.rh_of_eventuallyNondecreasing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A279609Converse.rh_of_monotonicity' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 == Oscillation ==
-A279609Converse.proposition5 (hNotRH : ¬RiemannHypothesis) :
-  ∃ b β,
-    0 < b ∧
-      0 < β ∧
-        β < 1 / 2 ∧
-          {n |
-              OMA.S_oeis_a279609.IsCA n ∧
-                A279609Converse.D n < -b * ↑n * Real.log (Real.log ↑n) / Real.log ↑n ^ β}.Infinite
 'A279609Converse.proposition5' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 == Extended ==
 'A279609Extended.steps' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 == Growth ==
-A279609Growth.equation12 (robin : OMA.R_oeis_a279609_R1.H3) {m n : ℕ} (hm : OMA.S_oeis_a279609.IsCA m)
-  (hn : OMA.S_oeis_a279609.IsCA n) (hmn : m < n) (hadj : ∀ (k : ℕ), m < k → k < n → ¬OMA.S_oeis_a279609.IsCA k)
-  (hm100 : 100 ≤ Real.log ↑m) (hn65536 : 65536 ≤ Real.log ↑n) :
-  Real.exp Real.eulerMascheroniConstant * (↑n - ↑m) / (100 * Real.log ↑n) < A279609Converse.D n - A279609Converse.D m
 'A279609Growth.equation12' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 == ForwardCore ==
 'A279609Forward.monotonicity' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 == Equivalence ==
-def RiemannHypothesis : Prop :=
+@[expose] def RiemannHypothesis : Prop :=
 ∀ (s : ℂ), riemannZeta s = 0 → (¬∃ n, s = -2 * (↑n + 1)) → s ≠ 1 → s.re = 1 / 2
-def OMA.S_oeis_a279609.IsCA : ℕ → Prop :=
+@[expose] def OMA.S_oeis_a279609.IsCA : ℕ → Prop :=
 fun m =>
   1 < m ∧
     ∃ ε,
       0 < ε ∧
         ∀ (k : ℕ),
           1 < k → ↑((ArithmeticFunction.sigma 1) k) / ↑k ^ (1 + ε) ≤ ↑((ArithmeticFunction.sigma 1) m) / ↑m ^ (1 + ε)
-def OMA.S_oeis_a279609.F : ℕ → ℤ :=
+@[expose] def OMA.S_oeis_a279609.F : ℕ → ℤ :=
 fun k => ⌊↑(harmonic k) + Real.exp ↑(harmonic k) * Real.log ↑(harmonic k)⌋ - ↑((ArithmeticFunction.sigma 1) k)
-def OMA.S_oeis_a279609.Monotonicity : Prop :=
+@[expose] def OMA.S_oeis_a279609.Monotonicity : Prop :=
 ∀ (m n : ℕ),
   OMA.S_oeis_a279609.IsCA m → OMA.S_oeis_a279609.IsCA n → m < n → OMA.S_oeis_a279609.F m ≤ OMA.S_oeis_a279609.F n
-def A279609Converse.EventuallyNondecreasing : Prop :=
+@[expose] def A279609Converse.EventuallyNondecreasing : Prop :=
 ∃ N,
   ∀ (m n : ℕ),
     N ≤ m →
       OMA.S_oeis_a279609.IsCA m → OMA.S_oeis_a279609.IsCA n → m < n → OMA.S_oeis_a279609.F m ≤ OMA.S_oeis_a279609.F n
-def A279609Converse.B : ℕ → ℝ :=
+@[expose] def A279609Converse.B : ℕ → ℝ :=
 fun n => ↑(harmonic n) + Real.exp ↑(harmonic n) * Real.log ↑(harmonic n)
-def A279609Converse.D : ℕ → ℝ :=
+@[expose] def A279609Converse.D : ℕ → ℝ :=
 fun n => A279609Converse.B n - ↑((ArithmeticFunction.sigma 1) n)
-def A279609Converse.BoundedBelow : Prop :=
+@[expose] def A279609Converse.BoundedBelow : Prop :=
 ∃ L, ∀ (n : ℕ), OMA.S_oeis_a279609.IsCA n → L ≤ A279609Converse.D n
-def OMA.R_oeis_a279609_R1.H3 : Prop :=
+@[expose] def OMA.R_oeis_a279609_R1.H3 : Prop :=
 ∀ (n : ℕ),
   5040 < n → ↑((ArithmeticFunction.sigma 1) n) / ↑n ≤ Real.exp Real.eulerMascheroniConstant * Real.log (Real.log ↑n)
 A279609Converse.proposition5 (hNotRH : ¬RiemannHypothesis) :
@@ -112,13 +101,9 @@ A279609Equivalence.main :
 'A279609PaperReview.lemma4' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A279609PaperReview.corollary7' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A279609PaperReview.lemma8' depends on axioms: [propext, Classical.choice, Quot.sound]
-Robin1984.caLogObjective_eq_actualExponentEvents_eventPacketReducedWeight {eps : ℝ} {n : ℕ} (hn : n ≠ 0) :
-  Robin1984.caLogObjective eps n = Robin1984.eventPacketReducedWeight eps (Robin1984.actualExponentEvents n)
 'Robin1984.caLogObjective_eq_actualExponentEvents_eventPacketReducedWeight' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-
-== Enumeration ==
 
 == Numbers ==
 'A279609Numbers.endpoint_log' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -541,62 +526,5 @@ A279609Table.terminal :
 A279609Table.all_rows (i : Fin 14) : A279609Table.chunk ↑i = true
 'A279609Table.all_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
 
-== Kernel replay of project modules ==
-Replaying A279609
-OK A279609
-Replaying ReverseCore
-OK ReverseCore
-Replaying ReverseBound
-OK ReverseBound
-Replaying ReverseEndpoints
-OK ReverseEndpoints
-Replaying Reverse
-OK Reverse
-Replaying Oscillation
-OK Oscillation
-Replaying Extended
-OK Extended
-Replaying Growth
-OK Growth
-Replaying ForwardCore
-OK ForwardCore
-Replaying Equivalence
-OK Equivalence
-Replaying PaperLemmas
-OK PaperLemmas
-Replaying Enumeration
-OK Enumeration
-Replaying Numbers
-OK Numbers
-Replaying Finite
-OK Finite
-Replaying Startup
-OK Startup
-Replaying Intervals
-OK Intervals
-Replaying Layers
-OK Layers
-Replaying Cutoff
-OK Cutoff
-Replaying RobinRows
-OK RobinRows
-Replaying RobinProof
-OK RobinProof
-Replaying LagariasFinite
-OK LagariasFinite
-Replaying Analytic
-OK Analytic
-Replaying SupportPath
-OK SupportPath
-Replaying Background
-OK Background
-Replaying PrimeCount
-OK PrimeCount
-Replaying Rounding
-OK Rounding
-Replaying Details
-OK Details
-Replaying NumericalTable
-OK NumericalTable
-Replaying Paper
-OK Paper
+== Solution ==
+'A279609Registry.criteria' depends on axioms: [propext, Classical.choice, Quot.sound]

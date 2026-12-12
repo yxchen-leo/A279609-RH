@@ -74,7 +74,11 @@ print('Checking divisibility for all lower cutoffs...')
 for q in range(2,P+1):
     a=next(a for b,a,_,_ in bands[::-1] if b<=q)
     assert n%q**a==0,(q,a)
-src1="""import A279609
+src1="""module
+
+public import A279609
+
+@[expose] public section
 
 /-!
 An independent extension of the finite check to meet the analytic height

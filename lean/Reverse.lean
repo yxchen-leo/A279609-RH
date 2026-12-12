@@ -1,5 +1,9 @@
-import ReverseEndpoints
-import Robin1984.Lagarias.Reverse
+module
+
+public import ReverseEndpoints
+public import Robin1984.Lagarias.Reverse
+
+@[expose] public section
 
 /-!
 # A279609, converse implication

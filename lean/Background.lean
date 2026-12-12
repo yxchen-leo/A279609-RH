@@ -1,5 +1,9 @@
-import RobinProof
-import LagariasFinite
+module
+
+public import RobinProof
+public import LagariasFinite
+
+@[expose] public section
 
 /-! # Background inequalities from Section 2 -/
 namespace A279609Background

@@ -1,0 +1,97 @@
+project:
+  name: The Riemann hypothesis and the Lagarias difference on colossally abundant numbers
+  description: >-
+    We prove that the Riemann hypothesis is equivalent to each of three
+    assertions about the Lagarias difference on the colossally abundant
+    integers. Its integer part, OEIS A279609, is nondecreasing. Its integer
+    part is eventually nondecreasing. The real difference has a uniform lower
+    bound. The criteria include every tied maximizer. The equivalences do
+    not determine the truth of the Riemann hypothesis.
+  authors: ["Chen Yanxi"]
+  responsible_maintainers: ["Chen Yanxi"]
+  license: Apache-2.0
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11M26", "11N37"]
+sources:
+  - type: paper
+    title: The Riemann hypothesis and the Lagarias difference on colossally abundant numbers
+    authors: ["Chen Yanxi"]
+    url: https://hexagonmath.org/2612.01228
+    relationship: formalizes
+    notes: >-
+      Theorem 1 in the manuscript in paper/main.tex. The paper and its
+      formalization were developed together. Section 8 documents the
+      earlier Lean 4.33.1 implementation.
+  - type: other
+    title: OEIS A279609
+    authors: ["Gene Ward Smith"]
+    url: https://oeis.org/A279609
+    relationship: background
+    notes: The sequence and the monotonicity question. See also OEIS A004490.
+  - type: paper
+    title: Grandes valeurs de la fonction somme des diviseurs et hypothèse de Riemann
+    authors: ["Guy Robin"]
+    year: 1984
+    relationship: background
+    notes: Journal de Mathématiques Pures et Appliquées 63, 187–213.
+  - type: paper
+    title: An elementary problem equivalent to the Riemann hypothesis
+    authors: ["Jeffrey C. Lagarias"]
+    year: 2002
+    url: https://doi.org/10.1080/00029890.2002.11919883
+    relationship: background
+  - type: other
+    title: Left to Solve, the statement of OEIS A279609
+    url: https://github.com/lefttosolve2/open-math-agents/pull/124977
+    contributors:
+      - name: rantech-za
+        role: Lean formulation of the question
+    relationship: adapts
+  - type: other
+    title: Left to Solve, reduction of OEIS A279609 and proofs of H1, H2 and H4
+    url: https://github.com/lefttosolve2/open-math-agents/pull/227278
+    relationship: adapts
+    notes: Earlier work in this project, by yxchen-leo.
+  - type: other
+    title: Robin1984
+    authors: ["Jonas Whidden"]
+    url: https://github.com/kimihiro64/Robin1984/tree/5ce18bf3487c68d9353276ef5811057f60d17808
+    relationship: adapts
+    notes: >-
+      The repository includes the parts needed for the large-height Robin bound,
+      finite estimates, maximizers, Lagarias estimates and the Nicolas–Landau argument.
+  - type: other
+    title: PrimeNumberTheoremAnd, the Robin1984 dependency
+    url: https://github.com/kimihiro64/PrimeNumberTheoremAnd/tree/f8f58c749d6cde8a641348fcd5e4702993651cd6
+    relationship: adapts
+    notes: >-
+      The analytic number theory modules used by Robin1984. See the original
+      copyright notices and PORTING.md for changes and attribution.
+automation:
+  methods:
+    - method: agent
+      tool_setup: OpenAI Codex
+      notes: >-
+        Codex developed the mathematical arguments, wrote and tested the Lean
+        and Python code, drafted most of the paper, and migrated the project
+        to Lean 4.35 under the direction of Chen Yanxi.
+review:
+  status: unchecked
+  notes: >-
+    No human mathematical verification or independent peer review has been
+    reported. Machine checks and automated assistance are recorded separately.
+scope: >-
+  The compared conjunction A279609Registry.criteria covers the three
+  equivalences of Theorem 1. The paper's ancillary estimates are supporting
+  results. The comparison does not certify the manuscript, its historical
+  claims or its Python program.
+proof_overview: >-
+  A279609Paper.main combines a finite certificate and a growth estimate
+  under RH with a converse via oscillation. The floor at the step from 6
+  to 12 is unchanged despite a drop in the real gap. Eventual nondecrease
+  implies boundedness below. Failure of RH forces arbitrarily negative
+  real gaps on colossally abundant numbers, contradicting that bound.
+  The registry statement uses the floor of the real gap. The solution uses
+  the integer translation law for the floor to identify it with the OEIS
+  formula. See PORTING.md for the scope of reuse and limitations.

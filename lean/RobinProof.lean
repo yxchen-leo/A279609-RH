@@ -1,9 +1,13 @@
-import Oscillation
-import Finite
-import ForwardCore
-import PaperLemmas
-import RobinRows
-import Startup
+module
+
+public import Oscillation
+public import Finite
+public import ForwardCore
+public import PaperLemmas
+public import RobinRows
+public import Startup
+
+@[expose] public section
 
 /-!
 # The two analytic statements used in Section 3

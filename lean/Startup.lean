@@ -1,5 +1,9 @@
-import A279609
-import Robin1984.Finite.RobinFiniteStartupCATangent7560
+module
+
+public import A279609
+public import Robin1984.Finite.RobinFiniteStartupCATangent7560
+
+@[expose] public section
 
 /-! # Direct factor checks between the last Robin exception and 7560 -/
 namespace A279609Startup
@@ -7,7 +11,7 @@ open A279609Replay
 open ArithmeticFunction (sigma isMultiplicative_sigma)
 
 /-- Proposed valuation. The verifier checks the product and coprimality. -/
-private def copies (p : ℕ) : ℕ → ℕ → ℕ
+def copies (p : ℕ) : ℕ → ℕ → ℕ
   | 0, _ => 0
   | k+1, n => if n % p = 0 then copies p k (n/p) + 1 else 0
 

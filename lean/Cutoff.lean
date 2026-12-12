@@ -1,6 +1,10 @@
-import Finite
-import Enumeration
-import Extended
+module
+
+public import Finite
+public import Enumeration
+public import Extended
+
+@[expose] public section
 
 /-!
 # Exact cutoff and separation

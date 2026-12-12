@@ -17,25 +17,26 @@ A279609Robin.equation4 proves this implication under RH for all n > 5040.
 The equivalences do not decide the truth of RH.
 
 Reproduction
-Use Lean 4.33.1, Git and Lake. The archive contains the source proofs and
+Use Lean 4.35.0, Git and Lake. The archive contains the source proofs and
 a manifest for the pinned dependencies, with no binary Lean artifacts.
 With the project as the working directory run the following commands.
 
   lake exe cache get
-  lake build +Paper:olean
+  lake build +Challenge:olean +Solution:olean
+  lake env lean Solution.lean
   lake env lean Paper.lean
   lake env lean -j1 --run Replay.lean A279609 ReverseCore ReverseBound ReverseEndpoints Reverse Oscillation Extended Growth ForwardCore Equivalence PaperLemmas Enumeration Numbers Finite Startup Intervals Layers Cutoff RobinRows RobinProof LagariasFinite Analytic SupportPath Background PrimeCount Rounding Details NumericalTable Paper
 
 The first command is optional and obtains the Mathlib cache. Building the
 dependencies from scratch may take considerable time. The compilation
-reported here used local checkouts of the pinned sources. The standard
-Lean 4.33.1 LeanChecker replayFromImports routine in Replay.lean takes
+reported here used local checkouts of the pinned sources. The adapted
+LeanChecker replayFromImports routine in Replay.lean takes
 explicit module names in place of the default filesystem discovery.
 It replays the declarations in each of the 29 project modules with
 its imported environment. This is Lean kernel replay and does not constitute
 an independent implementation of the kernel. The dependency audit of each
 final theorem includes its transitive dependencies. See Verification.txt
-for logs and SHA256SUMS for the archive member digests. Replay can also
+for the Lean 4.35.0 build and axiom reports and SHA256SUMS for file digests. Replay can also
 be run in batches with the corresponding subsets of module names.
 NumericalTable.lean checks the full table using kernel reduction and may
 take several minutes. Run one compiler at a time on memory-limited systems.
@@ -106,11 +107,13 @@ infinite set of CA numbers satisfying the strict inequality with b = 1.
 The English preprint has not yet been verified by a human.
 
 Sources and credit
+Chen Yanxi releases the original Lean code under Apache-2.0.
 The statement is by rantech-za and the original reduction and three
 component proofs are credited in A279609.lean.
 https://github.com/lefttosolve2/open-math-agents/pull/124977
 https://github.com/lefttosolve2/open-math-agents/pull/227278
-The proof uses Jonas Whidden's Robin1984 at the following revision.
+This version ports the required parts of Jonas Whidden's Robin1984.
+See PORTING.md for the original revisions and changes.
 https://github.com/kimihiro64/Robin1984/tree/5ce18bf3487c68d9353276ef5811057f60d17808
 Reverse.lean adapts the proof in Robin1984/Lagarias/Reverse.lean for an
 arbitrary constant and an eventual upper bound. The original is licensed

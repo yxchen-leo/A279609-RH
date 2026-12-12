@@ -1,4 +1,8 @@
-import A279609
+module
+
+public import A279609
+
+@[expose] public section
 
 /-!
 # A279609. The converse, elementary part

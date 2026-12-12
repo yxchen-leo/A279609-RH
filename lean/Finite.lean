@@ -1,9 +1,13 @@
-import Enumeration
-import Numbers
-import ReverseEndpoints
-import Extended
-import Growth
-import Robin1984.Equivalence.LargeHeightRobin
+module
+
+public import Enumeration
+public import Numbers
+public import ReverseEndpoints
+public import Extended
+public import Growth
+public import Robin1984.Equivalence.LargeHeightRobin
+
+@[expose] public section
 
 /-! # Lemma 10 and the exceptional step in the unfloored sequence -/
 namespace A279609Finite

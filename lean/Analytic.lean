@@ -1,7 +1,11 @@
-import Oscillation
-import Growth
-import PaperLemmas
-import Robin1984.Equivalence.LargeHeightRobin
+module
+
+public import Oscillation
+public import Growth
+public import PaperLemmas
+public import Robin1984.Equivalence.LargeHeightRobin
+
+@[expose] public section
 
 /-!
 # Analytic details of the converse and the tail

@@ -1,5 +1,9 @@
-import Enumeration
-import ReverseEndpoints
+module
+
+public import Enumeration
+public import ReverseEndpoints
+
+@[expose] public section
 
 /-! # Prime layers, maximizers and ties -/
 namespace A279609Layers

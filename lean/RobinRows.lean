@@ -1,6 +1,10 @@
-import Extended
-import Enumeration
-import ReverseEndpoints
+module
+
+public import Extended
+public import Enumeration
+public import ReverseEndpoints
+
+@[expose] public section
 
 /-! # Robin's inequality along the extended chain
 The certified binary exponent b bounds log n from below. A second binary

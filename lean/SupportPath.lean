@@ -1,5 +1,9 @@
-import Cutoff
-import Layers
+module
+
+public import Cutoff
+public import Layers
+
+@[expose] public section
 
 /-! # All supporting parameters in the finite prefix -/
 namespace A279609Path

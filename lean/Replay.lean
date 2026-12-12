@@ -3,6 +3,8 @@ Copyright (c) 2023 Kim Morrison. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Kim Morrison, Sebastian Ullrich
 -/
+module
+
 import Lean.CoreM
 import Lean.Replay
 import Lake.Load.Manifest
@@ -34,7 +36,7 @@ unsafe def replayFromImports (module : Name) : IO Unit := do
   env'.freeRegions
 
 
-unsafe def main (args : List String) : IO UInt32 := do
+public unsafe def main (args : List String) : IO UInt32 := do
   initSearchPath (← findSysroot)
   for arg in args do
     IO.println s!"Replaying {arg}"

@@ -24,26 +24,6 @@ private theorem chain {P : ℕ → Prop} {f : ℕ → ℤ}
       exact le_trans (ih (k-a) (by omega) a k rfl ha hk hak)
         (ih (b-k) (by omega) k b rfl hk hb hkb)
     · exact h a b ha hb hab (fun k hak hkb hk => gap ⟨k,hak,hkb,hk⟩)
-private theorem best_one : Best 1 2 := by
-  refine ⟨Nat.prime_two, fun q hq hne => ?_⟩
-  have hq2 : (2:ℝ) < q := by exact_mod_cast (by have := hq.two_le; omega : 2 < q)
-  have hq0 := hq.pos
-  have hqR : 0 < (q:ℝ) := by positivity
-  simp only [Nat.factorization_one,Finsupp.coe_zero,Pi.zero_apply,rate_formula hq,
-    rate_formula Nat.prime_two,pow_zero,ArithmeticFunction.sigma_one,Nat.cast_one,mul_one,Nat.cast_ofNat]
-  have hlog := log_lt_log (by norm_num : (0:ℝ)<2) hq2
-  have htop : log (1+1/(q:ℝ)) < log (1+1/2) := by
-    apply log_lt_log (by positivity)
-    linarith [one_div_lt_one_div_of_lt (by norm_num : (0:ℝ)<2) hq2]
-  have hl : 0 < log (2:ℝ) := log_pos (by norm_num)
-  exact (div_lt_div_of_pos_right htop (hl.trans hlog)).trans_le
-    (div_le_div_of_nonneg_left (log_nonneg (by norm_num)) hl hlog.le)
-
-private theorem two_dvd_ca {n : ℕ} (h : IsCA n) : 2 ∣ n := by
-  by_cases hn : 2 < n
-  · simpa using force_next hn h (by decide : 0 < 1) (one_dvd n) h.1 best_one
-  · have : n = 2 := by have := h.1; omega
-    simp [this]
 
 private theorem proper_multiple {u n : ℕ} (hd : u ∣ n) (hn : 0 < n)
     (hlt : n < 2*u) : n = u := by

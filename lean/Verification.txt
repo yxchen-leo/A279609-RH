@@ -12,6 +12,7 @@ A279609FromRobin.monotone
 'CA279609.supportBound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A279609.smoothBound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A279609FromRobin.monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 == ReverseCore ==
 
 == ReverseBound ==
@@ -19,12 +20,14 @@ A279609FromRobin.monotone
 == ReverseEndpoints ==
 'A279609Converse.bounded_of_eventual_monotonicity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A279609Converse.bound_on_all_integers' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 == Reverse ==
 A279609Converse.rh_of_monotonicity (h : OMA.S_oeis_a279609.Monotonicity) : RiemannHypothesis
 'A279609Converse.rh_of_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A279609Converse.rh_of_boundedBelow' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A279609Converse.rh_of_eventuallyNondecreasing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A279609Converse.rh_of_monotonicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 == Oscillation ==
 A279609Converse.proposition5 (hNotRH : ¬RiemannHypothesis) :
   ∃ b β,
@@ -35,16 +38,20 @@ A279609Converse.proposition5 (hNotRH : ¬RiemannHypothesis) :
               OMA.S_oeis_a279609.IsCA n ∧
                 A279609Converse.D n < -b * ↑n * Real.log (Real.log ↑n) / Real.log ↑n ^ β}.Infinite
 'A279609Converse.proposition5' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 == Extended ==
 'A279609Extended.steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 == Growth ==
 A279609Growth.equation12 (robin : OMA.R_oeis_a279609_R1.H3) {m n : ℕ} (hm : OMA.S_oeis_a279609.IsCA m)
   (hn : OMA.S_oeis_a279609.IsCA n) (hmn : m < n) (hadj : ∀ (k : ℕ), m < k → k < n → ¬OMA.S_oeis_a279609.IsCA k)
   (hm100 : 100 ≤ Real.log ↑m) (hn65536 : 65536 ≤ Real.log ↑n) :
   Real.exp Real.eulerMascheroniConstant * (↑n - ↑m) / (100 * Real.log ↑n) < A279609Converse.D n - A279609Converse.D m
 'A279609Growth.equation12' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 == ForwardCore ==
 'A279609Forward.monotonicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 == Equivalence ==
 def RiemannHypothesis : Prop :=
 ∀ (s : ℂ), riemannZeta s = 0 → (¬∃ n, s = -2 * (↑n + 1)) → s ≠ 1 → s.re = 1 / 2
@@ -98,6 +105,442 @@ A279609Equivalence.main :
 'A279609Equivalence.rh_iff_boundedBelow' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A279609Equivalence.main' depends on axioms: [propext, Classical.choice, Quot.sound]
 
+== PaperLemmas ==
+'A279609PaperReview.lemma2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A279609PaperReview.lemma3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A279609PaperReview.lemma3_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A279609PaperReview.lemma4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A279609PaperReview.corollary7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A279609PaperReview.lemma8' depends on axioms: [propext, Classical.choice, Quot.sound]
+Robin1984.caLogObjective_eq_actualExponentEvents_eventPacketReducedWeight {eps : ℝ} {n : ℕ} (hn : n ≠ 0) :
+  Robin1984.caLogObjective eps n = Robin1984.eventPacketReducedWeight eps (Robin1984.actualExponentEvents n)
+'Robin1984.caLogObjective_eq_actualExponentEvents_eventPacketReducedWeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+== Enumeration ==
+
+== Numbers ==
+'A279609Numbers.endpoint_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A279609Numbers.initial_floors' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== Finite ==
+'A279609Finite.lemma10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A279609Finite.unique_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A279609Finite.extension_length' does not depend on any axioms
+
+== Startup ==
+'A279609Startup.initial_robin' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== Intervals ==
+'A279609Intervals.equation16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A279609Intervals.exponential_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A279609Intervals.equation6' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== Layers ==
+'A279609Layers.equation8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A279609Layers.layer_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A279609Layers.large_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== Cutoff ==
+'A279609Cutoff.equation15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A279609Cutoff.cutoff_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== RobinRows ==
+'A279609Robin.good_CA' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== RobinProof ==
+'A279609Robin.equation4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A279609Robin.equation5' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== LagariasFinite ==
+'A279609Small.finite_lagarias' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== Analytic ==
+'A279609Analytic.analytic_eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A279609Analytic.transfer_oscillation' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== SupportPath ==
+'A279609Path.all_separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A279609Path.prefix_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== Background ==
+'A279609Background.lagarias_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== PrimeCount ==
+'A279609Sieve.prime_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== Rounding ==
+'A279609Rounding.quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A279609Rounding.update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A279609Rounding.strict_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A279609Rounding.fallback' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== Details ==
+'A279609Details.hprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A279609Details.derivative_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== NumericalTable ==
+'A279609Table.initial' does not depend on any axioms
+'A279609Table.constants' depends on axioms: [propext]
+'A279609Table.terminal' does not depend on any axioms
+'A279609Table.all_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== Paper ==
+A279609Paper.main :
+  (RiemannHypothesis ↔ OMA.S_oeis_a279609.Monotonicity) ∧
+    (RiemannHypothesis ↔ A279609Converse.EventuallyNondecreasing) ∧ (RiemannHypothesis ↔ A279609Converse.BoundedBelow)
+'A279609Paper.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Equivalence.main :
+  (RiemannHypothesis ↔ OMA.S_oeis_a279609.Monotonicity) ∧
+    (RiemannHypothesis ↔ A279609Converse.EventuallyNondecreasing) ∧ (RiemannHypothesis ↔ A279609Converse.BoundedBelow)
+'A279609Equivalence.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Background.lagarias_criterion :
+  RiemannHypothesis ↔ ∀ (n : ℕ), 0 < n → 0 ≤ A279609Converse.D n ∧ (A279609Converse.D n = 0 ↔ n = 1)
+'A279609Background.lagarias_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Background.divisor_identity {n : ℕ} (hn : 0 < n) :
+  ↑((ArithmeticFunction.sigma 1) n) / ↑n = ∑ d ∈ n.divisors, (↑d)⁻¹
+'A279609Background.divisor_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Background.divisor_upper {n : ℕ} (hn : 0 < n) :
+  ↑((ArithmeticFunction.sigma 1) n) / ↑n ≤ ↑(harmonic n) ∧ ↑(harmonic n) ≤ 1 + Real.log ↑n
+'A279609Background.divisor_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Background.factorial_lower (r : ℕ) : ↑(harmonic r) ≤ ↑((ArithmeticFunction.sigma 1) r.factorial) / ↑r.factorial
+'A279609Background.factorial_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Background.unbounded_ratio :
+  Filter.Tendsto (fun r => ↑((ArithmeticFunction.sigma 1) r.factorial) / ↑r.factorial) Filter.atTop Filter.atTop
+'A279609Background.unbounded_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Converse.ca_large (hmax : A279609Converse.HaveMax) (N : ℕ) : ∃ m, N < m ∧ OMA.S_oeis_a279609.IsCA m
+'A279609Converse.ca_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Certificate.floor_realGap (n : ℕ) : OMA.S_oeis_a279609.F n = ⌊A279609Certificate.realGap n⌋
+'A279609Certificate.floor_realGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+CA279609.ca_iff (n : ℕ) : OMA.S_oeis_a279609.IsCA n ↔ 1 < n ∧ ∃ e > 0, CA279609.Supports e n
+'CA279609.ca_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Layers.figure_slope :
+  (CA279609.height 60 - CA279609.height 12) / (Real.log 60 - Real.log 12) = Real.log (6 / 5) / Real.log 5
+'A279609Layers.figure_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609PaperReview.lemma2 {m n : ℕ} (hm : OMA.S_oeis_a279609.IsCA m) (hn : OMA.S_oeis_a279609.IsCA n) (hmn : m < n)
+  (hadj : ∀ (k : ℕ), m < k → k < n → ¬OMA.S_oeis_a279609.IsCA k) :
+  ∃ C e,
+    0 < C ∧
+      0 < e ∧
+        (∀ (k : ℕ), 1 < k → ↑((ArithmeticFunction.sigma 1) k) / ↑k ≤ C * Real.exp (e * Real.log ↑k)) ∧
+          ↑((ArithmeticFunction.sigma 1) m) / ↑m = C * Real.exp (e * Real.log ↑m) ∧
+            ↑((ArithmeticFunction.sigma 1) n) / ↑n = C * Real.exp (e * Real.log ↑n)
+'A279609PaperReview.lemma2' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609PaperReview.lemma3 {q : ℝ → ℝ} {a b e C : ℝ} (hq : ConcaveOn ℝ (Set.Icc a b) q) (hC : 0 ≤ C)
+  (hl : C * Real.exp (e * a) ≤ q a) (hr : C * Real.exp (e * b) ≤ q b) (s : ℝ) :
+  s ∈ Set.Icc a b → C * Real.exp (e * s) ≤ q s
+'A279609PaperReview.lemma3' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609PaperReview.lemma3_integer {q : ℝ → ℝ} {m n : ℕ} (hm : OMA.S_oeis_a279609.IsCA m)
+  (hn : OMA.S_oeis_a279609.IsCA n) (hmn : m < n) (hadj : ∀ (k : ℕ), m < k → k < n → ¬OMA.S_oeis_a279609.IsCA k)
+  (hq : ConcaveOn ℝ (Set.Icc (Real.log ↑m) (Real.log ↑n)) q)
+  (hl : ↑((ArithmeticFunction.sigma 1) m) / ↑m ≤ q (Real.log ↑m))
+  (hr : ↑((ArithmeticFunction.sigma 1) n) / ↑n ≤ q (Real.log ↑n)) (k : ℕ) (hmk : m ≤ k) (hkn : k ≤ n) :
+  ↑((ArithmeticFunction.sigma 1) k) / ↑k ≤ q (Real.log ↑k)
+'A279609PaperReview.lemma3_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Robin.equation4 (rh : RiemannHypothesis) : OMA.R_oeis_a279609_R1.H3
+'A279609Robin.equation4' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Robin.equation5 (h : ¬RiemannHypothesis) :
+  ∃ c β,
+    0 < c ∧
+      0 < β ∧
+        β < 1 / 2 ∧
+          {k |
+              3 ≤ k ∧
+                Real.exp Real.eulerMascheroniConstant * Real.log (Real.log ↑k) +
+                    c * Real.log (Real.log ↑k) / Real.log ↑k ^ β ≤
+                  ↑((ArithmeticFunction.sigma 1) k) / ↑k}.Infinite
+'A279609Robin.equation5' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Intervals.equation6 {k : ℕ} (hk : 0 < k) :
+  ∃ ρ,
+    ↑(harmonic k) = Real.log ↑k + Real.eulerMascheroniConstant + ρ ∧
+      0 ≤ ρ ∧ ρ ≤ Real.log (1 + 1 / ↑k) ∧ Real.log (1 + 1 / ↑k) ≤ Real.exp (-Real.log ↑k)
+'A279609Intervals.equation6' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609PaperReview.lemma4 {k : ℕ} (hs : 10 ≤ Real.log ↑k) :
+  A279609Converse.B k / ↑k ≤ Real.exp Real.eulerMascheroniConstant * (Real.log (Real.log ↑k) + 2 / Real.log ↑k)
+'A279609PaperReview.lemma4' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Converse.proposition5 (hNotRH : ¬RiemannHypothesis) :
+  ∃ b β,
+    0 < b ∧
+      0 < β ∧
+        β < 1 / 2 ∧
+          {n |
+              OMA.S_oeis_a279609.IsCA n ∧
+                A279609Converse.D n < -b * ↑n * Real.log (Real.log ↑n) / Real.log ↑n ^ β}.Infinite
+'A279609Converse.proposition5' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Analytic.second_derivative (c β : ℝ) {s : ℝ} (hs : 0 < s) :
+  s ^ 2 * deriv^[2] (A279609Analytic.barrier c β) s =
+    -Real.exp Real.eulerMascheroniConstant + c / (2 * s ^ β) * (β * (β + 1) * Real.log s - 2 * β - 1)
+'A279609Analytic.second_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Analytic.curvature_limit (c : ℝ) {β : ℝ} (hb : 0 < β) :
+  Filter.Tendsto (fun s => s ^ 2 * deriv^[2] (A279609Analytic.barrier c β) s) Filter.atTop
+    (nhds (-Real.exp Real.eulerMascheroniConstant))
+'A279609Analytic.curvature_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Analytic.strict_concavity (c : ℝ) {β : ℝ} (hb : 0 < β) :
+  ∃ A, 0 < A ∧ StrictConcaveOn ℝ (Set.Ici A) (A279609Analytic.barrier c β)
+'A279609Analytic.strict_concavity' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Analytic.transfer_oscillation {c β : ℝ} (hc : 0 < c) (hb : 0 < β) (hu : β < 1 / 2)
+  (hinf :
+    {k |
+        3 ≤ k ∧
+          Real.exp Real.eulerMascheroniConstant * Real.log (Real.log ↑k) +
+              c * Real.log (Real.log ↑k) / Real.log ↑k ^ β ≤
+            ↑((ArithmeticFunction.sigma 1) k) / ↑k}.Infinite) :
+  {n |
+      OMA.S_oeis_a279609.IsCA n ∧
+        A279609Converse.D n < -(c / 4) * ↑n * Real.log (Real.log ↑n) / Real.log ↑n ^ β}.Infinite
+'A279609Analytic.transfer_oscillation' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Paper.unbounded_of_excursions {b β : ℝ} (hb : 0 < b) (hu : β < 1 / 2)
+  (hi :
+    {n |
+        OMA.S_oeis_a279609.IsCA n ∧
+          A279609Converse.D n < -b * ↑n * Real.log (Real.log ↑n) / Real.log ↑n ^ β}.Infinite) :
+  ¬A279609Converse.BoundedBelow
+'A279609Paper.unbounded_of_excursions' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Layers.equation7 {p : ℕ} (hp : Nat.Prime p) (a : ℕ) :
+  A279609Certificate.rate p a = Real.log (1 + 1 / ∑ j ∈ Finset.range (a + 1), ↑p ^ (j + 1)) / Real.log ↑p
+'A279609Layers.equation7' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Layers.equation8 {n : ℕ} (hn : 1 < n) (e : ℝ) :
+  Real.log (↑((ArithmeticFunction.sigma 1) n) / ↑n) - e * Real.log ↑n =
+    ∑ p ∈ n.primeFactors, ∑ j ∈ Finset.range (n.factorization p), (A279609Certificate.rate p j - e) * Real.log ↑p
+'A279609Layers.equation8' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Layers.rate_strict {p : ℕ} (hp : Nat.Prime p) : StrictAnti (A279609Certificate.rate p)
+'A279609Layers.rate_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Layers.rate_limit {p : ℕ} (hp : Nat.Prime p) : Filter.Tendsto (A279609Certificate.rate p) Filter.atTop (nhds 0)
+'A279609Layers.rate_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Layers.rate_first {p q : ℕ} (hp : Nat.Prime p) (hq : Nat.Prime q) (hpq : p < q) :
+  A279609Certificate.rate q 0 < A279609Certificate.rate p 0
+'A279609Layers.rate_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Layers.finite_layers {e : ℝ} (he : 0 < e) : {x | Nat.Prime x.1 ∧ e ≤ A279609Certificate.rate x.1 x.2}.Finite
+'A279609Layers.finite_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Layers.layer_criterion {e : ℝ} {n : ℕ} (he : 0 < e) (he2 : e < A279609Certificate.rate 2 0) (hn : 1 < n) :
+  CA279609.Supports e n ↔
+    ∀ (p : ℕ),
+      Nat.Prime p →
+        (∀ j < n.factorization p, e ≤ A279609Certificate.rate p j) ∧
+          ∀ (j : ℕ), n.factorization p ≤ j → A279609Certificate.rate p j ≤ e
+'A279609Layers.layer_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Layers.large_parameter {e : ℝ} (he : 0 < e) (ht : A279609Certificate.rate 2 0 ≤ e) (n : ℕ) :
+  1 < n → (CA279609.Supports e n ↔ n = 2)
+'A279609Layers.large_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Details.central (j : ℕ) :
+  ∏ p ∈ Finset.Ioc (j + 1) (2 * j + 1) with Nat.Prime p, p ∣ (2 * j + 1).choose j ∧ (2 * j + 1).choose j ≤ 4 ^ j
+'A279609Details.central' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Details.prime_estimates (n : ℕ) {x : ℝ} (hx : 1 ≤ x) :
+  primorial n ≤ 4 ^ n ∧
+    Chebyshev.theta x ≤ x * Real.log 4 ∧
+      139 / 100 * (7 / 10 + 6 / (5 * 256)) + 2 / 5 * (3 / 64) = 998265625 / 1000000000
+'A279609Details.prime_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+CA279609.large_prime_power {n : ℕ} (hL : 65536 ≤ Real.log ↑n) :
+  ∃ p ∈ n.primeFactors, 2 / 3 * Real.log ↑n * Real.log (Real.log ↑n) < ↑p ^ n.factorization p * Real.log ↑p
+'CA279609.large_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609PaperReview.corollary7 {n : ℕ} {e : ℝ} (hn : 1 < n) (he : 0 < e) (H : CA279609.Supports e n)
+  (hL : 65536 ≤ Real.log ↑n) : e * Real.log ↑n * Real.log (Real.log ↑n) < 3 / 2
+'A279609PaperReview.corollary7' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Details.harmonic_limits :
+  StrictAntiOn (fun n => ↑(harmonic n) - Real.log ↑n) (Set.Ici 1) ∧
+    (StrictMono fun n => ↑(harmonic n) - Real.log (↑n + 1)) ∧
+      Filter.Tendsto (fun n => ↑(harmonic n) - Real.log ↑n) Filter.atTop (nhds Real.eulerMascheroniConstant) ∧
+        Filter.Tendsto (fun n => ↑(harmonic n) - Real.log (↑n + 1)) Filter.atTop (nhds Real.eulerMascheroniConstant)
+'A279609Details.harmonic_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Details.compact_bounds {x v : ℝ} (hx : 0 < x) (hv : x ≤ v) (n : ℕ) :
+  |A279609.harmonicTerm n x| ≤ v / (↑n + 1) ^ 2 ∧ |deriv (A279609.harmonicTerm n) x| ≤ 1 / (↑n + 1) ^ 2
+'A279609Details.compact_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609.extension_harmonic (k : ℕ) : HasSum (fun n => A279609.harmonicTerm n ↑k) ↑(harmonic k)
+'A279609.extension_harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Details.hprime {x : ℝ} (hx : 0 < x) :
+  deriv A279609.harmonicExtension x = ∑' (n : ℕ), 1 / (↑n + 1 + x) ^ 2 ∧
+    1 / (x + 1) ≤ deriv A279609.harmonicExtension x ∧ deriv A279609.harmonicExtension x ≤ 1 / x
+'A279609Details.hprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Details.offset_monotone : AntitoneOn (fun t => A279609.harmonicExtension t - Real.log t) (Set.Ioi 0)
+'A279609Details.offset_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Details.lower_extension {x : ℝ} (hx : 0 < x) :
+  Real.log x + Real.eulerMascheroniConstant ≤ A279609.harmonicExtension x
+'A279609Details.lower_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Intervals.constants :
+  4058 / 1000 < ↑(harmonic 32) ∧
+    33 < ∑ i ∈ Finset.range 13, (3497 / 1000) ^ i / ↑i.factorial ∧
+      56 / 100 < Real.eulerMascheroniConstant ∧
+        Real.eulerMascheroniConstant < 1 ∧
+          56 / 81 < Real.log 2 ∧
+            Real.log 2 ≤ 56 / 81 + 2 / (5 * 3 ^ 5 * (1 - 1 / 9)) ∧ 56 / 81 + 2 / (5 * 3 ^ 5 * (1 - 1 / 9)) < 695 / 1000
+'A279609Intervals.constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Intervals.elementary_bounds {s : ℝ} (h : 10 ≤ s) :
+  s + 1 + Real.log s + 1 / s ≤ 4 * s ∧
+    4 * s ^ 2 ≤ s ^ 4 / 24 ∧ s ^ 4 / 24 ≤ Real.exp s ∧ (100 ≤ s → 100 * s ^ 2 ≤ s ^ 4 / 24)
+'A279609Intervals.elementary_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Details.intermediate_bound {s u : ℝ} (hs : 100 ≤ s) (hu : s + Real.eulerMascheroniConstant ≤ u) :
+  Real.log s + 152 / (100 * s) < Real.log s + (1 + Real.eulerMascheroniConstant) / (s + Real.eulerMascheroniConstant) ∧
+    Real.log s + (1 + Real.eulerMascheroniConstant) / (s + Real.eulerMascheroniConstant) ≤ Real.log u + 1 / u
+'A279609Details.intermediate_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609PaperReview.lemma8 {x : ℝ} (hx : 0 < x) (hs : 100 ≤ Real.log x) :
+  Real.exp Real.eulerMascheroniConstant * (Real.log (Real.log x) + 151 / (100 * Real.log x)) <
+    deriv A279609PaperReview.G x
+'A279609PaperReview.lemma8' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Details.derivative_gap {x C e : ℝ} (hx : 0 < x) (hs : 100 ≤ Real.log x) (he : 0 < e)
+  (hcap : e * Real.log x * Real.log (Real.log x) < 3 / 2)
+  (hbound : C * Real.exp (e * Real.log x) ≤ Real.exp Real.eulerMascheroniConstant * Real.log (Real.log x)) :
+  Real.exp Real.eulerMascheroniConstant / (100 * Real.log x) <
+    deriv A279609PaperReview.G x - deriv (fun t => C * t ^ (1 + e)) x
+'A279609Details.derivative_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Growth.equation12 (robin : OMA.R_oeis_a279609_R1.H3) {m n : ℕ} (hm : OMA.S_oeis_a279609.IsCA m)
+  (hn : OMA.S_oeis_a279609.IsCA n) (hmn : m < n) (hadj : ∀ (k : ℕ), m < k → k < n → ¬OMA.S_oeis_a279609.IsCA k)
+  (hm100 : 100 ≤ Real.log ↑m) (hn65536 : 65536 ≤ Real.log ↑n) :
+  Real.exp Real.eulerMascheroniConstant * (↑n - ↑m) / (100 * Real.log ↑n) < A279609Converse.D n - A279609Converse.D m
+'A279609Growth.equation12' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Analytic.analytic_eventual (rh : RiemannHypothesis) : A279609Converse.EventuallyNondecreasing
+'A279609Analytic.analytic_eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Numbers.initial_floors :
+  OMA.S_oeis_a279609.F 2 = 0 ∧
+    OMA.S_oeis_a279609.F 6 = 0 ∧
+      OMA.S_oeis_a279609.F 12 = 0 ∧
+        OMA.S_oeis_a279609.F 60 = 2 ∧ OMA.S_oeis_a279609.F 120 = 6 ∧ OMA.S_oeis_a279609.F 360 = 34
+'A279609Numbers.initial_floors' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Finite.initial_pairs :
+  A279609Enumeration.Next 2 6 ∧
+    A279609Enumeration.Next 6 12 ∧
+      A279609Enumeration.Next 12 60 ∧ A279609Enumeration.Next 60 120 ∧ A279609Enumeration.Next 120 360
+'A279609Finite.initial_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Numbers.endpoint_log :
+  655878090 / 10000 < Real.log ↑A279609Trace.endpoint ∧ Real.log ↑A279609Trace.endpoint < 655878091 / 10000
+'A279609Numbers.endpoint_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Finite.lemma10 :
+  ∃ v,
+    OMA.S_oeis_a279609.IsCA v ∧
+      655878090 / 10000 < Real.log ↑v ∧
+        Real.log ↑v < 655878091 / 10000 ∧
+          65588 < Real.log (2 * ↑v) ∧
+            (A279609Enumeration.segment 2 v).card = 6664 ∧
+              (∀ (n : ℕ), v < n → OMA.S_oeis_a279609.IsCA n → v ∣ n) ∧
+                (∀ (m n : ℕ),
+                    A279609Enumeration.Next m n → n ≤ v → m ≠ 6 ∨ n ≠ 12 → A279609Converse.D m < A279609Converse.D n) ∧
+                  A279609Enumeration.Next 6 12 ∧
+                    12 ≤ v ∧
+                      A279609Converse.D 12 < A279609Converse.D 6 ∧
+                        OMA.S_oeis_a279609.F 6 = 0 ∧ OMA.S_oeis_a279609.F 12 = 0
+'A279609Finite.lemma10' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Finite.unique_drop (rh : RiemannHypothesis) {m n : ℕ} (h : A279609Enumeration.Next m n) :
+  A279609Converse.D n ≤ A279609Converse.D m ↔ m = 6 ∧ n = 12
+'A279609Finite.unique_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Certificate.rate_formula {p : ℕ} (hp : Nat.Prime p) (a : ℕ) :
+  A279609Certificate.rate p a = Real.log (1 + 1 / (↑p * ↑((ArithmeticFunction.sigma 1) (p ^ a)))) / Real.log ↑p
+'A279609Certificate.rate_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Rounding.update {n p : ℕ} (hn : 0 < n) (hp : Nat.Prime p) :
+  have g := A279609Replay.geom p (n.factorization p);
+  g ∣ (ArithmeticFunction.sigma 1) n ∧
+    (ArithmeticFunction.sigma 1) n / g * (p * g + 1) = (ArithmeticFunction.sigma 1) (n * p) ∧
+      A279609Replay.geom p ((n * p).factorization p) = p * g + 1
+'A279609Rounding.update' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Cutoff.terminal_ceiling :
+  ∃ t < A279609Cutoff.tau, ∀ (q : ℕ), Nat.Prime q → A279609StepProof.nextRate A279609Trace.endpoint q ≤ t
+'A279609Cutoff.terminal_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Cutoff.compulsory (ho : A279609StepProof.Ordered 2 1 A279609Product.multipliers)
+  (ht : A279609Trace.Steps 2 A279609Product.multipliers) {e : ℝ} {n : ℕ} (he : 0 < e) (heu : e ≤ A279609Cutoff.tau)
+  (hn : 1 < n) (hs : CA279609.Supports e n) : A279609Trace.endpoint ∣ n
+'A279609Cutoff.compulsory' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Cutoff.cutoff_unique {n : ℕ} (hn : 1 < n) : CA279609.Supports A279609Cutoff.tau n ↔ n = A279609Trace.endpoint
+'A279609Cutoff.cutoff_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Path.prefix_chart : A279609Path.Chart 2 (A279609StepProof.nextRate 1 2) A279609Product.multipliers
+'A279609Path.prefix_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Path.interval_test {u p : ℕ} (hp : Nat.Prime p) (lower upper : ℕ → ℝ) (t : ℝ)
+  (hl : lower p ≤ A279609StepProof.nextRate u p) (ht : A279609Cutoff.tau ≤ t)
+  (hu : ∀ (q : ℕ), Nat.Prime q → q ≤ 65536 → A279609StepProof.nextRate u q ≤ upper q) (htest : t < lower p)
+  (hsep : ∀ (q : ℕ), Nat.Prime q → q ≤ 65536 → q ≠ p → upper q < lower p) :
+  A279609Cutoff.tau < A279609StepProof.nextRate u p ∧ A279609Certificate.Best u p
+'A279609Path.interval_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Path.all_separated : A279609Cutoff.Separated 1 (2 :: A279609Product.multipliers)
+'A279609Path.all_separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Finite.extension_length : A279609Extended.factors.length + 2 = 6663 + 857
+'A279609Finite.extension_length' does not depend on any axioms
+A279609Rounding.rounded {Q x : ℝ} (h : 0 < Q) {l u : ℝ} (hl : l ≤ x) (hu : x ≤ u) :
+  A279609Rounding.Holds Q ⌊Q * l⌋ ⌈Q * u⌉ x
+'A279609Rounding.rounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Rounding.add {Q x y : ℝ} {a b c d : ℤ} (hx : A279609Rounding.Holds Q a b x)
+  (hy : A279609Rounding.Holds Q c d y) : A279609Rounding.Holds Q (a + c) (b + d) (x + y)
+'A279609Rounding.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Rounding.sub {Q x y : ℝ} {a b c d : ℤ} (hx : A279609Rounding.Holds Q a b x)
+  (hy : A279609Rounding.Holds Q c d y) : A279609Rounding.Holds Q (a - d) (b - c) (x - y)
+'A279609Rounding.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Rounding.scale {Q x : ℝ} {a b : ℤ} (h : 0 < Q) (hx : A279609Rounding.Holds Q a b x) {r : ℝ} (hr : 0 ≤ r) :
+  A279609Rounding.Holds Q ⌊↑a * r⌋ ⌈↑b * r⌉ (x * r)
+'A279609Rounding.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Rounding.product {Q x y : ℝ} {a b c d : ℤ} (h : 0 < Q) (hx : A279609Rounding.Holds Q a b x)
+  (hy : A279609Rounding.Holds Q c d y) (ha : 0 ≤ a) (hc : 0 ≤ c) :
+  A279609Rounding.Holds Q ⌊↑a * ↑c / Q⌋ ⌈↑b * ↑d / Q⌉ (x * y)
+'A279609Rounding.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Rounding.quotient {Q x y : ℝ} {a b c d : ℤ} (h : 0 < Q) (hx : A279609Rounding.Holds Q a b x)
+  (hy : A279609Rounding.Holds Q c d y) (ha : 0 ≤ a) (hc : 0 < c) :
+  A279609Rounding.Holds Q ⌊Q * ↑a / ↑d⌋ ⌈Q * ↑b / ↑c⌉ (x / y)
+'A279609Rounding.quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Rounding.log_split {a b : ℕ} (hb : 0 < b) {j : ℕ} (hl : b * 2 ^ j ≤ a) (hu : a < b * 2 ^ (j + 1)) :
+  have w := ↑a / (↑b * 2 ^ j);
+  1 ≤ w ∧ w ≤ 2 ∧ 0 ≤ (w - 1) / (w + 1) ∧ (w - 1) / (w + 1) ≤ 1 / 3 ∧ Real.log (↑a / ↑b) = ↑j * Real.log 2 + Real.log w
+'A279609Rounding.log_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Intervals.equation16 {z : ℝ} (hz : 0 ≤ z) (hu : z ≤ 1 / 3) :
+  0 ≤ Real.log ((1 + z) / (1 - z)) - A279609Numbers.L 40 z ∧
+    Real.log ((1 + z) / (1 - z)) - A279609Numbers.L 40 z ≤ 2 * z ^ 81 / (81 * (1 - z ^ 2)) ∧
+      2 * z ^ 81 / (81 * (1 - z ^ 2)) ≤ 9 / (4 * 81 * 3 ^ 81) ∧ 9 / (4 * 81 * 3 ^ 81) < 1 / 2 ^ 96
+'A279609Intervals.equation16' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Intervals.exponential_remainder {x : ℝ} (hx : 0 ≤ x) (hu : x ≤ 16) :
+  have t := x / 16;
+  have S := ∑ i ∈ Finset.range 33, t ^ i / ↑i.factorial;
+  0 ≤ Real.exp t - S ∧
+    Real.exp t - S ≤ 1 / ↑(Nat.factorial 33) / (1 - 1 / 34) ∧
+      1 / ↑(Nat.factorial 33) / (1 - 1 / 34) < 2 / ↑(Nat.factorial 33) ∧ 2 / ↑(Nat.factorial 33) < 1 / 2 ^ 96
+'A279609Intervals.exponential_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Rounding.exp_four_squares (x : ℝ) : (((Real.exp (x / 16) ^ 2) ^ 2) ^ 2) ^ 2 = Real.exp x
+'A279609Rounding.exp_four_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Certificate.offset_bounds {n : ℕ} (hn : 0 < n) :
+  Real.eulerMascheroniConstant ≤ ↑(harmonic n) - Real.log ↑n ∧
+    ↑(harmonic n) - Real.log ↑n ≤ Real.eulerMascheroniConstant + 1 / ↑n
+'A279609Certificate.offset_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Certificate.normalized_formula {n : ℕ} (hn : 0 < n) :
+  A279609Certificate.normalizedGap n =
+    ↑(harmonic n) / ↑n + Real.exp (↑(harmonic n) - Real.log ↑n) * Real.log ↑(harmonic n) -
+      ↑((ArithmeticFunction.sigma 1) n) / ↑n
+'A279609Certificate.normalized_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Rounding.strict_test {x y : ℝ} {n p : ℕ} (hn : 0 < n) (hp : 0 < p) (hu : A279609Converse.D n / ↑n ≤ x)
+  (hl : y ≤ A279609Converse.D (n * p) / ↑(n * p)) (h : 0 < y - x / ↑p) : A279609Converse.D n < A279609Converse.D (n * p)
+'A279609Rounding.strict_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Rounding.fallback {x y : ℝ} {n m : ℕ} (hn : 0 < n) (hm : 0 < m) (hu : A279609Converse.D n / ↑n ≤ x)
+  (hl : y ≤ A279609Converse.D m / ↑m) (h : ⌊↑n * x⌋ ≤ ⌊↑m * y⌋) : OMA.S_oeis_a279609.F n ≤ OMA.S_oeis_a279609.F m
+'A279609Rounding.fallback' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Sieve.sieve_bound {p : ℕ} (hp : 2 ≤ p) (hn : ¬Nat.Prime p) : Nat.Prime p.minFac ∧ p.minFac ^ 2 ≤ p ∧ p.minFac ∣ p
+'A279609Sieve.sieve_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Sieve.prime_count : (Finset.filter Nat.Prime (Finset.Icc 1 65536)).card = 6542
+'A279609Sieve.prime_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+A279609Table.initial :
+  have x := A279609Table.normalized 2 3 1;
+  have y := A279609Table.normalized 6 12 2;
+  have z := A279609Table.normalized 12 28 3;
+  (A279609Table.rate 2 1).1 ≥ (A279609Table.rate 3 1).2 + A279609Table.separation ∧
+    (A279609Table.rate 3 1).1 ≥ (A279609Table.rate 2 3).2 + A279609Table.separation ∧
+      (A279609Table.rate 2 3).1 ≥ A279609Table.cutoff.2 + A279609Table.separation ∧
+        y.1 ≥ A279609Table.up x.2 3 + A279609Table.margin ∧
+          z.1 ≤ A279609Table.up y.2 2 ∧ 6 * y.2 / A279609Table.Q = 0 ∧ 12 * z.1 / A279609Table.Q = 0
+'A279609Table.initial' does not depend on any axioms
+A279609Table.constants :
+  A279609Table.Q = 2 ^ 96 ∧
+    A279609Table.gamma =
+        ((A279609Table.hBlock 16 0).1 - (A279609Table.logq 65537 1).2,
+          (A279609Table.hBlock 16 0).2 - (A279609Table.logq 65536 1).1) ∧
+      A279609Table.margin * 10000 > 24 * A279609Table.Q ∧
+        0 < A279609Table.separation ∧
+          (List.drop 2 A279609Product.multipliers).length = 6661 ∧ 6661 ≤ A279609Replay.codes.length
+'A279609Table.constants' depends on axioms: [propext]
+A279609Table.terminal :
+  have a := A279609Table.before 6660;
+  have d := A279609Table.normalized (a.n * 2) (a.s / 524287 * 1048575) 94623;
+  a.n * 2 = A279609Trace.endpoint ∧
+    List.drop 6662 A279609Product.multipliers = [2] ∧
+      (A279609Table.rate 2 524287).1 - A279609Table.cutoff.2 = A279609Table.separation ∧
+        d.1 - A279609Table.up a.hi 2 = A279609Table.margin ∧
+          A279609Table.logWith A279609Trace.endpoint 1 94623 =
+            (5196401592132500701907068125194283, 5196401592132500701907068129452362)
+'A279609Table.terminal' does not depend on any axioms
+A279609Table.all_rows (i : Fin 14) : A279609Table.chunk ↑i = true
+'A279609Table.all_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 == Kernel replay of project modules ==
 Replaying A279609
 OK A279609
@@ -119,3 +562,41 @@ Replaying ForwardCore
 OK ForwardCore
 Replaying Equivalence
 OK Equivalence
+Replaying PaperLemmas
+OK PaperLemmas
+Replaying Enumeration
+OK Enumeration
+Replaying Numbers
+OK Numbers
+Replaying Finite
+OK Finite
+Replaying Startup
+OK Startup
+Replaying Intervals
+OK Intervals
+Replaying Layers
+OK Layers
+Replaying Cutoff
+OK Cutoff
+Replaying RobinRows
+OK RobinRows
+Replaying RobinProof
+OK RobinProof
+Replaying LagariasFinite
+OK LagariasFinite
+Replaying Analytic
+OK Analytic
+Replaying SupportPath
+OK SupportPath
+Replaying Background
+OK Background
+Replaying PrimeCount
+OK PrimeCount
+Replaying Rounding
+OK Rounding
+Replaying Details
+OK Details
+Replaying NumericalTable
+OK NumericalTable
+Replaying Paper
+OK Paper

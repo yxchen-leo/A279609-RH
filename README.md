@@ -30,12 +30,26 @@ theorem rh_iff_monotonicity :
 
 | Proof component | Where to look |
 | --- | --- |
+| Full proof in manuscript order and statement checks | [`A279609Paper.main`](lean/Paper.lean) |
+| Background results and the Lagarias criterion | [Divisor bounds, unboundedness and the criterion](lean/Background.lean), [strict inequalities up to 5,040](lean/LagariasFinite.lean) |
+| Lemmas 2–4, Corollary 7 and Lemma 8 | [Common support, transfer, harmonic and derivative bounds](lean/PaperLemmas.lean), [calculus and prime estimates](lean/Details.lean) |
+| Equations (4) and (5) | [Robin and oscillation](lean/RobinProof.lean), [initial range](lean/Startup.lean), [finite CA comparisons](lean/RobinRows.lean) |
+| Power layers, ties and Lemma 6 | [Layer decomposition](lean/Layers.lean), [large prime power](lean/A279609.lean) |
+| Lemma 10 and the unique drop in the real difference | [`lemma10` and `unique_drop`](lean/Finite.lean), [exhaustion](lean/Enumeration.lean), [endpoint and first terms](lean/Numbers.lean) |
+| Ordering, cutoff and all maximizers at each crossing | [Cutoff](lean/Cutoff.lean), [supporting parameters](lean/SupportPath.lean) |
+| Series, rounding and numerical table | [Remainders](lean/Intervals.lean), [directed rounding](lean/Rounding.lean), [prime count](lean/PrimeCount.lean), [integer table](lean/NumericalTable.lean) |
 | All three equivalences | [`A279609Equivalence.main`](lean/Equivalence.lean) |
 | Monotonicity implies RH | [`rh_of_monotonicity`](lean/Reverse.lean), [transfer from CA numbers](lean/ReverseCore.lean), [shifted logarithm](lean/ReverseBound.lean), [endpoint bounds](lean/ReverseEndpoints.lean) |
 | RH implies monotonicity | [Analytic and finite ranges](lean/ForwardCore.lean), [extended certificate](lean/Extended.lean) |
 | Proposition 5, negative excursions if RH fails | [`A279609Converse.proposition5`](lean/Oscillation.lean) |
 | Equation (12), strict growth under Robin's bound | [`A279609Growth.equation12`](lean/Growth.lean) |
 | Original definitions, finite prefix, support and derivative estimates | [`A279609.lean`](lean/A279609.lean) |
+
+## The finite lemma
+
+[Lemma 10](lean/Finite.lean) counts the CA numbers themselves. There are 6,664 in the closed interval from 2 through the certified endpoint $v$. Every later CA number is a multiple of $v$. Of the 6,663 consecutive comparisons, 6,662 give strict growth before taking floors. The one decrease from 6 to 12 leaves the floor unchanged. Under RH the same pair is the only decrease on the entire sequence.
+
+The [interval calculation](lean/NumericalTable.lean) checks the reported integer margins in fourteen blocks after the first three products. Both minima occur at the last selection. The proof of Lemma 10 uses a separate certificate of strict growth. Neither mathematical proof depends on running Python.
 
 ## Quantitative bounds
 
@@ -45,7 +59,7 @@ $$
 D(n)<-\frac{n\log\log n}{(\log n)^\beta}.
 $$
 
-The proof takes $`b=1`$ in the paper's statement. Section 8 explains how the Lean proof chooses the exponent.
+The [direct proof](lean/Oscillation.lean) takes $`b=1`$. The [transfer argument](lean/Analytic.lean) uses the exponent from (5) and takes $`b=c/4`$. Section 8 explains the logical dependencies.
 
 **Equation (12).** Let $`m<n`$ be consecutive colossally abundant numbers with $`\log m\ge 100`$ and $`\log n\ge 65\,536`$. Robin's bound at the two endpoints suffices for
 
@@ -72,16 +86,16 @@ Use [Elan](https://github.com/leanprover/elan) with Lean 4.33.1. The [manifest](
 ```sh
 cd lean
 lake exe cache get
-lake build +Equivalence:olean
-lake env lean Equivalence.lean
-lake env lean -j1 --run Replay.lean A279609 ReverseCore ReverseBound ReverseEndpoints Reverse Oscillation Extended Growth ForwardCore Equivalence
+lake build +Paper:olean
+lake env lean Paper.lean
+lake env lean -j1 --run Replay.lean A279609 ReverseCore ReverseBound ReverseEndpoints Reverse Oscillation Extended Growth ForwardCore Equivalence PaperLemmas Enumeration Numbers Finite Startup Intervals Layers Cutoff RobinRows RobinProof LagariasFinite Analytic SupportPath Background PrimeCount Rounding Details NumericalTable Paper
 ```
 
-The cache command is optional. The last command replays the declarations in the ten project modules using Lean's kernel and each module's imported environment. The Python checks can be run separately. See the [reproduction notes](lean/README.txt) for details.
+The cache command is optional. `Paper.lean` checks the declarations for the ten numbered results, equations (1)–(17) and supporting calculations. The last command replays all 29 project modules in Lean's kernel with their imports. The Python check separately reproduces the program output, compares the multiplier list and checks file hashes. There is no formal proof about the Python runtime, the heap implementation or SHA-256. See the [reproduction notes](lean/README.txt) for details.
 
 ## Manuscript and citation
 
-The [11-page PDF](paper/A279609.pdf) was compiled from [main.tex](paper/main.tex) and [support.pdf](paper/support.pdf). From the `paper` directory, run `tectonic main.tex` or run `pdflatex -no-shell-escape main.tex` twice. The [figure script](verification/figure.py) requires ReportLab only if you want to regenerate the figure.
+The [12-page PDF](paper/A279609.pdf) was compiled from [main.tex](paper/main.tex) and [support.pdf](paper/support.pdf). From the `paper` directory, run `tectonic main.tex` or run `pdflatex -no-shell-escape main.tex` twice. The [figure script](verification/figure.py) requires ReportLab only if you want to regenerate the figure.
 
 > Chen Yanxi. *The Riemann hypothesis and the Lagarias difference on colossally abundant numbers*. Preprint, revised 12 December 2026. [Repository and citation metadata](CITATION.cff).
 

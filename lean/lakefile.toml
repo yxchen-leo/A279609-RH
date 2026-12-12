@@ -8,5 +8,35 @@ rev = "5ce18bf3487c68d9353276ef5811057f60d17808"
 
 [[lean_lib]]
 name = "A279609Formal"
-roots = ["A279609", "ReverseCore", "ReverseBound", "ReverseEndpoints", "Reverse", "Oscillation", "Extended", "Growth", "ForwardCore", "Equivalence"]
+roots = [
+  "A279609",
+  "ReverseCore",
+  "ReverseBound",
+  "ReverseEndpoints",
+  "Reverse",
+  "Oscillation",
+  "Extended",
+  "Growth",
+  "ForwardCore",
+  "Equivalence",
+  "PaperLemmas",
+  "Enumeration",
+  "Numbers",
+  "Finite",
+  "Startup",
+  "Intervals",
+  "Layers",
+  "Cutoff",
+  "RobinRows",
+  "RobinProof",
+  "LagariasFinite",
+  "Analytic",
+  "SupportPath",
+  "Background",
+  "PrimeCount",
+  "Rounding",
+  "Details",
+  "NumericalTable",
+  "Paper",
+]
 weakLeanArgs = ["-j1", "-D", "Elab.async=false"]

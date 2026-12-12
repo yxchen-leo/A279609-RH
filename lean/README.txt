@@ -2,6 +2,9 @@ The Riemann hypothesis and the Lagarias difference on colossally abundant number
 Chen Yanxi, December 2026
 
 Scope
+A279609Paper.main in Paper.lean follows the order of the manuscript. The
+file prints the types and axiom dependencies of 83 declarations, including
+the ten numbered results, the numbered formulas and supporting estimates.
 Theorem A279609Equivalence.main in Equivalence.lean proves the three
 equivalences of Theorem 1 by reference to Mathlib's RiemannHypothesis.
 The predicate OMA.S_oeis_a279609.Monotonicity is the exact Lean formulation
@@ -10,6 +13,8 @@ of the converse alone, see A279609Converse.rh_of_monotonicity in Reverse.lean.
 The quantitative results are A279609Converse.proposition5 in Oscillation.lean
 and A279609Growth.equation12 in Growth.lean. The first assumes failure of
 RH. The second assumes the weak Robin inequality (4), named H3 in Lean.
+A279609Robin.equation4 proves this implication under RH for all n > 5040.
+The equivalences do not decide the truth of RH.
 
 Reproduction
 Use Lean 4.33.1, Git and Lake. The archive contains the source proofs and
@@ -17,20 +22,61 @@ a manifest for the pinned dependencies, with no binary Lean artifacts.
 With the project as the working directory run the following commands.
 
   lake exe cache get
-  lake build +Equivalence:olean
-  lake env lean Equivalence.lean
-  lake env lean -j1 --run Replay.lean A279609 ReverseCore ReverseBound ReverseEndpoints Reverse Oscillation Extended Growth ForwardCore Equivalence
+  lake build +Paper:olean
+  lake env lean Paper.lean
+  lake env lean -j1 --run Replay.lean A279609 ReverseCore ReverseBound ReverseEndpoints Reverse Oscillation Extended Growth ForwardCore Equivalence PaperLemmas Enumeration Numbers Finite Startup Intervals Layers Cutoff RobinRows RobinProof LagariasFinite Analytic SupportPath Background PrimeCount Rounding Details NumericalTable Paper
 
 The first command is optional and obtains the Mathlib cache. Building the
 dependencies from scratch may take considerable time. The compilation
 reported here used local checkouts of the pinned sources. The standard
 Lean 4.33.1 LeanChecker replayFromImports routine in Replay.lean takes
 explicit module names in place of the default filesystem discovery.
-It replays the declarations in each of the ten project modules with
+It replays the declarations in each of the 29 project modules with
 its imported environment. This is Lean kernel replay and does not constitute
 an independent implementation of the kernel. The dependency audit of each
 final theorem includes its transitive dependencies. See Verification.txt
-for logs and SHA256SUMS for the archive member digests.
+for logs and SHA256SUMS for the archive member digests. Replay can also
+be run in batches with the corresponding subsets of module names.
+NumericalTable.lean checks the full table using kernel reduction and may
+take several minutes. Run one compiler at a time on memory-limited systems.
+
+Manuscript guide
+  1    A279609Paper.main and A279609Equivalence.main
+  2-4  A279609PaperReview.lemma2, lemma3, lemma3_integer and lemma4
+  5    Oscillation.lean and A279609Analytic.transfer_oscillation
+  6    CA279609.large_prime_power in A279609.lean
+  7-8  PaperLemmas.lean, declarations corollary7 and lemma8
+  9    A279609Growth.equation12 and A279609Growth.growth_of_endpoints
+  10   A279609Finite.lemma10, initial_pairs and unique_drop
+
+For the exact namespaces and statements, see the checks in Paper.lean.
+Equations (1)-(3) use floor_realGap, ca_iff and lemma2 respectively.
+RobinProof.lean verifies (4) and (5). The initial range of (4) uses
+Startup.lean, the middle range uses RobinRows.lean and lemma3_integer,
+and the tail uses the large-height theorem. The proof of (5) starts from
+the independent proof in Oscillation.lean. Analytic.lean proves the
+mathematical transfer from (5) to Proposition 5 at the same exponent
+and proves eventual monotonicity directly from the large-height bound.
+Background.lean and LagariasFinite.lean include the Lagarias criterion.
+
+Intervals.lean verifies (6) and (16). Layers.lean covers (7), (8), the
+selection rule and the slope in Figure 1. PaperLemmas.lean gives (9) and
+(11), and Details.lean treats (10) and supporting calculus. The strict
+growth in (12) applies to consecutive CA numbers. For (13)-(15), see
+Numbers.lean, Finite.lean, A279609Certificate.rate_formula, Cutoff.lean
+and SupportPath.lean. Enumeration.lean proves exhaustion by induction
+on the list of prime multipliers. Rounding.lean checks the interval rules
+and comparison tests. A279609Certificate.normalized_formula gives (17).
+
+PrimeCount.lean checks the number of primes through 65536.
+NumericalTable.lean uses the certified list and its exponents to check
+the two margins in 14 blocks after the first three products. It bounds
+the rate gaps between successive, distinct choices and the distance to
+the cutoff, and verifies that the final step attains both minima.
+It also checks the integer log endpoints. The proof of Lemma 10 uses
+separate strict inequalities and does not depend on this calculation.
+The Python appendix, its heap, file comparisons and SHA-256 are separate
+reproducibility tools. The Lean theorems do not model the Python runtime.
 
 Proof outline
 A279609.lean contains the original definitions, H1, H2, H4, and the

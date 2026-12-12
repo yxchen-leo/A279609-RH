@@ -41,33 +41,30 @@ sources:
     year: 2002
     url: https://doi.org/10.1080/00029890.2002.11919883
     relationship: background
-  - type: other
-    title: Left to Solve, the statement of OEIS A279609
-    url: https://github.com/lefttosolve2/open-math-agents/pull/124977
-    contributors:
-      - name: rantech-za
-        role: Lean formulation of the question
+related_formalizations:
+  - id: https://github.com/lefttosolve2/open-math-agents/pull/124977
     relationship: adapts
-  - type: other
-    title: Left to Solve, reduction of OEIS A279609 and proofs of H1, H2 and H4
-    url: https://github.com/lefttosolve2/open-math-agents/pull/227278
+    note: >-
+      The Left to Solve Lean statement of the OEIS A279609 question by
+      rantech-za supplies the formulation of colossally abundant integers
+      and the monotonicity problem.
+  - id: https://github.com/lefttosolve2/open-math-agents/pull/227278
     relationship: adapts
-    notes: Earlier work in this project, by yxchen-leo.
-  - type: other
-    title: Robin1984
-    authors: ["Jonas Whidden"]
-    url: https://github.com/kimihiro64/Robin1984/tree/5ce18bf3487c68d9353276ef5811057f60d17808
+    note: >-
+      The earlier Left to Solve reduction by yxchen-leo and the proofs of
+      H1, H2 and H4 supply parts of the forward implication.
+  - id: https://github.com/kimihiro64/Robin1984/tree/5ce18bf3487c68d9353276ef5811057f60d17808
     relationship: adapts
-    notes: >-
-      The repository includes the parts needed for the large-height Robin bound,
-      finite estimates, maximizers, Lagarias estimates and the Nicolas–Landau argument.
-  - type: other
-    title: PrimeNumberTheoremAnd, the Robin1984 dependency
-    url: https://github.com/kimihiro64/PrimeNumberTheoremAnd/tree/f8f58c749d6cde8a641348fcd5e4702993651cd6
+    note: >-
+      We port the relevant parts of Jonas Whidden's Robin1984 for the
+      large-height Robin bound, finite estimates, maximizers, Lagarias
+      estimates and the Nicolas–Landau argument.
+  - id: https://github.com/kimihiro64/PrimeNumberTheoremAnd/tree/f8f58c749d6cde8a641348fcd5e4702993651cd6
     relationship: adapts
-    notes: >-
-      The analytic number theory modules used by Robin1984. See the original
-      copyright notices and PORTING.md for changes and attribution.
+    note: >-
+      We port the analytic number theory modules used by Robin1984.
+      See the original copyright notices and PORTING.md for attribution
+      and a description of the changes.
 automation:
   methods:
     - method: agent

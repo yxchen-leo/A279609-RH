@@ -90,24 +90,24 @@ theorem bracket (hmax : HaveMax) {a k : ℕ} (ha : IsCA a) (hak : a ≤ k)
   · have hjR : j ∈ R := Finset.mem_filter.mpr ⟨Finset.mem_Icc.mpr ⟨hkj.le, by omega⟩, hj⟩
     exact (not_le_of_gt hjn) (Finset.min'_le R j hjR)
 
--- The convexity argument used in the forward proof, with shifted abscissae.
-private theorem interpolate {a b e C K s : ℝ} (ha : 0 < a) (hb : 0 < b)
-    (hC : 0 ≤ C) (hK : 0 ≤ K) (hs : s ∈ Icc a b)
-    (hl : C * exp (e*a) ≤ K * log a) (hr : C * exp (e*b) ≤ K * log b) :
-    C * exp (e*s) ≤ K * log s := by
+/-- Lemma 3 for a majorant concave on the positive half-line. -/
+theorem interpolate_concave {q : ℝ → ℝ} (hq : ConcaveOn ℝ (Ioi 0) q)
+    {a b e C s : ℝ} (ha : 0 < a) (hb : 0 < b) (hC : 0 ≤ C) (hs : s ∈ Icc a b)
+    (hl : C * exp (e*a) ≤ q a) (hr : C * exp (e*b) ≤ q b) :
+    C * exp (e*s) ≤ q s := by
   have hExp : ConvexOn ℝ (Ioi 0) (fun x : ℝ => exp (e*x)) := by
     refine ⟨convex_Ioi _, ?_⟩
     intro x hx y hy u v hu hv huv
     have h := convexOn_exp.2 (mem_univ (e*x)) (mem_univ (e*y)) hu hv huv
     simpa only [smul_eq_mul, mul_add, mul_left_comm e] using h
-  have hfun : ConvexOn ℝ (Ioi 0) (fun x : ℝ => C * exp (e*x) - K * log x) :=
-    (hExp.smul hC).sub (strictConcaveOn_log_Ioi.concaveOn.smul hK)
+  have hfun : ConvexOn ℝ (Ioi 0) (fun x : ℝ => C * exp (e*x) - q x) :=
+    (hExp.smul hC).sub hq
   have hmax := hfun.le_max_of_mem_Icc ha hb hs
   exact sub_nonpos.mp (hmax.trans (max_le (sub_nonpos.mpr hl) (sub_nonpos.mpr hr)))
 
-theorem transfer (hmax : HaveMax) {K d : ℝ} (hK : 0 ≤ K) (hd : 0 < d)
-    (h : ∀ᶠ n : ℕ in atTop, IsCA n → (sigma 1 n : ℝ) / n ≤ K * log (log n + d)) :
-    ∀ᶠ n : ℕ in atTop, (sigma 1 n : ℝ) / n ≤ K * log (log n + d) := by
+theorem transfer_concave (hmax : HaveMax) {q : ℝ → ℝ} (hq : ConcaveOn ℝ (Ioi 0) q)
+    (h : ∀ᶠ n : ℕ in atTop, IsCA n → (sigma 1 n : ℝ) / n ≤ q (log n)) :
+    ∀ᶠ n : ℕ in atTop, (sigma 1 n : ℝ) / n ≤ q (log n) := by
   obtain ⟨N,hN⟩ := eventually_atTop.1 h
   obtain ⟨a,haN,ha⟩ := ca_large hmax N
   filter_upwards [eventually_ge_atTop a] with k hak
@@ -121,26 +121,38 @@ theorem transfer (hmax : HaveMax) {K d : ℝ} (hK : 0 ≤ K) (hd : 0 < d)
   have hmk' : log m < log k := log_lt_log hm0 (by exact_mod_cast hmk)
   have hkn' : log k < log n := log_lt_log hk0 (by exact_mod_cast hkn)
   have hml : 0 < log m := log_pos (by exact_mod_cast hm1)
-  let C := exp (score e m - e*d)
-  have hshift (j : ℕ) :
-      C * exp (e*(log j + d)) = exp (score e m) * exp (e*log j) := by
-    unfold C
-    rw [← exp_add, ← exp_add]
-    congr 1
-    ring
   have H {j : ℕ} (hj : 0 < j) :
       exp (score e j) * exp (e*log j) = (sigma 1 j : ℝ) / j := by
     rw [← exp_add]; simp [score,height,exp_sub,exp_log,show (0:ℝ)<j by exact_mod_cast hj,
       show 0 < (sigma 1 j : ℝ) by positivity]
   have hl := hN m (by omega) hm
   have hr := hN n (by omega) hn
-  rw [← H (by omega : 0 < m), ← hshift m] at hl
-  rw [← H (by omega : 0 < n), ← heq, ← hshift n] at hr
-  refine le_trans ?_ (interpolate (by linarith) (by linarith) (exp_pos _).le hK
-    (show log k + d ∈ Icc (log m + d) (log n + d) from
-      ⟨by linarith, by linarith⟩) hl hr)
-  rw [hshift, ← H (by omega : 0 < k)]
+  rw [← H (by omega : 0 < m)] at hl
+  rw [← H (by omega : 0 < n), ← heq] at hr
+  refine le_trans ?_ (interpolate_concave hq hml (hml.trans (hmk'.trans hkn'))
+    (exp_pos _).le ⟨hmk'.le, hkn'.le⟩ hl hr)
+  rw [← H (by omega : 0 < k)]
   exact mul_le_mul_of_nonneg_right (exp_le_exp.mpr (hsm _ (by omega))) (exp_pos _).le
+
+/-- Compose a positive concave height function with the increasing logarithm. -/
+theorem concave_log_height {f : ℝ → ℝ} (hf : ConcaveOn ℝ (Ioi 0) f)
+    (hpos : ∀ s, 0 < s → 0 < f s) {K : ℝ} (hK : 0 ≤ K) :
+    ConcaveOn ℝ (Ioi 0) (fun s => K * log (f s)) := by
+  suffices h : ConcaveOn ℝ (Ioi 0) (fun s => log (f s)) from h.smul hK
+  refine ⟨convex_Ioi _, ?_⟩
+  intro x hx y hy u v hu hv huv
+  have hx' := hpos x hx
+  have hy' := hpos y hy
+  exact (strictConcaveOn_log_Ioi.concaveOn.2 hx' hy' hu hv huv).trans
+    (log_le_log (show u • f x + v • f y ∈ Ioi (0 : ℝ) from
+      convex_Ioi _ hx' hy' hu hv huv) (hf.2 hx hy hu hv huv))
+
+theorem transfer (hmax : HaveMax) {K d : ℝ} (hK : 0 ≤ K) (hd : 0 < d)
+    (h : ∀ᶠ n : ℕ in atTop, IsCA n → (sigma 1 n : ℝ) / n ≤ K * log (log n + d)) :
+    ∀ᶠ n : ℕ in atTop, (sigma 1 n : ℝ) / n ≤ K * log (log n + d) := by
+  have hc : ConcaveOn ℝ (Ioi 0) (fun s : ℝ => s + d) :=
+    (concaveOn_id (convex_Ioi _)).add_const d
+  exact transfer_concave hmax (concave_log_height hc (fun _ hs => add_pos hs hd) hK) h
 
 end
 end A279609Converse

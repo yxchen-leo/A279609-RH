@@ -56,7 +56,7 @@ difference on colossally abundant numbers\par}
 \vspace{9pt}
 {\large\paperAuthor\par}
 \vspace{3pt}
-{\small\color{muted}Research preprint \quad $\cdot$ \quad 11 December 2026 \quad $\cdot$ \quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+{\small\color{muted}Research preprint \quad $\cdot$ \quad Revised 12 December 2026 \quad $\cdot$ \quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
 \end{center}
 \vspace{2pt}
 \begingroup\small
@@ -601,34 +601,43 @@ least significant byte first, gives the same list as in
 \small\texttt{fb0a6bbe4e119ce4751a633152baf87ac442bc6d6f9bec6deb2b84a611cd9060}
 \end{center}
 
-\block{Theorem~\ref{main} in Lean}
-The declaration \texttt{A279609Equivalence.main} proves all three equivalences
-with Mathlib's \texttt{RiemannHypothesis}. The proof uses Lean 4.33.1,
+\block{Lean verification}
+\texttt{A279609Equivalence.main} proves the three equivalences of
+Theorem~\ref{main} with Mathlib's \texttt{RiemannHypothesis}.
+The proofs use Lean 4.33.1,
 \href{https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474}{Mathlib \texttt{0df444a3}}
 and Whidden's formalization of Robin's work \cite{Whidden}.
-The proof depends only on \texttt{propext}, \texttt{Classical.choice} and
-\texttt{Quot.sound}.
+The axiom audit of Theorem~\ref{main}, Proposition~\ref{bad} and
+\eqref{growth} reports only \texttt{propext}, \texttt{Classical.choice}
+and \texttt{Quot.sound}.
 
-For \(\mathrm{(i)}\Rightarrow\mathrm{(ii)}\), the formal proof uses the
-finite check, the supporting exponent bound and the derivative estimate
-of Sections~\ref{exponent}--\ref{intervals}. To apply the large-height
-theorem in \cite{Whidden}, it checks an additional \(857\) transitions.
-The extended endpoint \(w\) satisfies \(\log w\ge74\,500\).
-For consecutive maximizers \(m<n\) with \(n>w\), their common
-parameter forces \(w\mid m\). Thus both endpoints lie in the range
-of the large-height theorem.
+\block{Growth}
+\texttt{A279609Growth.equation12} proves \eqref{growth} assuming \eqref{robin}.
+In fact, the proof only needs the bound at \(m,n\). In the variable \(s\),
+it proves strict increase of \(G(e^s)-P(e^s)-Ke^s/(100\log n)\).
+For \(\mathrm{(i)}\Rightarrow\mathrm{(ii)}\), Lean checks \(857\) further
+transitions to an endpoint \(w\) with \(\log w\ge74\,500\).
+If \(n>w\), common support forces \(w\mid m\), so the large-height
+theorem of \cite{Whidden} supplies both endpoint bounds under RH.
 
-For \(\mathrm{(iv)}\Rightarrow\mathrm{(i)}\), Lean uses the following estimate.
-A lower bound on \(D\) gives \(\sigma(n)/n\le K\log s+b/s\) on large
-CA numbers, where \(s=\log n\) and \(b>0\). For \(s\ge2b\),
+\block{Oscillation}
+\texttt{A279609Converse.proposition5} proves Proposition~\ref{bad} with
+\(b=1\). If RH fails, the Nicolas--Landau result in \cite{Whidden}
+gives \(c>0\) and \(0<a<1/2\) such that
+\(\sigma(n)/n-K\log s\ge c x^{-a}\) for arbitrarily large \(x\),
+where \(n=\operatorname{lcm}(1,\ldots,\floor{x})\) and \(s=\log n\ge x/8\).
+Choose \(a<t<\beta<1/2\). For \(s\ge1\),
 \[
- K\log s+b/s\le K\log(s+2b)\le K\log s+2Kb/s .
+ K\log s+\frac{1}{2s^t}\le K\log(s+s^{1-t})\le K\log s+\frac{K}{s^t}.
 \]
-Lemma~\ref{transfer} extends the middle bound to all large integers.
-The resulting error contradicts the Nicolas--Landau oscillation on least
-common multiples under failure of RH \cite{Whidden}. This proves the
-converse without formalizing the sharper rates in Proposition~\ref{bad}
-or \eqref{growth}.
+If only finitely many CA numbers satisfied the conclusion, then
+\(\sigma(n)/n\le K\log s+24/s+(\log s)/s^\beta\) on the remaining
+tail by the harmonic bound in \cite{Whidden}. The last two terms sum
+to \(o(s^{-t})\). The middle function in the display is concave, so
+Lemma~\ref{transfer} extends its upper bound to all large integers.
+This contradicts the excursions since \(K/s^t=o(x^{-a})\).
+The direct proof of \(\mathrm{(iv)}\Rightarrow\mathrm{(i)}\) uses a
+constant shift of \(s\) in the logarithm.
 
 \block{Provenance and use of AI}
 \href{https://github.com/lefttosolve2/open-math-agents/pull/124977}{\texttt{rantech-za}}

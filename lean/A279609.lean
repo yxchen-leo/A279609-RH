@@ -882,7 +882,7 @@ theorem rate_antitone {p : ℕ} (hp : p.Prime) : Antitone (rate p) := by
   exact mul_le_mul_of_nonneg_left (by exact_mod_cast hS) (by positivity)
 
 /-- Comparing adjoining prime powers cancels their common coprime factor. -/
-private theorem score_step {p u : ℕ} (hp : p.Prime) (hu : 0 < u) (hc : Nat.Coprime p u)
+theorem score_step {p u : ℕ} (hp : p.Prime) (hu : 0 < u) (hc : Nat.Coprime p u)
     (e : ℝ) (a : ℕ) :
     score e (p^(a+1)*u) - score e (p^a*u) = (rate p a - e) * log p := by
   have hp0 := hp.pos
@@ -967,7 +967,7 @@ theorem force_next {n u p : ℕ} (hn : 2 < n) (hc : IsCA n) (hu : 0 < u)
   · subst r; simp; omega
   · simpa [Finsupp.single_apply,hr] using hle r
 
-private theorem best_one : Best 1 2 := by
+theorem best_one : Best 1 2 := by
   refine ⟨Nat.prime_two, fun q hq hne => ?_⟩
   have hq2 : (2:ℝ) < q := by exact_mod_cast (by have := hq.two_le; omega : 2 < q)
   have hq0 := hq.pos
@@ -982,7 +982,7 @@ private theorem best_one : Best 1 2 := by
   exact (div_lt_div_of_pos_right htop (hl.trans hlog)).trans_le
     (div_le_div_of_nonneg_left (log_nonneg (by norm_num)) hl hlog.le)
 
-private theorem two_dvd_ca {n : ℕ} (h : IsCA n) : 2 ∣ n := by
+theorem two_dvd_ca {n : ℕ} (h : IsCA n) : 2 ∣ n := by
   by_cases hn : 2 < n
   · simpa using force_next hn h (by decide : 0 < 1) (one_dvd n) h.1 best_one
   · have : n = 2 := by have := h.1; omega
@@ -1416,7 +1416,7 @@ def GapTests (u : ℕ) : List ℕ → Prop
     (normalizedGap u / (p : ℝ) ≤ normalizedGap (u * p) ∨ (u = 6 ∧ p = 2)) ∧
       GapTests (u * p) ps
 
-private theorem other_rate {u p q : ℕ} (hu : 0 < u) (hp : p.Prime) (hq : q ≠ p) :
+theorem other_rate {u p q : ℕ} (hu : 0 < u) (hp : p.Prime) (hq : q ≠ p) :
     nextRate (u * p) q = nextRate u q := by
   unfold nextRate
   rw [Nat.factorization_mul hu.ne' hp.ne_zero, Finsupp.add_apply, hp.factorization]
@@ -2195,7 +2195,7 @@ private theorem res_pos (n : ℕ) : 0 < resolution n := by
 
 private theorem harmonic_band {n b : ℕ} (hn : 3 ≤ n)
     (h₁ : (1 <<< b) ≤ n ^ resolution n) (h₂ : n ^ resolution n ≤ (1 <<< (b+1))) :
-    (hLow n b:ℝ) ≤ 1048576 * (harmonic n:ℝ) ∧
+    (hLow n b:ℝ) < 1048576 * (harmonic n:ℝ) ∧
     1048576 * (harmonic n:ℝ) ≤ (hHigh n b:ℝ) := by
   have hn' : 0 < n := by omega
   have hnR : (0:ℝ) < n := by exact_mod_cast hn'
@@ -2221,7 +2221,9 @@ private theorem harmonic_band {n b : ℕ} (hn : 3 ≤ n)
   have hz' : (1048576:ℝ) * (1/n) ≤ ((scale/n:ℕ):ℝ)+1 := by
     rw [← mul_div_assoc, mul_one]
     simpa only [scale, Nat.cast_ofNat] using hz.2
-  obtain ⟨h₃,h₄⟩ := offset_bounds hn'
+  have h₃ : eulerMascheroniConstant < (harmonic n : ℝ) - log n := by
+    simpa [eulerMascheroniSeq',hn'.ne'] using eulerMascheroniConstant_lt_eulerMascheroniSeq' n
+  have h₄ := (offset_bounds hn').2
   unfold hLow hHigh
   rw [Nat.cast_add, Nat.cast_ofNat, Nat.cast_add, Nat.cast_add, Nat.cast_ofNat]
   constructor <;> linarith only [h₃,h₄, gamma_bounds.1, gamma_bounds.2, hx',hy',hz']
@@ -2283,11 +2285,11 @@ private theorem exp_harmonic_band {n : ℕ} (hn : 3 ≤ n) :
       (by positivity : (0:ℝ) ≤ (n:ℝ)+1)]
 
 theorem gap_bounds {n b j k : ℕ} (hn : 3 ≤ n) (h : boundsOK n b j k = true) :
-    (lower n b j:ℝ) ≤ (unitGap:ℝ) * (realGap n + sigma 1 n) ∧
+    (lower n b j:ℝ) < (unitGap:ℝ) * (realGap n + sigma 1 n) ∧
     (unitGap:ℝ) * (realGap n + sigma 1 n) ≤ (upper n b k:ℝ) := by
   simp only [boundsOK, Bool.and_eq_true, decide_eq_true_eq] at h
   have hb := harmonic_band hn h.1.1.1 h.1.1.2
-  have hl := log_harmonic_band hb h.1.2 h.2
+  have hl := log_harmonic_band ⟨hb.1.le,hb.2⟩ h.1.2 h.2
   have he := exp_harmonic_band hn
   have h₁ := mul_le_mul he.1 hl.1 (by positivity) (by positivity)
   have h₂ := mul_le_mul he.2 hl.2 ((by positivity : (0:ℝ) ≤ (j:ℝ)*726817).trans hl.1)
@@ -2320,7 +2322,7 @@ theorem step_spec (s : State) (p c : ℕ) (hs : Sound s) (hp : p.Prime)
     (h : valid s p c = true) :
     let v := advance s p c
     Sound v ∧ level v.prime v.denom < level s.prime s.denom ∧
-      v.denom = p * sigma 1 (p ^ s.n.factorization p) ∧ realGap s.n ≤ realGap v.n := by
+      v.denom = p * sigma 1 (p ^ s.n.factorization p) ∧ realGap s.n < realGap v.n := by
   simp only [valid, Bool.and_eq_true, beq_iff_eq, bne_iff_ne, decide_eq_true_eq] at h
   obtain ⟨⟨⟨⟨ha,hb⟩,hr⟩,hg⟩,hi⟩ := h
   let v := advance s p c
@@ -2342,8 +2344,8 @@ theorem step_spec (s : State) (p c : ℕ) (hs : Sound s) (hp : p.Prime)
     simp only [Nat.cast_add, Nat.cast_mul] at hcast
     change (s.high:ℝ) + (unitGap:ℝ)*v.total ≤
       (lower v.n (idx c) (leftIdx c):ℝ) + (unitGap:ℝ)*s.total at hcast
-    change realGap s.n ≤ realGap v.n
-    apply le_of_mul_le_mul_left _ (by exact_mod_cast (by decide : 0 < unitGap) : (0:ℝ) < unitGap)
+    change realGap s.n < realGap v.n
+    apply (mul_lt_mul_iff_right₀ (show (0:ℝ) < unitGap by exact_mod_cast (by decide : 0 < unitGap))).mp
     linarith only [hcast,hl,hs.high]
 
 end A279609Replay
@@ -2353,7 +2355,7 @@ namespace A279609Replay
 open A279609Certificate A279609Product A279609StepProof A279609Terminal
 open ArithmeticFunction (sigma)
 
-/-- Each successful row proves the next adjacent comparison and the real gap inequality. -/
+/-- Each successful row proves the next adjacent comparison and the strict real gap inequality before taking floors. -/
 theorem verify_spec (s : State) (ps cs : List ℕ) (hs : Sound s)
     (hpr : ∀ p ∈ ps, Nat.Prime p) (h : verify s ps cs = true) :
     Adjacent s.n (level s.prime s.denom) ps ∧ GapTests s.n ps := by
@@ -2376,7 +2378,7 @@ theorem verify_spec (s : State) (ps cs : List ℕ) (hs : Sound s)
         exact rest.1
       · unfold normalizedGap
         rw [div_div, Nat.cast_mul]
-        exact div_le_div_of_nonneg_right hgap (by positivity)
+        exact div_le_div_of_nonneg_right hgap.le (by positivity)
 
 theorem initial_rate : nextRate 6 2 = level 2 6 := by
   unfold nextRate

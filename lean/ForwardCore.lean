@@ -1,73 +1,15 @@
-import A279609
+import Growth
 
 /-!
 # Connecting the extended prefix to the large-height theorem
 We use the previously proved H1, H2 and H4. The analytic upper bound
-is only needed at height 74500 and above. The short private lemmas
-for convexity, chaining and the finite prefix are from A279609.lean.
+is only needed at height 74500 and above. Beyond the certificate we
+apply the two-endpoint form of (12) and then take integer parts.
 -/
 namespace A279609Forward
 open Real Set OMA.S_oeis_a279609 CA279609 A279609Certificate A279609StepProof
 open A279609Trace A279609FirstSteps
 open ArithmeticFunction (sigma)
-
-private theorem interpolate {a b e C K s : ℝ} (ha : 0 < a) (hb : 0 < b)
-    (hC : 0 ≤ C) (hK : 0 ≤ K) (hs : s ∈ Icc a b)
-    (hl : C * exp (e*a) ≤ K * log a) (hr : C * exp (e*b) ≤ K * log b) :
-    C * exp (e*s) ≤ K * log s := by
-  have hExp : ConvexOn ℝ (Ioi 0) (fun x : ℝ => exp (e*x)) := by
-    refine ⟨convex_Ioi _, ?_⟩
-    intro x hx y hy u v hu hv huv
-    have h := convexOn_exp.2 (mem_univ (e*x)) (mem_univ (e*y)) hu hv huv
-    simpa only [smul_eq_mul, mul_add, mul_left_comm e] using h
-  have hfun : ConvexOn ℝ (Ioi 0) (fun x : ℝ => C * exp (e*x) - K * log x) :=
-    (hExp.smul hC).sub (strictConcaveOn_log_Ioi.concaveOn.smul hK)
-  have hmax := hfun.le_max_of_mem_Icc ha hb hs
-  exact sub_nonpos.mp (hmax.trans (max_le (sub_nonpos.mpr hl) (sub_nonpos.mpr hr)))
-
-private theorem slope_step {a b e C K : ℝ} {g : ℝ → ℝ}
-    (ha : 100 ≤ a) (hab : a ≤ b) (he : 0 < e) (hC : 0 < C) (hK : 0 < K)
-    (hl : C * exp (e*a) ≤ K * log a) (hr : C * exp (e*b) ≤ K * log b)
-    (hcap : ∀ s ∈ Icc a b, e * s * log s ≤ 3/2)
-    (hg : Continuous g)
-    (hg' : ∀ s : ℝ, 100 ≤ s → ∃ d : ℝ, HasDerivAt g d s ∧
-      exp s * (K * (log s + (3/2)/s)) ≤ d) :
-    g a - exp a * (C * exp (e*a)) ≤ g b - exp b * (C * exp (e*b)) := by
-  let f (s : ℝ) := g s - exp s * (C * exp (e*s))
-  have hcontinuous : Continuous f := by dsimp [f]; fun_prop
-  have hderiv (s : ℝ) (hs : s ∈ Ioo a b) : ∃ w, HasDerivAt f w s ∧ 0 ≤ w := by
-    have hs100 : 100 ≤ s := ha.trans hs.1.le
-    have hspos : 0 < s := by linarith
-    have hsI : s ∈ Icc a b := ⟨hs.1.le, hs.2.le⟩
-    obtain ⟨d, hd, hdge⟩ := hg' s hs100
-    have hi := interpolate (by linarith : 0<a) (by linarith : 0<b) hC.le hK.le hsI hl hr
-    have hc : e * log s ≤ (3/2)/s := by
-      apply (le_div_iff₀ hspos).mpr
-      simpa [mul_right_comm] using hcap s hsI
-    have bound : (1+e) * (C * exp (e*s)) ≤ K * (log s + (3/2)/s) := calc
-      _ ≤ (1+e) * (K * log s) := mul_le_mul_of_nonneg_left hi (by linarith)
-      _ = K * (log s + e * log s) := by ring
-      _ ≤ _ := mul_le_mul_of_nonneg_left (add_le_add (le_refl (log s)) hc) hK.le
-    have hlin : HasDerivAt (fun x : ℝ => e*x) e s := by
-      apply hasDerivAt_const_mul
-    have hpow : HasDerivAt (fun x : ℝ => exp x * (C * exp (e*x)))
-        (exp s * ((1+e) * (C * exp (e*s)))) s := by
-      rw [show exp s * ((1+e) * (C * exp (e*s))) =
-        exp s * (C * exp (e*s)) + exp s * (C * (exp (e*s) * e)) by ring]
-      exact (Real.hasDerivAt_exp s).mul (hlin.exp.const_mul C)
-    exact ⟨_, hd.sub hpow,
-      sub_nonneg.mpr ((mul_le_mul_of_nonneg_left bound (exp_pos s).le).trans hdge)⟩
-  have hmono : MonotoneOn f (Icc a b) := by
-    apply monotoneOn_of_deriv_nonneg (convex_Icc a b) hcontinuous.continuousOn
-    · rw [interior_Icc]
-      intro x hx
-      obtain ⟨w, hd, _⟩ := hderiv x hx
-      exact hd.differentiableAt.differentiableWithinAt
-    · rw [interior_Icc]
-      intro x hx
-      obtain ⟨w, hd, hw⟩ := hderiv x hx
-      rwa [hd.deriv]
-  exact hmono (left_mem_Icc.mpr hab) (right_mem_Icc.mpr hab) hab
 
 private theorem chain {P : ℕ → Prop} {f : ℕ → ℤ}
     (h : ∀ m n : ℕ, P m → P n → m < n → (∀ k, m < k → k < n → ¬ P k) → f m ≤ f n)
@@ -185,16 +127,14 @@ theorem monotonicity (ps : List ℕ) (ho : Ordered 12 (nextRate 6 2) ps)
     (robin : ∀ j : ℕ, 74500 ≤ log j →
       (sigma 1 j : ℝ) / j ≤ exp eulerMascheroniConstant * log (log j)) :
     Monotonicity := by
-  obtain ⟨g, hg, values, slope⟩ := A279609.smoothBound
   intro m n hm hn hmn
   apply chain (P := IsCA) (f := F) ?_ m n hm hn hmn
   intro a b ha hb hab hadj
   by_cases hcut : log (b : ℝ) ≤ 65588
   · exact A279609Replay.h1 a b ha hb hab hcut
-  obtain ⟨hm0, hstart, e, C, he, hC, hleft, hright, hcap⟩ :=
+  obtain ⟨hm0, hstart, _⟩ :=
     CA279609.supportBound a b ha hb hab hadj (lt_of_not_ge hcut)
   have ha0 : 0 < (a : ℝ) := by exact_mod_cast (by omega : 0 < a)
-  have hb0 : 0 < (b : ℝ) := by exact_mod_cast (by omega : 0 < b)
   have hab' : log (a : ℝ) ≤ log (b : ℝ) := Real.log_le_log ha0 (by exact_mod_cast hab.le)
   have ha12 := twelve_dvd ha hm0
   by_cases hbv : b ≤ 12 * ps.prod
@@ -205,11 +145,13 @@ theorem monotonicity (ps : List ℕ) (ho : Ordered 12 (nextRate 6 2) ps)
     (lt_of_not_ge hbv) ha12
   have hlarge : 74500 ≤ log a := hv.trans (Real.log_le_log (by exact_mod_cast hvpos)
     (by exact_mod_cast Nat.le_of_dvd (by omega : 0 < a) hd))
-  have h := slope_step hstart hab' he hC (exp_pos eulerMascheroniConstant)
-    (hleft.trans_le (robin a hlarge)) (hright.trans_le (robin b (hlarge.trans hab'))) hcap hg slope
-  rw [values a (by omega), values b (by omega), exp_log ha0, exp_log hb0, hleft, hright,
-    mul_div_cancel₀ _ ha0.ne', mul_div_cancel₀ _ hb0.ne'] at h
-  simpa only [F, Int.floor_sub_natCast] using Int.floor_mono h
+  have h := A279609Growth.growth_of_endpoints ha hb hab hadj hstart (by linarith)
+    (robin a hlarge) (robin b (hlarge.trans hab'))
+  have hdiff : 0 < (b : ℝ) - a := sub_pos.mpr (by exact_mod_cast hab)
+  have hlog : 0 < log b := by linarith
+  have hD := sub_pos.mp (lt_trans (by positivity) h)
+  simpa only [F, A279609Converse.D, A279609Converse.B, Int.floor_sub_natCast]
+    using Int.floor_mono hD.le
 
 end A279609Forward
 #print axioms A279609Forward.monotonicity

@@ -1,4 +1,4 @@
-import Reverse
+import Oscillation
 import ForwardCore
 import Extended
 import Robin1984.Equivalence.LargeHeightRobin
@@ -54,9 +54,15 @@ end A279609Equivalence
 #print OMA.S_oeis_a279609.F
 #print OMA.S_oeis_a279609.Monotonicity
 #print A279609Converse.EventuallyNondecreasing
+#print A279609Converse.B
 #print A279609Converse.D
 #print A279609Converse.BoundedBelow
+#print OMA.R_oeis_a279609_R1.H3
+#check A279609Converse.proposition5
+#check A279609Growth.equation12
 #check A279609Equivalence.main
+#print axioms A279609Converse.proposition5
+#print axioms A279609Growth.equation12
 #print axioms A279609Equivalence.monotonicity_of_rh
 #print axioms A279609Converse.rh_of_monotonicity
 #print axioms A279609Equivalence.rh_iff_monotonicity

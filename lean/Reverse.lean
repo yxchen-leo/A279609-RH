@@ -14,6 +14,19 @@ namespace A279609Converse
 open Real Filter Asymptotics Robin1984 OMA.S_oeis_a279609
 open ArithmeticFunction (sigma)
 
+/-- The oscillation input shared by the converse and Proposition 5. -/
+theorem lcm_omega (hNotRH : ¬ RiemannHypothesis) :
+    ∃ b : ℝ, 0 < b ∧ b < 1/2 ∧
+      Robin1984.AtTopOmegaPlus lcmRobinLogMarginFloor (fun x : ℝ => x ^ (-b)) := by
+  obtain ⟨b, hbPos, hbHalf, hJ⟩ :=
+    exists_nicolasJ_omegaMinus_of_not_riemannHypothesis hNotRH
+  have hbOne : b < 1 := lt_trans hbHalf (by norm_num)
+  have hNicolas : Robin1984.AtTopOmegaMinus nicolasLogMertensOscillation
+      (fun x : ℝ => x ^ (-b)) :=
+    nicolasLogMertensOscillation_omegaMinus_of_J_proved_upper hbOne hJ
+  exact ⟨b, hbPos, hbHalf,
+    lcmRobinLogMarginFloor_atTopOmegaPlus_of_nicolasOmegaMinus hbHalf hNicolas⟩
+
 /-- The logarithmic lcm margin under failure of RH cannot be bounded by a
 fixed multiple of the reciprocal log-height, even just eventually. -/
 theorem rh_of_upper {C : ℝ} (hC : 0 < C)
@@ -22,15 +35,7 @@ theorem rh_of_upper {C : ℝ} (hC : 0 < C)
     RiemannHypothesis := by
   by_contra hNotRH
   obtain ⟨N,hN⟩ := eventually_atTop.1 h
-  choose b _hbPos hbHalf hJ using
-    exists_nicolasJ_omegaMinus_of_not_riemannHypothesis hNotRH
-  have hbOne : b < 1 := lt_trans hbHalf (by norm_num)
-  have hNicolas : Robin1984.AtTopOmegaMinus nicolasLogMertensOscillation
-      (fun x : ℝ => x ^ (-b)) :=
-    nicolasLogMertensOscillation_omegaMinus_of_J_proved_upper hbOne hJ
-  have hMarginOmega : Robin1984.AtTopOmegaPlus lcmRobinLogMarginFloor
-      (fun x : ℝ => x ^ (-b)) :=
-    lcmRobinLogMarginFloor_atTopOmegaPlus_of_nicolasOmegaMinus hbHalf hNicolas
+  obtain ⟨b, _, hbHalf, hMarginOmega⟩ := lcm_omega hNotRH
   have hError : IsLittleO atTop (fun x => C / 24 * lcmLagariasErrorFloor x)
       (fun x : ℝ => x ^ (-b)) :=
     (lcmLagariasErrorFloor_isLittleO_rpow_neg hbHalf).const_mul_left (C / 24)

@@ -547,15 +547,21 @@ theorem lower_endpoint {e : ℝ} {m : ℕ} {L : ℝ} (hm : 1 < m) (he : 0 < e)
   norm_num at h2
   linarith [log_two_lt_d9]
 
-theorem h2 : OMA.R_oeis_a279609_R1.H2 := by
-  intro m n hm hn hmn hadj hcut
+/-- The analytic threshold is 65536, slightly below the end of the first certificate. -/
+theorem support_at_height {m n : ℕ} (hm : IsCA m) (hn : IsCA n) (hmn : m < n)
+    (hadj : ∀ k : ℕ, m < k → k < n → ¬ IsCA k) (hcut : 65536 ≤ log n) :
+    5040 < m ∧ 100 ≤ log m ∧
+    ∃ e C : ℝ, 0 < e ∧ 0 < C ∧
+      C * exp (e * log m) = (sigma 1 m : ℝ) / m ∧
+      C * exp (e * log n) = (sigma 1 n : ℝ) / n ∧
+      ∀ s ∈ Icc (log m) (log n), e * s * log s ≤ 3 / 2 := by
   obtain ⟨e,he,hm',hn',heq⟩ := common_support hm hn hmn hadj
   have hn2 : 2 < n := by
     have h := log_le_sub_one_of_pos (show (0:ℝ)<n by exact_mod_cast (by have := hn.1; omega : 0<n))
     by_contra! hle
     linarith [show (n:ℝ) ≤ 2 by exact_mod_cast hle]
-  have hc := exponent_cap hn2 he hn' (by linarith)
-  obtain ⟨h5040,h100⟩ := lower_endpoint hm.1 he hm' (by linarith : 65536 ≤ log n) hc
+  have hc := exponent_cap hn2 he hn' hcut
+  obtain ⟨h5040,h100⟩ := lower_endpoint hm.1 he hm' hcut hc
   have H {k : ℕ} (hk : 0 < k) :
       exp (score e k) * exp (e*log k) = (sigma 1 k : ℝ) / k := by
     rw [← exp_add]; simp [score,height,exp_sub,exp_log,show (0:ℝ)<k by exact_mod_cast hk,
@@ -566,6 +572,10 @@ theorem h2 : OMA.R_oeis_a279609_R1.H2 := by
   have hnpos : 0 ≤ e * log n := by have := hs.2; nlinarith [mul_nonneg he.le (by linarith : 0 ≤ log n)]
   exact (mul_le_mul (mul_le_mul_of_nonneg_left hs.2 he.le)
     (log_le_log (by linarith) hs.2) (log_nonneg hs1) hnpos).trans hc
+
+theorem h2 : OMA.R_oeis_a279609_R1.H2 := by
+  intro m n hm hn hmn hadj hcut
+  exact support_at_height hm hn hmn hadj (by linarith)
 end CA279609
 
 theorem CA279609.supportBound : OMA.R_oeis_a279609_R1.H2 := CA279609.h2
@@ -739,15 +749,15 @@ private theorem log_inv_mono {v u : ℝ} (hv : 1 ≤ v) (hu : v ≤ u) :
   linarith
 
 private theorem exp_slack {s : ℝ} (hs : 100 ≤ s) :
-    log s + (3/2)/s ≤ exp s * ((1/50)/s) := by
+    log s + (151/100)/s ≤ exp s * ((1/100)/s) := by
   have hp : 0 < s := by linarith
   have he := sum_le_exp_of_nonneg hp.le 5
   norm_num [Finset.sum_range_succ, Nat.factorial_succ] at he
   have h2 : 10000 ≤ s^2 := by nlinarith [mul_nonneg (sub_nonneg.mpr hs) (by linarith : 0 ≤ s+100)]
-  have he' : 50*s^2 ≤ exp s := by
+  have he' : 100*s^2 ≤ exp s := by
     nlinarith [mul_nonneg (sub_nonneg.mpr h2) (sq_nonneg s), pow_nonneg hp.le 3]
   have hl := log_le_sub_one_of_pos hp
-  have hr : (3/2)/s ≤ 1 := (div_le_one hp).2 (by linarith)
+  have hr : (151/100)/s ≤ 1 := (div_le_one hp).2 (by linarith)
   calc
     _ ≤ s := by linarith
     _ ≤ _ := by field_simp; nlinarith
@@ -782,8 +792,10 @@ theorem witness_interp (k : ℕ) (hk : 0 < k) :
   simp [witness,envelope,profile,max_eq_left (log_nonneg h),exp_log (by positivity : 0 < (k : ℝ)),
     harmonicExtension,(extension_harmonic k).tsum_eq]
 
-theorem witness_slope {s : ℝ} (hs : 100 ≤ s) :
-    ∃ d, HasDerivAt witness d s ∧ exp s * (exp eulerMascheroniConstant * (log s + (3/2)/s)) ≤ d := by
+/-- The strict derivative estimate in log coordinates, retaining the margin for (12). -/
+theorem witness_slope_strict {s : ℝ} (hs : 100 ≤ s) :
+    ∃ d, HasDerivAt witness d s ∧
+      exp s * (exp eulerMascheroniConstant * (log s + (151/100)/s)) < d := by
   let x := exp s
   let u := profile s
   let v := s + eulerMascheroniConstant
@@ -807,12 +819,11 @@ theorem witness_slope {s : ℝ} (hs : 100 ≤ s) :
   have hm : log s + (38/25)/s ≤ log u + 1/u := hc.trans hl
   have hg : x * exp eulerMascheroniConstant ≤ exp u := by
     rw [← exp_add]; exact exp_le_exp.mpr hu
-  let A := log s + (3/2)/s
-  have hA : 0 ≤ A := add_nonneg (log_nonneg (by linarith)) (by positivity)
+  let A := log s + (151/100)/s
   have hmul : exp u * (log u + 1/u) ≥ (x * exp eulerMascheroniConstant) * (log s + (38/25)/s) :=
     mul_le_mul hg hm (by positivity [log_nonneg (by linarith : 1 ≤ s)]) (exp_pos _).le
   have hmain : (x+1)*A ≤ x*(log s + (38/25)/s) := by
-    have ht : log s + (38/25)/s = A + (1/50)/s := by dsimp [A]; ring
+    have ht : log s + (38/25)/s = A + (1/100)/s := by dsimp [A]; ring
     rw [ht]; nlinarith [exp_slack hs, show exp s = x from rfl]
   have hx' : 0 < x+1 := by positivity
   calc
@@ -824,8 +835,18 @@ theorem witness_slope {s : ℝ} (hs : 100 ≤ s) :
         _ = (x * exp eulerMascheroniConstant / (x+1)) * ((x+1)*A) := by field_simp
         _ ≤ _ := mul_le_mul_of_nonneg_left hmain (by positivity)
         _ = _ := by dsimp only [B]; ring
-    _ ≤ _ := mul_le_mul (mul_le_mul_of_nonneg_right hh hx.le) (by linarith)
-      (by positivity [log_nonneg (by linarith : 1 ≤ s)]) (mul_nonneg ((by positivity : 0 ≤ 1/(x+1)).trans hh) hx.le)
+    _ < _ := mul_lt_mul_of_le_of_lt_of_nonneg_of_pos
+      (mul_le_mul_of_nonneg_right hh hx.le) (by linarith only [hmul])
+      (by positivity [log_nonneg (by linarith : 1 ≤ s)])
+      (mul_pos (lt_of_lt_of_le (by positivity : 0 < 1/(x+1)) hh) hx)
+
+theorem witness_slope {s : ℝ} (hs : 100 ≤ s) :
+    ∃ d, HasDerivAt witness d s ∧ exp s * (exp eulerMascheroniConstant * (log s + (3/2)/s)) ≤ d := by
+  obtain ⟨d, hd, h⟩ := witness_slope_strict hs
+  refine ⟨d, hd, le_trans ?_ h.le⟩
+  exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
+    (add_le_add le_rfl (div_le_div_of_nonneg_right (by norm_num) (by linarith)))
+    (exp_pos _).le) (exp_pos _).le
 end A279609
 
 

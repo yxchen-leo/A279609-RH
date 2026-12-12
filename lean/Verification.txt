@@ -25,8 +25,24 @@ A279609Converse.rh_of_monotonicity (h : OMA.S_oeis_a279609.Monotonicity) : Riema
 'A279609Converse.rh_of_boundedBelow' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A279609Converse.rh_of_eventuallyNondecreasing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A279609Converse.rh_of_monotonicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Oscillation ==
+A279609Converse.proposition5 (hNotRH : ¬RiemannHypothesis) :
+  ∃ b β,
+    0 < b ∧
+      0 < β ∧
+        β < 1 / 2 ∧
+          {n |
+              OMA.S_oeis_a279609.IsCA n ∧
+                A279609Converse.D n < -b * ↑n * Real.log (Real.log ↑n) / Real.log ↑n ^ β}.Infinite
+'A279609Converse.proposition5' depends on axioms: [propext, Classical.choice, Quot.sound]
 == Extended ==
 'A279609Extended.steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Growth ==
+A279609Growth.equation12 (robin : OMA.R_oeis_a279609_R1.H3) {m n : ℕ} (hm : OMA.S_oeis_a279609.IsCA m)
+  (hn : OMA.S_oeis_a279609.IsCA n) (hmn : m < n) (hadj : ∀ (k : ℕ), m < k → k < n → ¬OMA.S_oeis_a279609.IsCA k)
+  (hm100 : 100 ≤ Real.log ↑m) (hn65536 : 65536 ≤ Real.log ↑n) :
+  Real.exp Real.eulerMascheroniConstant * (↑n - ↑m) / (100 * Real.log ↑n) < A279609Converse.D n - A279609Converse.D m
+'A279609Growth.equation12' depends on axioms: [propext, Classical.choice, Quot.sound]
 == ForwardCore ==
 'A279609Forward.monotonicity' depends on axioms: [propext, Classical.choice, Quot.sound]
 == Equivalence ==
@@ -49,13 +65,32 @@ def A279609Converse.EventuallyNondecreasing : Prop :=
   ∀ (m n : ℕ),
     N ≤ m →
       OMA.S_oeis_a279609.IsCA m → OMA.S_oeis_a279609.IsCA n → m < n → OMA.S_oeis_a279609.F m ≤ OMA.S_oeis_a279609.F n
+def A279609Converse.B : ℕ → ℝ :=
+fun n => ↑(harmonic n) + Real.exp ↑(harmonic n) * Real.log ↑(harmonic n)
 def A279609Converse.D : ℕ → ℝ :=
 fun n => A279609Converse.B n - ↑((ArithmeticFunction.sigma 1) n)
 def A279609Converse.BoundedBelow : Prop :=
 ∃ L, ∀ (n : ℕ), OMA.S_oeis_a279609.IsCA n → L ≤ A279609Converse.D n
+def OMA.R_oeis_a279609_R1.H3 : Prop :=
+∀ (n : ℕ),
+  5040 < n → ↑((ArithmeticFunction.sigma 1) n) / ↑n ≤ Real.exp Real.eulerMascheroniConstant * Real.log (Real.log ↑n)
+A279609Converse.proposition5 (hNotRH : ¬RiemannHypothesis) :
+  ∃ b β,
+    0 < b ∧
+      0 < β ∧
+        β < 1 / 2 ∧
+          {n |
+              OMA.S_oeis_a279609.IsCA n ∧
+                A279609Converse.D n < -b * ↑n * Real.log (Real.log ↑n) / Real.log ↑n ^ β}.Infinite
+A279609Growth.equation12 (robin : OMA.R_oeis_a279609_R1.H3) {m n : ℕ} (hm : OMA.S_oeis_a279609.IsCA m)
+  (hn : OMA.S_oeis_a279609.IsCA n) (hmn : m < n) (hadj : ∀ (k : ℕ), m < k → k < n → ¬OMA.S_oeis_a279609.IsCA k)
+  (hm100 : 100 ≤ Real.log ↑m) (hn65536 : 65536 ≤ Real.log ↑n) :
+  Real.exp Real.eulerMascheroniConstant * (↑n - ↑m) / (100 * Real.log ↑n) < A279609Converse.D n - A279609Converse.D m
 A279609Equivalence.main :
   (RiemannHypothesis ↔ OMA.S_oeis_a279609.Monotonicity) ∧
     (RiemannHypothesis ↔ A279609Converse.EventuallyNondecreasing) ∧ (RiemannHypothesis ↔ A279609Converse.BoundedBelow)
+'A279609Converse.proposition5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A279609Growth.equation12' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A279609Equivalence.monotonicity_of_rh' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A279609Converse.rh_of_monotonicity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A279609Equivalence.rh_iff_monotonicity' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -74,9 +109,13 @@ Replaying ReverseEndpoints
 OK ReverseEndpoints
 Replaying Reverse
 OK Reverse
-Replaying ForwardCore
-OK ForwardCore
+Replaying Oscillation
+OK Oscillation
 Replaying Extended
 OK Extended
+Replaying Growth
+OK Growth
+Replaying ForwardCore
+OK ForwardCore
 Replaying Equivalence
 OK Equivalence

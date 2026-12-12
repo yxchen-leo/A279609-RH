@@ -33,9 +33,27 @@ theorem rh_iff_monotonicity :
 | All three equivalences | [`A279609Equivalence.main`](lean/Equivalence.lean) |
 | Monotonicity implies RH | [`rh_of_monotonicity`](lean/Reverse.lean), [transfer from CA numbers](lean/ReverseCore.lean), [shifted logarithm](lean/ReverseBound.lean), [endpoint bounds](lean/ReverseEndpoints.lean) |
 | RH implies monotonicity | [Analytic and finite ranges](lean/ForwardCore.lean), [extended certificate](lean/Extended.lean) |
+| Proposition 5, negative excursions if RH fails | [`A279609Converse.proposition5`](lean/Oscillation.lean) |
+| Equation (12), strict growth under Robin's bound | [`A279609Growth.equation12`](lean/Growth.lean) |
 | Original definitions, finite prefix, support and derivative estimates | [`A279609.lean`](lean/A279609.lean) |
 
-The paper proves a stronger quantitative statement in Proposition 5 and a sharper growth estimate in equation (12). The Lean proof establishes Theorem 1 using the alternative bounds described in Section 8. The [audit](lean/Verification.txt) reports only `propext`, `Classical.choice` and `Quot.sound` for the final theorem.
+## Quantitative bounds
+
+**Proposition 5.** If RH fails, there is an exponent $`0<\beta<1/2`$ for which infinitely many colossally abundant numbers satisfy
+
+$$
+D(n)<-\frac{n\log\log n}{(\log n)^\beta}.
+$$
+
+The proof takes $`b=1`$ in the paper's statement. Section 8 explains how the Lean proof chooses the exponent.
+
+**Equation (12).** Let $`m<n`$ be consecutive colossally abundant numbers with $`\log m\ge 100`$ and $`\log n\ge 65\,536`$. Robin's bound at the two endpoints suffices for
+
+$$
+D(n)-D(m)>\frac{e^\gamma(n-m)}{100\log n}.
+$$
+
+Here $`\gamma`$ is Euler's constant. The [axiom audit](lean/Verification.txt) reports only `propext`, `Classical.choice` and `Quot.sound` for Theorem 1 and both quantitative results.
 
 ## Reproduce the calculations
 
@@ -56,15 +74,15 @@ cd lean
 lake exe cache get
 lake build +Equivalence:olean
 lake env lean Equivalence.lean
-lake env lean -j1 --run Replay.lean A279609 ReverseCore ReverseBound ReverseEndpoints Reverse Extended ForwardCore Equivalence
+lake env lean -j1 --run Replay.lean A279609 ReverseCore ReverseBound ReverseEndpoints Reverse Oscillation Extended Growth ForwardCore Equivalence
 ```
 
-The cache command is optional. The last command replays the declarations in the eight project modules using Lean's kernel and each module's imported environment. The Python checks can be run separately. See the [reproduction notes](lean/README.txt) for details.
+The cache command is optional. The last command replays the declarations in the ten project modules using Lean's kernel and each module's imported environment. The Python checks can be run separately. See the [reproduction notes](lean/README.txt) for details.
 
 ## Manuscript and citation
 
-The [11-page PDF](paper/A279609.pdf) was compiled from [main.tex](paper/main.tex) and [support.pdf](paper/support.pdf). To rebuild, run `pdflatex -no-shell-escape main.tex` twice from the `paper` directory. The [figure script](verification/figure.py) requires ReportLab only if you want to regenerate the figure.
+The [11-page PDF](paper/A279609.pdf) was compiled from [main.tex](paper/main.tex) and [support.pdf](paper/support.pdf). From the `paper` directory, run `tectonic main.tex` or run `pdflatex -no-shell-escape main.tex` twice. The [figure script](verification/figure.py) requires ReportLab only if you want to regenerate the figure.
 
-> Chen Yanxi. *The Riemann hypothesis and the Lagarias difference on colossally abundant numbers*. Preprint, 11 December 2026. [Repository and citation metadata](CITATION.cff).
+> Chen Yanxi. *The Riemann hypothesis and the Lagarias difference on colossally abundant numbers*. Preprint, revised 12 December 2026. [Repository and citation metadata](CITATION.cff).
 
 The manuscript is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [NOTICE](NOTICE.md) for source credits and software licenses. OpenAI Codex helped develop the arguments, generate and test the code, and write most of the manuscript. At the time of deposit, the manuscript had not undergone human mathematical verification.

@@ -2,7 +2,14 @@
 
 **Chen Yanxi** · [英文论文](paper/A279609.pdf) · [Lean 主定理](lean/Equivalence.lean) · [核验记录](lean/Verification.txt) · [English](README.md) · [Hexagon](https://hexagonmath.org/2612.01228)
 
-本分支使用 **Lean 4.35.0**。论文第 8 节链接到[最新源码](https://github.com/yxchen-leo/A279609-RH/tree/main/lean)，并保留 [`33b2c7c` 的证明](https://github.com/yxchen-leo/A279609-RH/tree/33b2c7cfde54a4377f21d0a679b5bb902d571727/lean)，其文件树与 [Palomar 核验的提交](https://github.com/yxchen-leo/A279609-RH/tree/0d578ed0f8abbd0e4b092d33cd9597bcd878ac56) 相同。另有 [Lean 4.33.1 分支](https://github.com/yxchen-leo/A279609-RH/tree/lean4.33.1) 用于复现旧版和适配 Prove2.me。
+[论文和配套源文件](paper/) 只在 `main` 维护。这里的 TeX 正文和配图与提交给 [Hexagon](https://hexagonmath.org/2612.01228) 的文件一致。平台公开页展示的是最近获批的版本，正在审核的修订可能尚未显示。
+
+任选一个分支即可独立核验论文的三个等价式和配套结论。两个分支分别使用各自的 Lean 工具链和编译缓存。
+
+| 分支 | Lean 版本 | 按论文顺序核验 | 额外核验 |
+| --- | --- | --- | --- |
+| [main](https://github.com/yxchen-leo/A279609-RH/tree/main) | 4.35.0 | [Paper.lean](lean/Paper.lean) | [Palomar 对照检查](lean/PORTING.md) |
+| [lean4.33.1](https://github.com/yxchen-leo/A279609-RH/tree/lean4.33.1) | 4.33.1 | [Paper.lean](https://github.com/yxchen-leo/A279609-RH/blob/lean4.33.1/lean/Paper.lean) | [Prove2.me 适配版](https://github.com/yxchen-leo/A279609-RH/tree/lean4.33.1/prove2me) |
 
 [OEIS A279609](https://oeis.org/A279609) 按从小到大的顺序取所有 colossally abundant numbers（下称 CA 数），计算调和数表达式与约数和的差，再向下取整。前六项是 0、0、0、2、6、34。整数 $n\gt 1$ 是 CA 数，当且仅当存在 $\varepsilon\gt 0$ 使得 $\sigma(n)/n^{1+\varepsilon}$ 在所有大于 1 的整数中取得最大值。若有并列，全部计入。
 
@@ -55,6 +62,8 @@ $$
 这里 $\gamma$ 是欧拉常数。[Lean 证明](lean/Growth.lean) 先证明端点估计，再由适用于所有大于 5,040 的整数的 Robin 上界推出 `A279609Growth.equation12`。
 
 ## Palomar 形式化证明
+
+本分支包含从 Robin1984 和 PrimeNumberTheoremAnd 移植的解析数论源码。其余依赖见 [Lake 清单](lean/lake-manifest.json)。核验论文不需要下载另一个分支，也无需登录任何证明平台。
 
 [独立题面](lean/Challenge.lean) 只导入 Mathlib，列出定理 1 的三个等价条件。题面保留的唯一待证位置供 Comparator 对照使用。[证明入口](lean/Solution.lean) 导入论文的 Lean 证明，利用取整公式将数列的两种写法对应起来。证明不导入题面。
 

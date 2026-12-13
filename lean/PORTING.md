@@ -26,9 +26,13 @@ The proof does not assume a strict Robin inequality as an extra axiom.
 
 The comparison covers Theorem 1 of the [paper](../paper/main.tex).
 The supporting lemmas and numerical checks are compiled as part of
-`Paper`. They are not individual Comparator targets. Section 8 of the revised paper links to the
-[Lean 4.35.0 sources](https://github.com/yxchen-leo/A279609-RH/tree/33b2c7cfde54a4377f21d0a679b5bb902d571727/lean).
-The Lean 4.33.1 audit in version 2 refers to the [original snapshot](https://github.com/yxchen-leo/A279609-RH/tree/73d4a7aa3ce18e2d4f246a3053d3c1aeaf73880f).
+`Paper`. They are not individual Comparator targets. The [manuscript](../paper/A279609.pdf)
+is maintained on [main](https://github.com/yxchen-leo/A279609-RH/tree/main/paper). Both
+[Lean 4.35.0](https://github.com/yxchen-leo/A279609-RH/tree/main/lean) and
+[Lean 4.33.1](https://github.com/yxchen-leo/A279609-RH/tree/lean4.33.1/lean) include the full
+proof in manuscript order. Use the toolchain, manifest and build directory of
+the chosen branch. Neither build checks out the other branch.
+
 The paper, its Python appendix, the comparison between formal and informal
 statements, and the novelty of the result are outside the kernel check.
 

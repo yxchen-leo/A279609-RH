@@ -2,7 +2,14 @@
 
 **Chen Yanxi** · December 2026 · [English preprint](paper/A279609.pdf) · [Main Lean theorem](lean/Equivalence.lean) · [Verification log](lean/Verification.txt) · [中文说明](README.zh-CN.md) · [Hexagon](https://hexagonmath.org/2612.01228)
 
-This branch uses **Lean 4.35.0**. Section 8 links to the [latest sources](https://github.com/yxchen-leo/A279609-RH/tree/main/lean) and the [proofs at `33b2c7c`](https://github.com/yxchen-leo/A279609-RH/tree/33b2c7cfde54a4377f21d0a679b5bb902d571727/lean). That commit has the same tree as [the submission checked by Palomar](https://github.com/yxchen-leo/A279609-RH/tree/0d578ed0f8abbd0e4b092d33cd9597bcd878ac56). The [Lean 4.33.1 branch](https://github.com/yxchen-leo/A279609-RH/tree/lean4.33.1) preserves the earlier implementation and targets Prove2.me.
+The [paper](paper/A279609.pdf) is maintained on `main`. Its [TeX source and figure](paper/) match the files submitted to [Hexagon](https://hexagonmath.org/2612.01228). The public record shows the latest approved version. A submitted revision may still be under review.
+
+Choose one branch to check the proofs. Each branch proves all three equivalences and the supporting results in the paper using its own Lean project. The two builds use different toolchains and caches.
+
+| Branch | Lean | Proof in manuscript order | Additional checks |
+| --- | --- | --- | --- |
+| [main](https://github.com/yxchen-leo/A279609-RH/tree/main) | 4.35.0 | [Paper.lean](lean/Paper.lean) | [Palomar comparison](lean/PORTING.md) |
+| [lean4.33.1](https://github.com/yxchen-leo/A279609-RH/tree/lean4.33.1) | 4.33.1 | [Paper.lean](https://github.com/yxchen-leo/A279609-RH/blob/lean4.33.1/lean/Paper.lean) | [Prove2.me adaptation](https://github.com/yxchen-leo/A279609-RH/tree/lean4.33.1/prove2me) |
 
 Is the floor of the Lagarias difference nondecreasing along the colossally abundant numbers? Gene Ward Smith posed this question in [OEIS A279609](https://oeis.org/A279609). The first terms are `0, 0, 0, 2, 6, 34`. The difference drops from about 0.83 at 6 to about 0.32 at 12, while both floors are zero.
 
@@ -83,7 +90,9 @@ This checks file digests, compares the program in Appendix A with [verify.py](ve
 
 ## Check the proof in Lean
 
-The [Palomar verification](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48951771758) covers the three equivalences of Theorem 1. The [Palomar specification](lean/Challenge.lean) states the three equivalences using Mathlib alone. Its single placeholder belongs to the independent statement. The [proof](lean/Solution.lean) imports the manuscript development and identifies the two formulas for the integer term. See the [porting notes](lean/PORTING.md) for the exact scope, the adapted analytic libraries and the original Lean 4.33.1 snapshot.
+The main project contains the analytic sources adapted from Robin1984 and PrimeNumberTheoremAnd. Its external packages are listed in the [Lake manifest](lean/lake-manifest.json). The proof of the paper is independent of the other branch and of the verification services.
+
+The [Palomar verification record](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48951771758) covers the three equivalences of Theorem 1. The [Palomar specification](lean/Challenge.lean) states the three equivalences using Mathlib alone. Its single placeholder belongs to the independent statement. The [proof](lean/Solution.lean) imports the manuscript development and identifies the two formulas for the integer term. See the [porting notes](lean/PORTING.md) for the exact scope, the adapted analytic libraries and the Lean 4.33.1 project.
 
 Use [Elan](https://github.com/leanprover/elan) with Lean 4.35.0. The [manifest](lean/lake-manifest.json) fixes the dependency revisions. Run the following from the repository root. The first build may take considerable time.
 

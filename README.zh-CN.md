@@ -1,8 +1,8 @@
 # A279609 单调性与黎曼猜想
 
-**Chen Yanxi** · [英文论文](paper/A279609.pdf) · [Lean 主定理](lean/Equivalence.lean) · [核验记录](lean/Verification.txt) · [English](README.md) · [Hexagon](https://hexagonmath.org/2612.01228)
+**Chen Yanxi** · [英文论文](https://github.com/yxchen-leo/A279609-RH/blob/main/paper/A279609.pdf) · [Lean 主定理](lean/Equivalence.lean) · [核验记录](lean/Verification.txt) · [English](README.md) · [Hexagon](https://hexagonmath.org/2612.01228)
 
-本分支使用 **Lean 4.33.1**，保留[论文第 2 版](https://hexagonmath.org/2612.01228v2)所用的完整证明和核验记录。新版论文和 Lean 4.35.0 证明见 [main 分支](https://github.com/yxchen-leo/A279609-RH/tree/main)。两个版本需使用各自的依赖和编译缓存。
+[论文及配套源文件](https://github.com/yxchen-leo/A279609-RH/tree/main/paper) 只在 `main` 维护。本分支包含同一篇论文的 **Lean 4.33.1 完整证明**。构建证明无需检出 `main`，也无需连接 Prove2.me。[Lean 4.35.0 项目](https://github.com/yxchen-leo/A279609-RH/tree/main/lean) 使用独立的工具链和依赖缓存。
 
 [OEIS A279609](https://oeis.org/A279609) 按从小到大的顺序取所有 colossally abundant numbers（下称 CA 数），计算调和数表达式与约数和的差，再向下取整。前六项是 0、0、0、2、6、34。整数 $n\gt 1$ 是 CA 数，当且仅当存在 $\varepsilon\gt 0$ 使得 $\sigma(n)/n^{1+\varepsilon}$ 在所有大于 1 的整数中取得最大值。若有并列，全部计入。
 
@@ -77,7 +77,9 @@ lake env lean Paper.lean
 python -I verification/check.py
 ```
 
-程序会复算论文中的 6,663 步整数比较，并在临时目录里重新生成延长证书。额外的 857 步让有限计算与解析定理的适用范围衔接起来。
+程序会复算论文中的 6,663 步整数比较，对照 Lean 数据，并在临时目录里重新生成延长证书。额外的 857 步让有限计算与解析定理的适用范围衔接起来。
+
+默认检查只读取本分支的文件。若要核对论文附录 A 的程序和摘要值，可在命令末尾加上 `--paper-dir`，后接 [main 分支论文目录](https://github.com/yxchen-leo/A279609-RH/tree/main/paper) 在本机的路径。
 
 [核验记录](lean/Verification.txt) 列出了 10 个编号结论、式（1）至（17）及有关计算的 Lean 陈述和公理依赖。两份主定理证明都只依赖 `propext`、`Classical.choice` 和 `Quot.sound`。构建证明后还可重放全部 29 个论文模块，命令见 [Lean 复现说明](lean/README.txt)。
 

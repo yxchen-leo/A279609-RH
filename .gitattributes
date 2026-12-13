@@ -1,6 +1,5 @@
-# Preserve the exact bytes named in the two SHA256SUMS files.
+# Preserve the exact bytes listed in lean/SHA256SUMS.
 lean/** -text
-paper/** -text
 *.pdf binary
 *.md text eol=lf
 *.cff text eol=lf

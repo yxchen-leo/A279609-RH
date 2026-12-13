@@ -1,6 +1,6 @@
 # A279609 on Prove2.me
 
-[Public theorem](https://prove2.me/theorems/02167da3-d204-57b3-abdf-0ce4c6049e46) · [Proof dependencies](https://prove2.me/theorems/02167da3-d204-57b3-abdf-0ce4c6049e46?view=graph) · [Theorem 1 in the paper](https://hexagonmath.org/2612.01228v2) · [中文说明](../README.zh-CN.md)
+[Public theorem](https://prove2.me/theorems/02167da3-d204-57b3-abdf-0ce4c6049e46) · [Proof dependencies](https://prove2.me/theorems/02167da3-d204-57b3-abdf-0ce4c6049e46?view=graph) · [Theorem 1 in the paper](https://github.com/yxchen-leo/A279609-RH/blob/main/paper/A279609.pdf) · [中文说明](../README.zh-CN.md)
 
 Prove2.me verified `A279609Equivalence.main` on 13 December 2026. The proof submission received `ACCEPTED` and the public theorem has status `Proved`. The theorem gives three equivalences with Mathlib’s Riemann hypothesis. The check covers this theorem, including every tied maximizer. It does not decide RH or certify the rest of the paper.
 
@@ -13,7 +13,7 @@ python -I prove2me/build.py
 python -I prove2me/build.py --output solution.lean
 ```
 
-The first command reconstructs the exact submitted bytes in memory and checks their SHA-256 digest. The second also writes them to a new file, refusing to overwrite an existing file. No network access, account or token is needed for either command.
+The first command reconstructs the exact submitted bytes in memory and checks their SHA-256 digest. The second also writes them to a new file, refusing to overwrite an existing file. No network access, account or token is needed for either command. The historical source address in the accepted file is part of its original comment. The builder reads only local files and never fetches that address.
 
 | Submission property | Value |
 | --- | --- |

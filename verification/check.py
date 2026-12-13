@@ -1,4 +1,5 @@
-"""Check the published source bundle and independently regenerate the integer data."""
+"""Check the Lean files and integer data, optionally comparing the paper on main."""
+from argparse import ArgumentParser
 from hashlib import sha256
 from pathlib import Path
 from shutil import copyfile
@@ -17,18 +18,19 @@ def require(ok, message):
 
 
 def check_files():
-    for folder in [LEAN, ROOT / "paper"]:
-        for entry in (folder / "SHA256SUMS").read_text(encoding="utf-8").splitlines():
-            digest, name = entry.split("  ", 1)
-            require(Path(name).name == name, "unexpected path in manifest")
-            actual = sha256((folder / name).read_bytes()).hexdigest()
-            require(actual == digest, f"checksum mismatch for {name}")
-    print("Lean and manuscript file checksums agree.")
+    for entry in (LEAN / "SHA256SUMS").read_text(encoding="utf-8").splitlines():
+        digest, name = entry.split("  ", 1)
+        require(Path(name).name == name, "unexpected path in manifest")
+        actual = sha256((LEAN / name).read_bytes()).hexdigest()
+        require(actual == digest, f"checksum mismatch for {name}")
+    print("Lean file checksums agree.")
 
 
-def check_appendix():
-    proc = run([sys.executable, "-I", str(HERE / "compare.py")],
-               capture_output=True, text=True)
+def check_calculation(paper_dir):
+    cmd = [sys.executable, "-I", str(HERE / "compare.py")]
+    if paper_dir is not None:
+        cmd.extend(["--paper-dir", str(paper_dir)])
+    proc = run(cmd, capture_output=True, text=True)
     if proc.returncode:
         raise RuntimeError(proc.stderr or proc.stdout)
     expected = (HERE / "integer-check.txt").read_text(encoding="utf-8-sig")
@@ -55,8 +57,12 @@ def check_extension():
 if __name__ == "__main__":
     if sys.version_info < (3, 10):
         raise SystemExit("Python 3.10 or newer is required.")
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--paper-dir", type=Path,
+                        help="also compare Appendix A in main's paper directory")
+    args = parser.parse_args()
     check_files()
-    check_appendix()
+    check_calculation(args.paper_dir)
     check_extension()
     run([sys.executable, "-I", str(HERE.parent / "prove2me" / "build.py")],
         check=True)

@@ -1,8 +1,8 @@
 # OEIS A279609 and the Riemann hypothesis
 
-**Chen Yanxi** · December 2026 · [English preprint](paper/A279609.pdf) · [Main Lean theorem](lean/Equivalence.lean) · [Verification log](lean/Verification.txt) · [中文说明](README.zh-CN.md) · [Hexagon](https://hexagonmath.org/2612.01228)
+**Chen Yanxi** · December 2026 · [English preprint](https://github.com/yxchen-leo/A279609-RH/blob/main/paper/A279609.pdf) · [Main Lean theorem](lean/Equivalence.lean) · [Verification log](lean/Verification.txt) · [中文说明](README.zh-CN.md) · [Hexagon](https://hexagonmath.org/2612.01228)
 
-This branch preserves the **Lean 4.33.1** proofs and audit for [version 2](https://hexagonmath.org/2612.01228v2). See [main](https://github.com/yxchen-leo/A279609-RH/tree/main) for the revised paper and the Lean 4.35.0 sources. Build each version with its own dependencies and cache.
+The [manuscript and its source files](https://github.com/yxchen-leo/A279609-RH/tree/main/paper) are maintained on `main`. This branch contains the **complete Lean 4.33.1 proof** of the same results. It builds independently of `main` and Prove2.me. The [Lean 4.35.0 project](https://github.com/yxchen-leo/A279609-RH/tree/main/lean) has a separate toolchain and dependency cache.
 
 Is the floor of the Lagarias difference nondecreasing along the colossally abundant numbers? Gene Ward Smith posed this question in [OEIS A279609](https://oeis.org/A279609). The first terms are `0, 0, 0, 2, 6, 34`. The difference drops from about 0.83 at 6 to about 0.32 at 12, while both floors are zero.
 
@@ -79,7 +79,9 @@ From the repository root, use Python 3.10 or later with the standard library.
 python -I verification/check.py
 ```
 
-This checks file digests, compares the program in Appendix A with [verify.py](verification/verify.py), and checks all 6,663 prime multipliers against the Lean data. It also regenerates [Extended.lean](lean/Extended.lean) in a temporary directory. The extension adds 857 transitions, making 7,520 in total from 2, to reach the analytic threshold $\log n \ge 74500$. The Lean kernel checks the integer witnesses.
+This verifies the Lean file digests, runs the [integer calculation](verification/verify.py), and compares all 6,663 prime multipliers with the Lean data. It also regenerates [Extended.lean](lean/Extended.lean) in a temporary directory. The extension adds 857 transitions, making 7,520 in total from 2, to reach the analytic threshold $\log n \ge 74500$. The Lean kernel checks the integer witnesses.
+
+To compare the local program with Appendix A as well, pass `--paper-dir` to the same command followed by the path to a local copy of [the manuscript directory on main](https://github.com/yxchen-leo/A279609-RH/tree/main/paper). This optional check compares the program and the published digest. The default checks use only this branch.
 
 ## Prove2.me verification
 
@@ -97,12 +99,12 @@ lake env lean Paper.lean
 lake env lean -j1 --run Replay.lean A279609 ReverseCore ReverseBound ReverseEndpoints Reverse Oscillation Extended Growth ForwardCore Equivalence PaperLemmas Enumeration Numbers Finite Startup Intervals Layers Cutoff RobinRows RobinProof LagariasFinite Analytic SupportPath Background PrimeCount Rounding Details NumericalTable Paper
 ```
 
-The cache command is optional. `Paper.lean` checks the declarations for the ten numbered results, equations (1)–(17) and supporting calculations. The last command replays all 29 project modules in Lean's kernel with their imports. The Python check separately reproduces the program output, compares the multiplier list and checks file hashes. There is no formal proof about the Python runtime, the heap implementation or SHA-256. See the [reproduction notes](lean/README.txt) for details.
+The cache command is optional. `Paper.lean` checks the declarations for the ten numbered results, equations (1)–(17) and supporting calculations. The last command replays all 29 project modules in Lean's kernel with their imports. The Python check reproduces the program output, compares the multiplier list and checks file hashes. There is no formal proof about the Python runtime, the heap implementation or SHA-256. See the [reproduction notes](lean/README.txt) for details.
 
 ## Manuscript and citation
 
-The [12-page PDF](paper/A279609.pdf) was compiled from [main.tex](paper/main.tex) and [support.pdf](paper/support.pdf). From the `paper` directory, run `tectonic main.tex` or run `pdflatex -no-shell-escape main.tex` twice. The [figure script](verification/figure.py) requires ReportLab only if you want to regenerate the figure.
+[Read the paper](https://github.com/yxchen-leo/A279609-RH/blob/main/paper/A279609.pdf) or see the [TeX source, figure and build instructions](https://github.com/yxchen-leo/A279609-RH/tree/main#manuscript-and-citation). The [Hexagon record](https://hexagonmath.org/2612.01228) lists approved versions.
 
-> Chen Yanxi. *The Riemann hypothesis and the Lagarias difference on colossally abundant numbers*. Preprint, revised 12 December 2026. [Repository and citation metadata](CITATION.cff).
+> Chen Yanxi. *The Riemann hypothesis and the Lagarias difference on colossally abundant numbers*. Preprint, December 2026. [Repository and citation metadata](CITATION.cff).
 
 The Lean proof code is available under [Apache-2.0](LICENSE). The manuscript is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [NOTICE](NOTICE.md) for source credits and software licenses. OpenAI Codex helped develop the arguments, generate and test the code, and write most of the manuscript. At the time of deposit, the manuscript had not undergone human mathematical verification.

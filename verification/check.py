@@ -58,4 +58,6 @@ if __name__ == "__main__":
     check_files()
     check_appendix()
     check_extension()
+    run([sys.executable, "-I", str(HERE.parent / "prove2me" / "build.py")],
+        check=True)
     print("The data checks passed. To check the proof, run Lean as described in the README.")

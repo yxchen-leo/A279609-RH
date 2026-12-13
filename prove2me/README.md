@@ -4,6 +4,8 @@
 
 Prove2.me verified `A279609Equivalence.main` on 13 December 2026. The proof submission received `ACCEPTED` and the public theorem has status `Proved`. The theorem gives three equivalences with Mathlib’s Riemann hypothesis. The check covers this theorem, including every tied maximizer. It does not decide RH or certify the rest of the paper.
 
+The theorem’s source field and the proof explanation link to the [Lean 4.33.1 branch](https://github.com/yxchen-leo/A279609-RH/tree/lean4.33.1). The `lean/` directory contains the full proof. The files in `prove2me/` reproduce the accepted submission using that development.
+
 ## Reproduce the submission
 
 Use Lean 4.33.1 with [Mathlib at 0df444a3](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474). Run the following from the repository root with Python 3.10 or later.
@@ -13,7 +15,7 @@ python -I prove2me/build.py
 python -I prove2me/build.py --output solution.lean
 ```
 
-The first command reconstructs the exact submitted bytes in memory and checks their SHA-256 digest. The second also writes them to a new file, refusing to overwrite an existing file. No network access, account or token is needed for either command. The historical source address in the accepted file is part of its original comment. The builder reads only local files and never fetches that address.
+The first command reconstructs the exact submitted bytes in memory and checks their SHA-256 digest. The second also writes them to a new file, refusing to overwrite an existing file. No network access, account or token is needed for either command. The accepted file includes a comment with the original GitHub commit URL. The builder preserves that comment to match the accepted bytes. It reads only local files.
 
 | Submission property | Value |
 | --- | --- |

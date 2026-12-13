@@ -56,7 +56,7 @@ difference on colossally abundant numbers\par}
 \vspace{9pt}
 {\large\paperAuthor\par}
 \vspace{3pt}
-{\small\color{muted}Research preprint \quad $\cdot$ \quad Revised 12 December 2026 \quad $\cdot$ \quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+{\small\color{muted}Research preprint \quad $\cdot$ \quad Revised 13 December 2026 \quad $\cdot$ \quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
 \end{center}
 \vspace{2pt}
 \begingroup\small
@@ -591,7 +591,7 @@ This proves \(\mathrm{(i)}\Rightarrow\mathrm{(ii)}\), completing the cycle.
 \nextpage
 \section{Reproducibility and formal verification}\label{rep}
 \block{Integer calculation}
-Save the two parts of Appendix~\ref{code}, in order, as \texttt{verify.py}.
+Download \href{https://github.com/yxchen-leo/A279609-RH/blob/main/verification/verify.py}{\texttt{verify.py} on \texttt{main}} or use the \href{https://github.com/yxchen-leo/A279609-RH/blob/33b2c7cfde54a4377f21d0a679b5bb902d571727/verification/verify.py}{archived copy} of Appendix~\ref{code}.
 Run \texttt{python -I verify.py} with Python 3.10 or later. The program
 uses only the standard library. It initializes the sequence at \(2\) and
 checks \(6\,663\) transitions. Encoding each multiplier in two bytes,
@@ -606,9 +606,10 @@ The companion file \texttt{Paper.lean} follows the proof above.
 Its theorem \texttt{A279609Paper.main} and the earlier
 \texttt{A279609Equivalence.main} each give all three equivalences of
 Theorem~\ref{main} with Mathlib's \texttt{RiemannHypothesis}.
-The proofs use Lean 4.33.1,
-\href{https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474}{Mathlib \texttt{0df444a3}}
-and Whidden's formalization of Robin's work \cite{Whidden}.
+The \href{https://github.com/yxchen-leo/A279609-RH/tree/main/lean}{\texttt{main} branch} carries the latest Lean sources.
+To reproduce this version, use \href{https://github.com/yxchen-leo/A279609-RH/tree/33b2c7cfde54a4377f21d0a679b5bb902d571727/lean}{commit \texttt{33b2c7c}} with Lean 4.35.0,
+\href{https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679}{Mathlib \texttt{56a00585}}
+and a port of Whidden's formalization \cite{Whidden}.
 The two main theorems depend only on \texttt{propext},
 \texttt{Classical.choice} and \texttt{Quot.sound}.
 
@@ -690,10 +691,10 @@ and \eqref{robin} together with the harmonic lower bound gives
 \(D(n)>0\) above that range under RH.
 
 \block{Checking the statements}
-Run \texttt{lake build +Paper:olean} in the \texttt{lean} directory,
-then \texttt{lake env lean Paper.lean}. The latter displays the
-statements and their axiom dependencies in manuscript order.
-The repository includes a separate kernel replay command and its log.
+From the \texttt{lean} directory, run \texttt{lake build +Challenge:olean +Solution:olean},
+then \texttt{lake env lean Paper.lean} to display the statements and their axioms.
+The \href{https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48951771758}{Palomar check} compares \texttt{A279609Registry.criteria} in \texttt{Solution.lean}
+with an independent statement of Theorem~\ref{main}.
 
 \block{Provenance and use of AI}
 \href{https://github.com/lefttosolve2/open-math-agents/pull/124977}{\texttt{rantech-za}}

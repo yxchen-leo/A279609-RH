@@ -1,8 +1,10 @@
 # A279609 单调性与黎曼猜想
 
-**Chen Yanxi** · [英文论文](paper/A279609.pdf) · [Lean 主定理](lean/Equivalence.lean) · [核验记录](lean/Verification.txt) · [English](README.md)
+**Chen Yanxi** · [英文论文](paper/A279609.pdf) · [Lean 主定理](lean/Equivalence.lean) · [核验记录](lean/Verification.txt) · [English](README.md) · [Hexagon](https://hexagonmath.org/2612.01228)
 
-[OEIS A279609](https://oeis.org/A279609) 按从小到大的顺序取所有 colossally abundant numbers（下称 CA 数），计算调和数表达式与约数和的差，再向下取整。这里以英文论文的定义为准。整数 $n>1$ 是 CA 数，当且仅当存在 $\varepsilon>0$ 使得 $\sigma(n)/n^{1+\varepsilon}$ 在所有大于 1 的整数中取得最大值。若有并列，全部计入。
+本分支使用 **Lean 4.35.0**。论文第 8 节链接到[最新源码](https://github.com/yxchen-leo/A279609-RH/tree/main/lean)，并保留 [`33b2c7c` 的证明](https://github.com/yxchen-leo/A279609-RH/tree/33b2c7cfde54a4377f21d0a679b5bb902d571727/lean)，其文件树与 [Palomar 核验的提交](https://github.com/yxchen-leo/A279609-RH/tree/0d578ed0f8abbd0e4b092d33cd9597bcd878ac56) 相同。另有 [Lean 4.33.1 分支](https://github.com/yxchen-leo/A279609-RH/tree/lean4.33.1) 用于复现旧版和适配 Prove2.me。
+
+[OEIS A279609](https://oeis.org/A279609) 按从小到大的顺序取所有 colossally abundant numbers（下称 CA 数），计算调和数表达式与约数和的差，再向下取整。前六项是 0、0、0、2、6、34。整数 $n\gt 1$ 是 CA 数，当且仅当存在 $\varepsilon\gt 0$ 使得 $\sigma(n)/n^{1+\varepsilon}$ 在所有大于 1 的整数中取得最大值。若有并列，全部计入。
 
 用 $H_n$ 表示第 $n$ 个调和数，用 $\sigma(n)$ 表示 $n$ 的所有正约数之和。定义
 
@@ -36,31 +38,41 @@ $$
 
 ## 两个定量估计
 
-**命题 5。** 如果黎曼猜想不成立，则存在 $`0<\beta<1/2`$，使得无穷多个 CA 数满足
+**命题 5** 说明，如果黎曼猜想不成立，则存在 $b\gt 0$ 和 $0 \lt \beta \lt 1/2$，使得无穷多个 CA 数满足
 
 $$
-D(n)<-\frac{n\log\log n}{(\log n)^\beta}.
+D(n) \lt -b\frac{n\log\log n}{(\log n)^\beta}.
 $$
 
-Lean 证明在论文的命题中取 $`b=1`$。这是[独立的振荡证明](lean/Oscillation.lean)。[论文第 3 节的证明](lean/Analytic.lean) 保留式（5）的指数，并取 $`b=c/4`$。第 8 节说明了两条证明之间的关系。
+[独立的振荡证明](lean/Oscillation.lean) 允许取 $b=1$。[论文第 3 节的证明](lean/Analytic.lean) 保留式（5）的指数，并取 $b=c/4$。第 8 节说明了两条证明之间的关系。
 
-**式（12）。** 设 $`m<n`$ 是相邻的两个 CA 数，且 $`\log m\ge 100`$、$`\log n\ge 65\,536`$。只需 Robin 不等式在这两个端点成立，就有
+**式（12）** 设 $m \lt n$ 是相邻的两个 CA 数，且满足 $\log m\ge 100$ 和 $\log n\ge 65536$ 两个条件。只需 Robin 不等式在这两个端点成立，就有
 
 $$
-D(n)-D(m)>\frac{e^\gamma(n-m)}{100\log n}.
+D(n)-D(m) \gt \frac{e^\gamma(n-m)}{100\log n}.
 $$
 
-这里 $`\gamma`$ 是欧拉常数。证明先比较实数差值的增量，再取整得到单调性。[式（12）的 Lean 证明](lean/Growth.lean)
+这里 $\gamma$ 是欧拉常数。[Lean 证明](lean/Growth.lean) 先证明端点估计，再由适用于所有大于 5,040 的整数的 Robin 上界推出 `A279609Growth.equation12`。
 
 ## Palomar 形式化证明
 
 [独立题面](lean/Challenge.lean) 只导入 Mathlib，列出定理 1 的三个等价条件。题面保留的唯一待证位置供 Comparator 对照使用。[证明入口](lean/Solution.lean) 导入论文的 Lean 证明，利用取整公式将数列的两种写法对应起来。证明不导入题面。
 
-本次适配使用 Lean 4.35.0。原论文第 8 节记录的是 [Lean 4.33.1 版本](https://github.com/yxchen-leo/A279609-RH/tree/73d4a7aa3ce18e2d4f246a3053d3c1aeaf73880f)。适配范围和复现方法见[迁移说明](lean/PORTING.md)。
+[Palomar 核验记录](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48951771758) 涵盖定理 1 的三个等价式。核验范围和依赖见[迁移说明](lean/PORTING.md)。
 
 ## 如何核验
 
-在仓库根目录运行以下命令，需要 Python 3.10 或更高版本。
+使用 [Elan](https://github.com/leanprover/elan) 安装对应的 Lean 工具链。在仓库根目录执行以下命令。`lake exe cache get` 用于下载 Mathlib 缓存，可以省略。
+
+```sh
+cd lean
+lake exe cache get
+lake build +Challenge:olean +Solution:olean
+lake env lean Paper.lean
+lake env lean Solution.lean
+```
+
+在仓库根目录运行以下命令。需要 Python 3.10 或更高版本。
 
 ```sh
 python -I verification/check.py
@@ -68,7 +80,7 @@ python -I verification/check.py
 
 程序会复算论文中的 6,663 步整数比较，并在临时目录里重新生成延长证书。额外的 857 步让有限计算与解析定理的适用范围衔接起来。
 
-[核验记录](lean/Verification.txt) 列出了 10 个编号结论、式（1）至（17）及有关计算的 Lean 陈述和公理依赖。两份主定理证明都只依赖 `propext`、`Classical.choice` 和 `Quot.sound`。完整构建和 29 个模块的内核重放命令见[英文说明](README.md#check-the-proof-in-lean)。
+[核验记录](lean/Verification.txt) 列出了 10 个编号结论、式（1）至（17）及有关计算的 Lean 陈述和公理依赖。两份主定理证明都只依赖 `propext`、`Classical.choice` 和 `Quot.sound`。构建证明后还可重放全部 29 个论文模块，命令见 [Lean 复现说明](lean/README.txt)。
 
 Lean 分 14 块核算前三个乘积之后的数值表，两项最小裕量均出现在最后一步。引理 10 的证明还使用了独立的严格增长证书。Python 程序、堆实现和 SHA-256 哈希由复现脚本另行核对，未对程序本身作形式化验证。
 

@@ -10,8 +10,8 @@ Elab.async=false for the 29 manuscript modules. Diagnostics are omitted
 below. The Challenge is a separate specification with an intentional hole.
 These local axiom reports do not establish the result of Palomar's checks.
 
-The previous Lean 4.33.1 audit and per-module replay remain available at
-https://github.com/yxchen-leo/A279609-RH/blob/73d4a7aa3ce18e2d4f246a3053d3c1aeaf73880f/lean/Verification.txt
+The Lean 4.33.1 audit and its per-module replay are available at
+https://github.com/yxchen-leo/A279609-RH/blob/lean4.33.1/lean/Verification.txt
 
 == A279609 ==
 'A279609Replay.h1' depends on axioms: [propext, Classical.choice, Quot.sound]

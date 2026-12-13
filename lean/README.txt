@@ -2,6 +2,8 @@ The Riemann hypothesis and the Lagarias difference on colossally abundant number
 Chen Yanxi, December 2026
 
 Scope
+The manuscript and source files are maintained on main.
+https://github.com/yxchen-leo/A279609-RH/tree/main/paper
 A279609Paper.main in Paper.lean follows the order of the manuscript. The
 file prints the types and axiom dependencies of 83 declarations, including
 the ten numbered results, the numbered formulas and supporting estimates.

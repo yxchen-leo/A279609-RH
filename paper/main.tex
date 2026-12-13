@@ -591,7 +591,7 @@ This proves \(\mathrm{(i)}\Rightarrow\mathrm{(ii)}\), completing the cycle.
 \nextpage
 \section{Reproducibility and formal verification}\label{rep}
 \block{Integer calculation}
-Download \href{https://github.com/yxchen-leo/A279609-RH/blob/main/verification/verify.py}{\texttt{verify.py} on \texttt{main}} or use the \href{https://github.com/yxchen-leo/A279609-RH/blob/33b2c7cfde54a4377f21d0a679b5bb902d571727/verification/verify.py}{archived copy} of Appendix~\ref{code}.
+Download \href{https://github.com/yxchen-leo/A279609-RH/blob/main/verification/verify.py}{\texttt{verify.py}} from the \href{https://github.com/yxchen-leo/A279609-RH}{project repository} or copy both parts of Appendix~\ref{code} in order.
 Run \texttt{python -I verify.py} with Python 3.10 or later. The program
 uses only the standard library. It initializes the sequence at \(2\) and
 checks \(6\,663\) transitions. Encoding each multiplier in two bytes,
@@ -606,10 +606,10 @@ The companion file \texttt{Paper.lean} follows the proof above.
 Its theorem \texttt{A279609Paper.main} and the earlier
 \texttt{A279609Equivalence.main} each give all three equivalences of
 Theorem~\ref{main} with Mathlib's \texttt{RiemannHypothesis}.
-The \href{https://github.com/yxchen-leo/A279609-RH/tree/main/lean}{\texttt{main} branch} carries the latest Lean sources.
-To reproduce this version, use \href{https://github.com/yxchen-leo/A279609-RH/tree/33b2c7cfde54a4377f21d0a679b5bb902d571727/lean}{commit \texttt{33b2c7c}} with Lean 4.35.0,
-\href{https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679}{Mathlib \texttt{56a00585}}
+The \href{https://github.com/yxchen-leo/A279609-RH/tree/main/lean}{Lean sources on \texttt{main}} use Lean 4.35.0,
+\href{https://github.com/leanprover-community/mathlib4}{Mathlib \texttt{56a00585}}
 and a port of Whidden's formalization \cite{Whidden}.
+The Lake manifest records the dependency versions.
 The two main theorems depend only on \texttt{propext},
 \texttt{Classical.choice} and \texttt{Quot.sound}.
 
@@ -727,7 +727,7 @@ See Theorem 1 and Proposition 1 of Section 4.
 \emph{The On-Line Encyclopedia of Integer Sequences}, 15 December 2016.
 See also \href{https://oeis.org/A004490}{A004490}.
 \bibitem{Whidden} J. Whidden,
-\href{https://github.com/kimihiro64/Robin1984/tree/5ce18bf3487c68d9353276ef5811057f60d17808}{\textit{Robin1984}},
+\href{https://github.com/kimihiro64/Robin1984}{\textit{Robin1984}},
 Lean formalization of Robin's criterion, revision \texttt{5ce18bf3}.
 
 \end{thebibliography}

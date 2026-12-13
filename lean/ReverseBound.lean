@@ -1,4 +1,8 @@
-import ReverseCore
+module
+
+public import ReverseCore
+
+@[expose] public section
 
 /-!
 # A concave majorant for the CA endpoint errors

@@ -81,13 +81,16 @@ This checks file digests, compares the program in Appendix A with [verify.py](ve
 
 ## Check the proof in Lean
 
-Use [Elan](https://github.com/leanprover/elan) with Lean 4.33.1. The [manifest](lean/lake-manifest.json) fixes the dependency revisions. Run the following from the repository root. The first build may take considerable time.
+The [Palomar specification](lean/Challenge.lean) states the three equivalences using Mathlib alone. Its single placeholder belongs to the independent statement. The [proof](lean/Solution.lean) imports the manuscript development and identifies the two formulas for the integer term. See the [porting notes](lean/PORTING.md) for the exact scope, the adapted analytic libraries and the original Lean 4.33.1 snapshot.
+
+Use [Elan](https://github.com/leanprover/elan) with Lean 4.35.0. The [manifest](lean/lake-manifest.json) fixes the dependency revisions. Run the following from the repository root. The first build may take considerable time.
 
 ```sh
 cd lean
 lake exe cache get
-lake build +Paper:olean
+lake build +Challenge:olean +Solution:olean
 lake env lean Paper.lean
+lake env lean Solution.lean
 lake env lean -j1 --run Replay.lean A279609 ReverseCore ReverseBound ReverseEndpoints Reverse Oscillation Extended Growth ForwardCore Equivalence PaperLemmas Enumeration Numbers Finite Startup Intervals Layers Cutoff RobinRows RobinProof LagariasFinite Analytic SupportPath Background PrimeCount Rounding Details NumericalTable Paper
 ```
 
@@ -99,4 +102,4 @@ The [12-page PDF](paper/A279609.pdf) was compiled from [main.tex](paper/main.tex
 
 > Chen Yanxi. *The Riemann hypothesis and the Lagarias difference on colossally abundant numbers*. Preprint, revised 12 December 2026. [Repository and citation metadata](CITATION.cff).
 
-The manuscript is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [NOTICE](NOTICE.md) for source credits and software licenses. OpenAI Codex helped develop the arguments, generate and test the code, and write most of the manuscript. At the time of deposit, the manuscript had not undergone human mathematical verification.
+The Lean proof code is available under [Apache-2.0](LICENSE). The manuscript is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [NOTICE](NOTICE.md) for source credits and software licenses. OpenAI Codex helped develop the arguments, generate and test the code, and write most of the manuscript. At the time of deposit, the manuscript had not undergone human mathematical verification.

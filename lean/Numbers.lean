@@ -1,4 +1,8 @@
-import ReverseCore
+module
+
+public import ReverseCore
+
+@[expose] public section
 
 /-! # Certified logarithms and the first six differences -/
 

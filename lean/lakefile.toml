@@ -1,10 +1,20 @@
 name = "A279609Formal"
-defaultTargets = ["A279609Formal"]
+defaultTargets = ["Challenge", "Solution"]
 
 [[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[lean_lib]]
+name = "PrimeNumberTheoremAnd"
+globs = ["PrimeNumberTheoremAnd.+"]
+weakLeanArgs = ["-j1"]
+
+[[lean_lib]]
 name = "Robin1984"
-git = "https://github.com/kimihiro64/Robin1984.git"
-rev = "5ce18bf3487c68d9353276ef5811057f60d17808"
+globs = ["Robin1984.+"]
+weakLeanArgs = ["-j1"]
 
 [[lean_lib]]
 name = "A279609Formal"
@@ -40,3 +50,9 @@ roots = [
   "Paper",
 ]
 weakLeanArgs = ["-j1", "-D", "Elab.async=false"]
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

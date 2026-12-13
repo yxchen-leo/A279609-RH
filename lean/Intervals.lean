@@ -1,4 +1,8 @@
-import Numbers
+module
+
+public import Numbers
+
+@[expose] public section
 
 /-! # The analytic enclosures of Section 7 -/
 namespace A279609Intervals

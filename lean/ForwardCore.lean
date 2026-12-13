@@ -1,4 +1,8 @@
-import Growth
+module
+
+public import Growth
+
+@[expose] public section
 
 /-!
 # Connecting the extended prefix to the large-height theorem

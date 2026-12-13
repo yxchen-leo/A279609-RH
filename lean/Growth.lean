@@ -1,4 +1,8 @@
-import ReverseCore
+module
+
+public import ReverseCore
+
+@[expose] public section
 
 /-!
 # Quantitative growth of the Lagarias difference

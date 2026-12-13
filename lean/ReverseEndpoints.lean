@@ -1,6 +1,10 @@
-import ReverseBound
-import Robin1984.ColossallyAbundant.CAProfile
-import Robin1984.Lagarias.Upper
+module
+
+public import ReverseBound
+public import Robin1984.ColossallyAbundant.CAProfile
+public import Robin1984.Lagarias.Upper
+
+@[expose] public section
 
 /-!
 # Instantiation of the elementary estimates

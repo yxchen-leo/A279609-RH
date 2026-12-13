@@ -2,7 +2,7 @@
 
 ## Manuscript
 
-Chen Yanxi, *The Riemann hypothesis and the Lagarias difference on colossally abundant numbers*, first issued 11 December 2026, revised 12 December 2026. The manuscript, including its figure and appendix, is distributed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
+Chen Yanxi, *The Riemann hypothesis and the Lagarias difference on colossally abundant numbers*, first issued 11 December 2026, revised 13 December 2026. The manuscript, including its figure and appendix, is distributed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
 
 ## Formalization
 

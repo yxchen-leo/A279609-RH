@@ -21,8 +21,8 @@ sources:
     relationship: formalizes
     notes: >-
       Theorem 1 in the manuscript in paper/main.tex. The paper and its
-      formalization were developed together. Section 8 documents the
-      earlier Lean 4.33.1 implementation.
+      formalization were developed together. Version 2 describes the Lean 4.33.1
+      implementation. The port uses Lean 4.35.0.
   - type: other
     title: OEIS A279609
     authors: ["Gene Ward Smith"]

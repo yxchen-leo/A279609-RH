@@ -14,7 +14,7 @@ $$
 D(n)=H_n+e^{H_n}\log H_n-\sigma(n),\qquad F(n)=\lfloor D(n)\rfloor.
 $$
 
-An integer $n>1$ is *colossally abundant* if, for some $\varepsilon>0$, it maximizes $\sigma(k)/k^{1+\varepsilon}$ over all integers $k>1$. Include all ties and list the maximizers in increasing order.
+An integer $n\gt 1$ is *colossally abundant* if, for some $\varepsilon\gt 0$, it maximizes $\sigma(k)/k^{1+\varepsilon}$ over all integers $k\gt 1$. Include all ties and list the maximizers in increasing order.
 
 **Theorem 1.** The following four statements are equivalent.
 
@@ -55,18 +55,18 @@ The [interval calculation](lean/NumericalTable.lean) checks the reported integer
 
 ## Quantitative bounds
 
-**Proposition 5.** If RH fails, there are constants $b>0$ and $0 < \beta < 1/2$ for which infinitely many colossally abundant numbers satisfy
+**Proposition 5.** If RH fails, there are constants $b\gt 0$ and $0 \lt \beta \lt 1/2$ for which infinitely many colossally abundant numbers satisfy
 
 $$
-D(n) < -b\,\frac{n\log\log n}{(\log n)^\beta}.
+D(n) \lt -b\frac{n\log\log n}{(\log n)^\beta}.
 $$
 
 The [independent oscillation proof](lean/Oscillation.lean) takes $b=1$. The [transfer argument](lean/Analytic.lean) uses the exponent from (5) and takes $b=c/4$. Section 8 explains the logical dependencies.
 
-**Equation (12).** Let $m < n$ be consecutive colossally abundant numbers with $\log m\ge 100$ and $\log n\ge 65\,536$. Robin's bound at the two endpoints suffices for
+**Equation (12).** Let $m \lt n$ be consecutive colossally abundant numbers with $\log m\ge 100$ and $\log n\ge 65536$. Robin's bound at the two endpoints suffices for
 
 $$
-D(n)-D(m)>\frac{e^\gamma(n-m)}{100\log n}.
+D(n)-D(m) \gt \frac{e^\gamma(n-m)}{100\log n}.
 $$
 
 Here $\gamma$ is Euler's constant. The [axiom audit](lean/Verification.txt) reports only `propext`, `Classical.choice` and `Quot.sound` for Theorem 1 and both quantitative results.
@@ -79,7 +79,7 @@ From the repository root, use Python 3.10 or later with the standard library.
 python -I verification/check.py
 ```
 
-This checks file digests, compares the program in Appendix A with [verify.py](verification/verify.py), and checks all 6,663 prime multipliers against the Lean data. It also regenerates [Extended.lean](lean/Extended.lean) in a temporary directory. The extension adds 857 transitions, making 7,520 in total from 2, to reach the analytic threshold $\log n \ge 74\,500$. The Lean kernel checks the integer witnesses.
+This checks file digests, compares the program in Appendix A with [verify.py](verification/verify.py), and checks all 6,663 prime multipliers against the Lean data. It also regenerates [Extended.lean](lean/Extended.lean) in a temporary directory. The extension adds 857 transitions, making 7,520 in total from 2, to reach the analytic threshold $\log n \ge 74500$. The Lean kernel checks the integer witnesses.
 
 ## Check the proof in Lean
 

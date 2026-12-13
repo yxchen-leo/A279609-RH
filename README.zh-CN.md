@@ -4,7 +4,7 @@
 
 本分支使用 **Lean 4.35.0**。论文第 8 节链接到[最新源码](https://github.com/yxchen-leo/A279609-RH/tree/main/lean)，并保留 [`33b2c7c` 的证明](https://github.com/yxchen-leo/A279609-RH/tree/33b2c7cfde54a4377f21d0a679b5bb902d571727/lean)，其文件树与 [Palomar 核验的提交](https://github.com/yxchen-leo/A279609-RH/tree/0d578ed0f8abbd0e4b092d33cd9597bcd878ac56) 相同。另有 [Lean 4.33.1 分支](https://github.com/yxchen-leo/A279609-RH/tree/lean4.33.1) 用于复现旧版和适配 Prove2.me。
 
-[OEIS A279609](https://oeis.org/A279609) 按从小到大的顺序取所有 colossally abundant numbers（下称 CA 数），计算调和数表达式与约数和的差，再向下取整。前六项是 0、0、0、2、6、34。整数 $n>1$ 是 CA 数，当且仅当存在 $\varepsilon>0$ 使得 $\sigma(n)/n^{1+\varepsilon}$ 在所有大于 1 的整数中取得最大值。若有并列，全部计入。
+[OEIS A279609](https://oeis.org/A279609) 按从小到大的顺序取所有 colossally abundant numbers（下称 CA 数），计算调和数表达式与约数和的差，再向下取整。前六项是 0、0、0、2、6、34。整数 $n\gt 1$ 是 CA 数，当且仅当存在 $\varepsilon\gt 0$ 使得 $\sigma(n)/n^{1+\varepsilon}$ 在所有大于 1 的整数中取得最大值。若有并列，全部计入。
 
 用 $H_n$ 表示第 $n$ 个调和数，用 $\sigma(n)$ 表示 $n$ 的所有正约数之和。定义
 
@@ -38,18 +38,18 @@ $$
 
 ## 两个定量估计
 
-**命题 5** 说明，如果黎曼猜想不成立，则存在 $b>0$ 和 $0 < \beta < 1/2$，使得无穷多个 CA 数满足
+**命题 5** 说明，如果黎曼猜想不成立，则存在 $b\gt 0$ 和 $0 \lt \beta \lt 1/2$，使得无穷多个 CA 数满足
 
 $$
-D(n) < -b\,\frac{n\log\log n}{(\log n)^\beta}.
+D(n) \lt -b\frac{n\log\log n}{(\log n)^\beta}.
 $$
 
 [独立的振荡证明](lean/Oscillation.lean) 允许取 $b=1$。[论文第 3 节的证明](lean/Analytic.lean) 保留式（5）的指数，并取 $b=c/4$。第 8 节说明了两条证明之间的关系。
 
-**式（12）** 设 $m < n$ 是相邻的两个 CA 数，且 $\log m\ge 100$、$\log n\ge 65\,536$。只需 Robin 不等式在这两个端点成立，就有
+**式（12）** 设 $m \lt n$ 是相邻的两个 CA 数，且满足 $\log m\ge 100$ 和 $\log n\ge 65536$ 两个条件。只需 Robin 不等式在这两个端点成立，就有
 
 $$
-D(n)-D(m)>\frac{e^\gamma(n-m)}{100\log n}.
+D(n)-D(m) \gt \frac{e^\gamma(n-m)}{100\log n}.
 $$
 
 这里 $\gamma$ 是欧拉常数。[Lean 证明](lean/Growth.lean) 先证明端点估计，再由适用于所有大于 5,040 的整数的 Robin 上界推出 `A279609Growth.equation12`。

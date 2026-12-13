@@ -13,7 +13,6 @@ __pycache__/
 *.fls
 *.fdb_latexmk
 *.toc
-paper/main.pdf
 .DS_Store
 Thumbs.db
 .env

@@ -1,4 +1,5 @@
-"""Run the paper's appendix and compare every multiplier with the Lean data."""
+"""Compare the local calculation with Lean and, optionally, Appendix A."""
+from argparse import ArgumentParser
 from ast import dump, parse
 from hashlib import sha256
 from pathlib import Path
@@ -28,11 +29,16 @@ def decode(lean):
 
 
 def main():
-    tex = read(HERE.parent / "paper" / "main.tex")
-    code = "".join(re.findall(
-        r"\\begin\{verbatim\}\n(.*?)\\end\{verbatim\}", tex, re.S))
-    check(dump(parse(code)) == dump(parse(read(HERE / "verify.py"))),
-          "appendix differs from verify.py")
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--paper-dir", type=Path, help="directory containing main.tex")
+    args = parser.parse_args()
+    code = read(HERE / "verify.py")
+    tex = None
+    if args.paper_dir is not None:
+        tex = read(args.paper_dir / "main.tex")
+        appendix = "".join(re.findall(
+            r"\\begin\{verbatim\}\n(.*?)\\end\{verbatim\}", tex, re.S))
+        check(dump(parse(appendix)) == dump(parse(code)), "appendix differs from verify.py")
     # Only intercept the hash call at the end, after every interval check.
     seen = []
 
@@ -41,13 +47,15 @@ def main():
         return sha256(data)
 
     env = {"__name__": "paper_appendix"}
-    exec(compile(code, "Appendix A", "exec"), env)
+    exec(compile(code, str(HERE / "verify.py"), "exec"), env)
     env["sha256"] = record
     env["verify"]()
     check(len(seen) == 1 and len(seen[0]) == 2*6663, "unexpected trace length")
-    check(sha256(seen[0]).hexdigest() in tex, "digest differs from the paper")
+    if tex is not None:
+        check(sha256(seen[0]).hexdigest() in tex, "digest differs from the paper")
     check(seen[0] == decode(read(HERE.parent / "lean" / "A279609.lean")), "multiplier mismatch")
-    print("Appendix matches verify.py. All 6663 multipliers match the Lean data.")
+    prefix = "Appendix matches verify.py. " if tex is not None else ""
+    print(prefix + "All 6663 multipliers match the Lean data.")
 
 
 if __name__ == "__main__":

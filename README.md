@@ -1,6 +1,6 @@
 # OEIS A279609 and the Riemann hypothesis
 
-**Chen Yanxi** · December 2026 · [English preprint](https://github.com/yxchen-leo/A279609-RH/blob/main/paper/A279609.pdf) · [Main Lean theorem](lean/Equivalence.lean) · [Verification log](lean/Verification.txt) · [中文说明](README.zh-CN.md) · [Hexagon](https://hexagonmath.org/2612.01228)
+**Chen Yanxi** · December 2026 · [English preprint](https://github.com/yxchen-leo/A279609-RH/blob/main/paper/A279609.pdf) · [Main Lean theorem](lean/Equivalence.lean) · [Verification log](lean/Verification.txt) · [中文说明](README.zh-CN.md) · [Prove2.me](https://prove2.me/theorems/02167da3-d204-57b3-abdf-0ce4c6049e46)
 
 The [manuscript and its source files](https://github.com/yxchen-leo/A279609-RH/tree/main/paper) are maintained on `main`. This branch contains the **complete Lean 4.33.1 proof** of the same results. It builds independently of `main` and Prove2.me. The [Lean 4.35.0 project](https://github.com/yxchen-leo/A279609-RH/tree/main/lean) has a separate toolchain and dependency cache.
 
@@ -85,7 +85,7 @@ To compare the local program with Appendix A as well, pass `--paper-dir` to the 
 
 ## Prove2.me verification
 
-[Prove2.me](https://prove2.me/theorems/02167da3-d204-57b3-abdf-0ce4c6049e46) lists the result as `Proved`. The [platform proof](prove2me/README.md) states all three equivalences in Theorem 1, including every tied maximizer. It uses three estimates from the platform library and proves both directions. The [full manuscript proof](lean/Paper.lean) uses the pinned dependencies and can be checked independently of Prove2.me. Run `python -I prove2me/build.py` from the root to check the accepted file digest.
+[Prove2.me](https://prove2.me/theorems/02167da3-d204-57b3-abdf-0ce4c6049e46) lists the result as `Proved` and links to this `lean4.33.1` branch as its source. The [platform proof](prove2me/README.md) states all three equivalences in Theorem 1, including every tied maximizer. It uses three estimates from the platform library and proves both directions. The [full manuscript proof](lean/Paper.lean) uses the pinned dependencies and can be checked independently of Prove2.me. Run `python -I prove2me/build.py` from the root to check the accepted file digest.
 
 ## Check the proof in Lean
 
@@ -103,7 +103,7 @@ The cache command is optional. `Paper.lean` checks the declarations for the ten 
 
 ## Manuscript and citation
 
-[Read the paper](https://github.com/yxchen-leo/A279609-RH/blob/main/paper/A279609.pdf) or see the [TeX source, figure and build instructions](https://github.com/yxchen-leo/A279609-RH/tree/main#manuscript-and-citation). The [Hexagon record](https://hexagonmath.org/2612.01228) lists approved versions.
+[Read the paper](https://github.com/yxchen-leo/A279609-RH/blob/main/paper/A279609.pdf) or see the [TeX source, figure and build instructions](https://github.com/yxchen-leo/A279609-RH/tree/main#manuscript-and-citation).
 
 > Chen Yanxi. *The Riemann hypothesis and the Lagarias difference on colossally abundant numbers*. Preprint, December 2026. [Repository and citation metadata](CITATION.cff).
 

@@ -1,6 +1,6 @@
 # A279609 单调性与黎曼猜想
 
-**Chen Yanxi** · [英文论文](https://github.com/yxchen-leo/A279609-RH/blob/main/paper/A279609.pdf) · [Lean 主定理](lean/Equivalence.lean) · [核验记录](lean/Verification.txt) · [English](README.md) · [Hexagon](https://hexagonmath.org/2612.01228)
+**Chen Yanxi** · [英文论文](https://github.com/yxchen-leo/A279609-RH/blob/main/paper/A279609.pdf) · [Lean 主定理](lean/Equivalence.lean) · [核验记录](lean/Verification.txt) · [English](README.md) · [Prove2.me](https://prove2.me/theorems/02167da3-d204-57b3-abdf-0ce4c6049e46)
 
 [论文及配套源文件](https://github.com/yxchen-leo/A279609-RH/tree/main/paper) 只在 `main` 维护。本分支包含同一篇论文的 **Lean 4.33.1 完整证明**。构建证明无需检出 `main`，也无需连接 Prove2.me。[Lean 4.35.0 项目](https://github.com/yxchen-leo/A279609-RH/tree/main/lean) 使用独立的工具链和依赖缓存。
 
@@ -56,9 +56,9 @@ $$
 
 ## Prove2.me 核验
 
-[公开定理](https://prove2.me/theorems/02167da3-d204-57b3-abdf-0ce4c6049e46) 已通过核验（`Proved`）。[平台适配版](prove2me/README.md) 将定理 1 的三个等价式放在同一条 Lean 陈述中，包含所有并列极大元。它复用平台上的三条估计，证明正反两个方向。其余论文结论仍由[完整论文证明](lean/Paper.lean) 独立核验。
+[公开定理](https://prove2.me/theorems/02167da3-d204-57b3-abdf-0ce4c6049e46) 已通过核验（`Proved`），来源栏指向本分支 `lean4.33.1`。[平台适配版](prove2me/README.md) 将定理 1 的三个等价式放在同一条 Lean 陈述中，包含所有并列极大元。它复用平台上的三条估计，证明正反两个方向。其余论文结论仍由[完整论文证明](lean/Paper.lean) 独立核验。
 
-在仓库根目录执行 `python -I prove2me/build.py` 可重建并比对提交文件。进入 `lean` 目录构建后，运行 `lake env lean ../prove2me/Statement.lean` 和 `lake env lean ../prove2me/Bridge.lean` 可分别核查题面与三项估计如何推出结论。
+在仓库根目录执行 `python -I prove2me/build.py` 可重建平台接受的原始证明文件并核对其 SHA-256 摘要。进入 `lean` 目录构建后，运行 `lake env lean ../prove2me/Statement.lean` 和 `lake env lean ../prove2me/Bridge.lean` 可分别核查题面与三项估计如何推出结论。
 
 ## 如何核验
 

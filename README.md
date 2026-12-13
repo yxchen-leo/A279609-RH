@@ -1,8 +1,10 @@
 # OEIS A279609 and the Riemann hypothesis
 
-**Chen Yanxi** · December 2026 · [English preprint](paper/A279609.pdf) · [Main Lean theorem](lean/Equivalence.lean) · [Verification log](lean/Verification.txt) · [中文说明](README.zh-CN.md)
+**Chen Yanxi** · December 2026 · [English preprint](paper/A279609.pdf) · [Main Lean theorem](lean/Equivalence.lean) · [Verification log](lean/Verification.txt) · [中文说明](README.zh-CN.md) · [Hexagon](https://hexagonmath.org/2612.01228)
 
-Does the integer part of the Lagarias difference ever decrease along the colossally abundant numbers? Gene Ward Smith posed this question in [OEIS A279609](https://oeis.org/A279609). The first terms are `0, 0, 0, 2, 6, 34`. The distinction between a real number and its integer part matters here. The difference drops from about 0.83 at 6 to about 0.32 at 12, while both integer parts are zero.
+This branch preserves the **Lean 4.33.1** proofs and audit for [version 2](https://hexagonmath.org/2612.01228v2). See [main](https://github.com/yxchen-leo/A279609-RH/tree/main) for the revised paper and the Lean 4.35.0 sources. Build each version with its own dependencies and cache.
+
+Is the floor of the Lagarias difference nondecreasing along the colossally abundant numbers? Gene Ward Smith posed this question in [OEIS A279609](https://oeis.org/A279609). The first terms are `0, 0, 0, 2, 6, 34`. The difference drops from about 0.83 at 6 to about 0.32 at 12, while both floors are zero.
 
 ## The result
 
@@ -12,7 +14,7 @@ $$
 D(n)=H_n+e^{H_n}\log H_n-\sigma(n),\qquad F(n)=\lfloor D(n)\rfloor.
 $$
 
-An integer $n>1$ is *colossally abundant* if, for some $\varepsilon>0$, it maximizes $\sigma(k)/k^{1+\varepsilon}$ over all integers $k>1$. Include all ties and list the maximizers in increasing order.
+An integer $n\gt 1$ is *colossally abundant* if, for some $\varepsilon\gt 0$, it maximizes $\sigma(k)/k^{1+\varepsilon}$ over all integers $k\gt 1$. Include all ties and list the maximizers in increasing order.
 
 **Theorem 1.** The following four statements are equivalent.
 
@@ -21,7 +23,7 @@ An integer $n>1$ is *colossally abundant* if, for some $\varepsilon>0$, it maxim
 3. $F$ is eventually nondecreasing on those numbers.
 4. $D$ is bounded below on those numbers.
 
-The equivalence leaves the truth of the Riemann hypothesis open. The Lean proof uses Mathlib's `RiemannHypothesis` and the [Left to Solve problem statement](https://lefttosolve.com/p/oeis-a279609/). The main equivalence is
+The equivalence leaves the truth of the Riemann hypothesis open. The Lean proof uses Mathlib's `RiemannHypothesis` and the [Left to Solve problem statement](https://lefttosolve.com/p/oeis-a279609/). The main equivalence in `A279609Equivalence` is
 
 ```lean
 theorem rh_iff_monotonicity :
@@ -53,21 +55,21 @@ The [interval calculation](lean/NumericalTable.lean) checks the reported integer
 
 ## Quantitative bounds
 
-**Proposition 5.** If RH fails, there is an exponent $`0<\beta<1/2`$ for which infinitely many colossally abundant numbers satisfy
+**Proposition 5.** If RH fails, there are constants $b\gt 0$ and $0 \lt \beta \lt 1/2$ for which infinitely many colossally abundant numbers satisfy
 
 $$
-D(n)<-\frac{n\log\log n}{(\log n)^\beta}.
+D(n) \lt -b\frac{n\log\log n}{(\log n)^\beta}.
 $$
 
-The [direct proof](lean/Oscillation.lean) takes $`b=1`$. The [transfer argument](lean/Analytic.lean) uses the exponent from (5) and takes $`b=c/4`$. Section 8 explains the logical dependencies.
+The [independent oscillation proof](lean/Oscillation.lean) takes $b=1$. The [transfer argument](lean/Analytic.lean) uses the exponent from (5) and takes $b=c/4$. Section 8 explains the logical dependencies.
 
-**Equation (12).** Let $`m<n`$ be consecutive colossally abundant numbers with $`\log m\ge 100`$ and $`\log n\ge 65\,536`$. Robin's bound at the two endpoints suffices for
+**Equation (12).** Let $m \lt n$ be consecutive colossally abundant numbers with $\log m\ge 100$ and $\log n\ge 65536$. Robin's bound at the two endpoints suffices for
 
 $$
-D(n)-D(m)>\frac{e^\gamma(n-m)}{100\log n}.
+D(n)-D(m) \gt \frac{e^\gamma(n-m)}{100\log n}.
 $$
 
-Here $`\gamma`$ is Euler's constant. The [axiom audit](lean/Verification.txt) reports only `propext`, `Classical.choice` and `Quot.sound` for Theorem 1 and both quantitative results.
+Here $\gamma$ is Euler's constant. The [axiom audit](lean/Verification.txt) reports only `propext`, `Classical.choice` and `Quot.sound` for Theorem 1 and both quantitative results.
 
 ## Reproduce the calculations
 
@@ -77,7 +79,11 @@ From the repository root, use Python 3.10 or later with the standard library.
 python -I verification/check.py
 ```
 
-This checks file digests, compares the program in Appendix A with [verify.py](verification/verify.py), and checks all 6,663 prime multipliers against the Lean data. It also regenerates [Extended.lean](lean/Extended.lean) in a temporary directory. The extension adds 857 transitions, making 7,520 in total from 2, to reach the analytic threshold $`\log n \ge 74\,500`$. The Lean kernel checks the integer witnesses.
+This checks file digests, compares the program in Appendix A with [verify.py](verification/verify.py), and checks all 6,663 prime multipliers against the Lean data. It also regenerates [Extended.lean](lean/Extended.lean) in a temporary directory. The extension adds 857 transitions, making 7,520 in total from 2, to reach the analytic threshold $\log n \ge 74500$. The Lean kernel checks the integer witnesses.
+
+## Prove2.me verification
+
+[Prove2.me](https://prove2.me/theorems/02167da3-d204-57b3-abdf-0ce4c6049e46) lists the result as `Proved`. The [platform proof](prove2me/README.md) states all three equivalences in Theorem 1, including every tied maximizer. It uses three estimates from the platform library and proves both directions. The [full manuscript proof](lean/Paper.lean) uses the pinned dependencies and can be checked independently of Prove2.me. Run `python -I prove2me/build.py` from the root to check the accepted file digest.
 
 ## Check the proof in Lean
 
@@ -99,4 +105,4 @@ The [12-page PDF](paper/A279609.pdf) was compiled from [main.tex](paper/main.tex
 
 > Chen Yanxi. *The Riemann hypothesis and the Lagarias difference on colossally abundant numbers*. Preprint, revised 12 December 2026. [Repository and citation metadata](CITATION.cff).
 
-The manuscript is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [NOTICE](NOTICE.md) for source credits and software licenses. OpenAI Codex helped develop the arguments, generate and test the code, and write most of the manuscript. At the time of deposit, the manuscript had not undergone human mathematical verification.
+The Lean proof code is available under [Apache-2.0](LICENSE). The manuscript is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [NOTICE](NOTICE.md) for source credits and software licenses. OpenAI Codex helped develop the arguments, generate and test the code, and write most of the manuscript. At the time of deposit, the manuscript had not undergone human mathematical verification.

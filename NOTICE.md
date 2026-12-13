@@ -14,3 +14,7 @@ Chen Yanxi, *The Riemann hypothesis and the Lagarias difference on colossally ab
 The [Apache License 2.0](lean/LICENSE-Apache-2.0.txt) is included for the software derived from those sources. The manuscript license does not replace third-party licenses. The pinned dependencies retain their respective licenses.
 
 OpenAI Codex assisted with the mathematical arguments, Lean and Python code, and most of the English manuscript. The scope of the formal checks and the human verification disclosure appear in Section 8.
+
+## Code and Prove2.me
+
+The original Lean code by Chen Yanxi is distributed under the [Apache License 2.0](LICENSE). Third-party materials retain their respective licenses. The [Prove2.me adaptation](prove2me/README.md) includes an adaptation of Jonas Whidden's abundancy estimate from [CAProfile.lean](https://github.com/kimihiro64/Robin1984/blob/5ce18bf3487c68d9353276ef5811057f60d17808/Robin1984/ColossallyAbundant/CAProfile.lean). The three LeanEval estimates are imported by name. Their proofs are not redistributed here.

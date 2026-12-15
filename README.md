@@ -1,8 +1,15 @@
 # OEIS A279609 and the Riemann hypothesis
 
-**Chen Yanxi** · December 2026 · [English preprint](paper/A279609.pdf) · [Main Lean theorem](lean/Equivalence.lean) · [Verification log](lean/Verification.txt) · [中文说明](README.zh-CN.md) · [Hexagon](https://hexagonmath.org/2612.01228)
+**Chen Yanxi** · [Read the paper](output/A279609.pdf) · [Lean proof](lean/Paper.lean) · [Hexagon](https://hexagonmath.org/2612.01228) · [Palomar](https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000023&version=1) · [中文说明](README.zh-CN.md)
 
-The [paper](paper/A279609.pdf) is maintained on `main`. Its [TeX source and figure](paper/) match the files submitted to [Hexagon](https://hexagonmath.org/2612.01228). The public record shows the latest approved version. A submitted revision may still be under review.
+The [manuscript](paper/) is maintained on `main`. The [13-page PDF](output/A279609.pdf) and [self-contained TeX archive](output/A279609-source.zip) come from these sources. Hexagon displays the latest approved version, which can lag behind the repository during review.
+
+| Goal | Start here |
+| --- | --- |
+| Understand the argument | [Proof outline](docs/proof-outline.md) · [Numbered results and Lean proofs](docs/theorem-map.md) |
+| Inspect the formalization | [Lean project](lean/README.md) · [Machine-readable index](formalization.yaml) · [Independent statement](lean/Challenge.lean) |
+| Reproduce the checks | [Instructions](docs/reproducibility.md) · [Computations](computations/) · [Verification records](verification/) |
+| Cite or reuse the work | [BibTeX](citation.bib) · [Citation metadata](CITATION.cff) · [Revision history](HISTORY.md) · [Credits and AI use](docs/contributions.md) |
 
 Choose one branch to check the proofs. Each branch proves all three equivalences and the supporting results in the paper using its own Lean project. The two builds use different toolchains and caches.
 
@@ -12,6 +19,8 @@ Choose one branch to check the proofs. Each branch proves all three equivalences
 | [lean4.33.1](https://github.com/yxchen-leo/A279609-RH/tree/lean4.33.1) | 4.33.1 | [Paper.lean](https://github.com/yxchen-leo/A279609-RH/blob/lean4.33.1/lean/Paper.lean) | [Prove2.me adaptation](https://github.com/yxchen-leo/A279609-RH/tree/lean4.33.1/prove2me) |
 
 Is the floor of the Lagarias difference nondecreasing along the colossally abundant numbers? Gene Ward Smith posed this question in [OEIS A279609](https://oeis.org/A279609). The first terms are `0, 0, 0, 2, 6, 34`. The difference drops from about 0.83 at 6 to about 0.32 at 12, while both floors are zero.
+
+Position 1 corresponds to the input 2. The [OEIS table](https://oeis.org/A279609/b279609.txt) consulted on 15 December 2026 labels that term 2. Its values at positions 14–22 are smaller than the floors defined by the formula. At position 14 the input is 367,567,200 and the floor is 81,053,642, compared with 81,053,635 in the table. See the [22 calculations](computations/data/positions.csv) and the [Lean proof of the first 22 terms](computations/lean/OEISAudit.lean).
 
 ## The result
 
@@ -78,39 +87,36 @@ $$
 
 Here $\gamma$ is Euler's constant. The [axiom audit](lean/Verification.txt) reports only `propext`, `Classical.choice` and `Quot.sound` for Theorem 1 and both quantitative results.
 
-## Reproduce the calculations
+## Reproduce the results
 
 From the repository root, use Python 3.10 or later with the standard library.
 
 ```sh
-python -I verification/check.py
+python -I scripts/verify_all.py --quick
 ```
 
 This checks file digests, compares the program in Appendix A with [verify.py](verification/verify.py), and checks all 6,663 prime multipliers against the Lean data. It also regenerates [Extended.lean](lean/Extended.lean) in a temporary directory. The extension adds 857 transitions, making 7,520 in total from 2, to reach the analytic threshold $\log n \ge 74500$. The Lean kernel checks the integer witnesses.
+
+For a full build, install Elan and a TeX distribution. Add Poppler for margin checks. From the repository root run
+
+```sh
+python -I scripts/verify_all.py --measure
+```
+
+The [guide](docs/reproducibility.md) describes the individual commands and the limits of the checks.
 
 ## Check the proof in Lean
 
 The main project contains the analytic sources adapted from Robin1984 and PrimeNumberTheoremAnd. Its external packages are listed in the [Lake manifest](lean/lake-manifest.json). The proof of the paper is independent of the other branch and of the verification services.
 
-The [Palomar verification record](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48951771758) covers the three equivalences of Theorem 1. The [Palomar specification](lean/Challenge.lean) states the three equivalences using Mathlib alone. Its single placeholder belongs to the independent statement. The [proof](lean/Solution.lean) imports the manuscript development and identifies the two formulas for the integer term. See the [porting notes](lean/PORTING.md) for the exact scope, the adapted analytic libraries and the Lean 4.33.1 project.
+The [Palomar verification record](https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000023&version=1) covers the three equivalences of Theorem 1. The [Palomar specification](lean/Challenge.lean) states the three equivalences using Mathlib alone. Its single placeholder belongs to the independent statement. The [proof](lean/Solution.lean) imports the manuscript development and identifies the two formulas for the integer term. See the [porting notes](lean/PORTING.md) for the exact scope, the adapted analytic libraries and the Lean 4.33.1 project.
 
-Use [Elan](https://github.com/leanprover/elan) with Lean 4.35.0. The [manifest](lean/lake-manifest.json) fixes the dependency revisions. Run the following from the repository root. The first build may take considerable time.
-
-```sh
-cd lean
-lake exe cache get
-lake build +Challenge:olean +Solution:olean
-lake env lean Paper.lean
-lake env lean Solution.lean
-lake env lean -j1 --run Replay.lean A279609 ReverseCore ReverseBound ReverseEndpoints Reverse Oscillation Extended Growth ForwardCore Equivalence PaperLemmas Enumeration Numbers Finite Startup Intervals Layers Cutoff RobinRows RobinProof LagariasFinite Analytic SupportPath Background PrimeCount Rounding Details NumericalTable Paper
-```
-
-The cache command is optional. `Paper.lean` checks the declarations for the ten numbered results, equations (1)–(17) and supporting calculations. The last command replays all 29 project modules in Lean's kernel with their imports. The Python check separately reproduces the program output, compares the multiplier list and checks file hashes. There is no formal proof about the Python runtime, the heap implementation or SHA-256. See the [reproduction notes](lean/README.txt) for details.
+Run `python -I scripts/verify_all.py --lean-only` from the repository root with [Elan](https://github.com/leanprover/elan). This builds the two targets, replays all 190 local modules in the proof, audits 83 paper declarations plus the registry theorem, and checks the statement locally. A separate computation verifies the first 22 ordered inputs and their floors in Lean. See the [Lean instructions](lean/README.md) for manual commands. The independent Python checks cover the computations and file hashes. The Python runtime, heap implementation and SHA-256 are outside the formal proof.
 
 ## Manuscript and citation
 
-The [12-page PDF](paper/A279609.pdf) was compiled from [main.tex](paper/main.tex) and [support.pdf](paper/support.pdf). From the `paper` directory, run `tectonic main.tex` or run `pdflatex -no-shell-escape main.tex` twice. The [figure script](verification/figure.py) requires ReportLab only if you want to regenerate the figure.
+[main.tex](paper/main.tex) includes the sections, vector diagram and bibliography. See [paper/README.md](paper/README.md) for clean builds and source packaging.
 
-> Chen Yanxi. *The Riemann hypothesis and the Lagarias difference on colossally abundant numbers*. Preprint, revised 13 December 2026. [Repository and citation metadata](CITATION.cff).
+> Chen Yanxi. *The Riemann hypothesis and the Lagarias difference on colossally abundant numbers*. Preprint, revised 15 December 2026. [Hexagon 2612.01228](https://hexagonmath.org/2612.01228).
 
 The Lean proof code is available under [Apache-2.0](LICENSE). The manuscript is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [NOTICE](NOTICE.md) for source credits and software licenses. OpenAI Codex helped develop the arguments, generate and test the code, and write most of the manuscript. At the time of deposit, the manuscript had not undergone human mathematical verification.

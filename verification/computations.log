@@ -1,0 +1,13 @@
+Lean and manuscript file checksums agree.
+primes, states, strict: 6542 6664 6662
+exception: [(6, 12, 0, 0)] terminal bits: 94624
+margin, separation: 207516212545245383375996374 987584540354195445
+log(v) numerators: 5196401592132500701907068125194283 5196401592132500701907068129452362
+SHA256: fb0a6bbe4e119ce4751a633152baf87ac442bc6d6f9bec6deb2b84a611cd9060
+Appendix matches verify.py. All 6663 multipliers match the Lean data.
+The regenerated Extended.lean agrees after normalizing line endings.
+Certified 22 floors from the Lean multiplier sequence.
+The displayed values on 2026-12-15 are smaller at positions 14 through 22.
+Position 14 (OEIS index 15): F(367567200) = 81053642, displayed 81053635.
+Figure 1 matches the 119 computed points and the line through 12 and 60.
+All data checks passed. Use scripts/check_lean.py to check the proofs.

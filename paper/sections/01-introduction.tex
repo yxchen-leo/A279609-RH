@@ -1,0 +1,47 @@
+\section{Smith's conjecture}\label{intro}
+For \(n\ge 1\), write \(H_n=\sum_{j=1}^n 1/j\) and
+\(\sigma(n)=\sum_{d\mid n}d\). All logarithms are natural. Put
+\begin{equation}\label{def}
+ B(n)=H_n+e^{H_n}\log H_n,\qquad
+ D(n)=B(n)-\sigma(n),\qquad F(n)=\floor{D(n)} .
+\end{equation}
+An integer \(n>1\) is \emph{colossally abundant} if for some \(\eps>0\),
+\begin{equation}\label{ca}
+ \frac{\sigma(n)}{n^{1+\eps}}\ge
+ \frac{\sigma(k)}{k^{1+\eps}}\qquad\text{for all integers } k\ge 2.
+\end{equation}
+We call \(\eps\) a supporting parameter. Let \(\CA=\{c_1<c_2<\cdots\}\)
+contain all maximizers, including ties. Since \(\sigma(n)\) is integral,
+\(F(n)=\floor{B(n)}-\sigma(n)\). We use the defining formula of
+Smith's sequence A279609 \cite{Smith}, so \(F(c_j)\) starts with \(0,0,0,2,6,34\).
+We count by position from \(c_1=2\), whereas OEIS labels its first term 2.
+In the OEIS table consulted on 15 December 2026, the 14th through 22nd values
+are too small, beginning with \(81\,053\,635\) in place of
+\mbox{\(F(367\,567\,200)=81\,053\,642\)}.
+
+\begin{theorem}\label{main}
+The following conditions are equivalent.
+\begin{enumerate}
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+  \item[\rm (i)] The Riemann hypothesis (RH) holds.
+  \item[\rm (ii)] The sequence \(F(c_j)\) is nondecreasing.
+  \item[\rm (iii)] The sequence \(F(c_j)\) is eventually nondecreasing.
+  \item[\rm (iv)] The values \(D(n)\), \(n\in\CA\), are bounded below.
+\end{enumerate}
+\end{theorem}
+
+The distinction between \(D\) and \(F\) matters. For instance,
+\(0.83<D(6)<0.84\) and \(0.32<D(12)<0.33\), although
+\(F(6)=F(12)=0\). Assuming RH, we show that \(6,12\) is the only
+consecutive pair on which \(D\) fails to increase strictly.
+
+The implications \(\mathrm{(ii)}\Rightarrow\mathrm{(iii)}\Rightarrow
+\mathrm{(iv)}\) are immediate since \(D\ge F\). We prove
+\(\mathrm{(iv)}\Rightarrow\mathrm{(i)}\) in Section~\ref{reverse}.
+Sections~\ref{exponent} and~\ref{derivatives} give
+\(\mathrm{(i)}\Rightarrow\mathrm{(iii)}\) analytically. To prove monotonicity from
+the first term, we also need the finite calculation in
+Sections~\ref{finite} and~\ref{intervals}.
+
+
+\nextpage

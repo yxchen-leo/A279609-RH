@@ -1,0 +1,57 @@
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+HarmonicAudit.cross	Classical.choice, Quot.sound, propext
+HarmonicAudit.anchor	Classical.choice, Quot.sound, propext
+HarmonicAudit.logInterval	Classical.choice, Quot.sound, propext
+HarmonicAudit.expInterval	Classical.choice, Quot.sound, propext
+HarmonicAudit.relative	Classical.choice, Quot.sound, propext
+HarmonicAudit.factor	Classical.choice, Quot.sound, propext
+HarmonicAudit.interval	Classical.choice, Quot.sound, propext
+HarmonicAudit.integer	Classical.choice, Quot.sound, propext
+HarmonicAudit.term7	Classical.choice, Quot.sound, propext
+HarmonicAudit.term8	Classical.choice, Quot.sound, propext
+HarmonicAudit.term9	Classical.choice, Quot.sound, propext
+HarmonicAudit.term10	Classical.choice, Quot.sound, propext
+HarmonicAudit.term11	Classical.choice, Quot.sound, propext
+HarmonicAudit.term12	Classical.choice, Quot.sound, propext
+HarmonicAudit.term13	Classical.choice, Quot.sound, propext
+HarmonicAudit.term14	Classical.choice, Quot.sound, propext
+HarmonicAudit.term15	Classical.choice, Quot.sound, propext
+HarmonicAudit.term16	Classical.choice, Quot.sound, propext
+HarmonicAudit.term17	Classical.choice, Quot.sound, propext
+HarmonicAudit.term18	Classical.choice, Quot.sound, propext
+HarmonicAudit.term19	Classical.choice, Quot.sound, propext
+HarmonicAudit.term20	Classical.choice, Quot.sound, propext
+HarmonicAudit.term21	Classical.choice, Quot.sound, propext
+HarmonicAudit.term22	Classical.choice, Quot.sound, propext
+IndexAudit.isCA_iff	Classical.choice, Quot.sound, propext
+IndexAudit.a_eq	Classical.choice, Quot.sound, propext
+IndexAudit.start	Classical.choice, Quot.sound, propext
+IndexAudit.shifted	Classical.choice, Quot.sound, propext
+IndexAudit.consecutive	Classical.choice, Quot.sound, propext
+IndexAudit.eventual	Classical.choice, Quot.sound, propext
+IndexAudit.actualInputs	Classical.choice, Quot.sound, propext
+IndexAudit.rank14	Classical.choice, Quot.sound, propext
+IndexAudit.termAt14	Classical.choice, Quot.sound, propext
+IndexAudit.first22	Classical.choice, Quot.sound, propext
+IndexAudit.entries_get	Classical.choice, Quot.sound, propext
+IndexAudit.csvInputs	Classical.choice, Quot.sound, propext
+IndexAudit.csvFloors	Classical.choice, Quot.sound, propext
+IndexAudit.displayed_bound	Classical.choice, Quot.sound, propext
+Read 7 modules with 4 direct imports outside this group
+11165 imported modules. No project overlap.
+Replaying HarmonicAudit (38 entries)
+OK HarmonicAudit
+Replaying LogExpAudit (19 entries)
+OK LogExpAudit
+Replaying FloorsAudit (31 entries)
+OK FloorsAudit
+Replaying TableAudit (80 entries)
+OK TableAudit
+Replaying Indexed (22 entries)
+OK Indexed
+Replaying OEISAudit (39 entries)
+OK OEISAudit
+Replaying ComparePositions (5 entries)
+OK ComparePositions
+38 supplementary declarations checked. The CSV agrees on all 22 inputs and floors.
+The dated table is strictly smaller exactly at positions 14 through 22.

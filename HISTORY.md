@@ -1,0 +1,26 @@
+# Revision history
+
+The [manuscript](paper/main.tex) on `main` is the source for the [PDF](output/A279609.pdf) and [submission archive](output/A279609-source.zip). Dates below refer to the manuscript revisions. [Hexagon](https://hexagonmath.org/2612.01228) lists the public versions.
+
+## 15 December 2026 · Table note and reproducibility
+
+- Section 1 specifies the order of the colossally abundant inputs. Positions 14–22 of the [OEIS table](https://oeis.org/A279609/b279609.txt) consulted on this date are smaller than the values from the definition. At position 14, the formula gives 81,053,642 and the table gives 81,053,635. The theorem has always concerned the formula. See the [22 calculations](computations/data/positions.csv).
+- The paper now occupies 13 A4 pages with at least one inch of visible margin. The appendix prints the same program in three blocks. The diagram and bibliography are included in the expanded TeX source. This resolves a missing external figure dependency in the previous source archive.
+- Section 8 clarifies the endpoint assumptions in the proof of (12). The numbered results, their proofs and the existing Lean project are unchanged. A [separate Lean check](computations/lean/OEISAudit.lean) verifies the first 22 formula values.
+- Added a [theorem index](docs/theorem-map.md), [verification guide](docs/reproducibility.md), [checks and logs](verification/), and workflows. The old PDF and appendix program URLs remain valid.
+
+## 14 December 2026 · [Hexagon v4](https://hexagonmath.org/2612.01228v4)
+
+Section 8 links to the repository, the Lean project and the executable appendix on `main`. The mathematical results were unchanged.
+
+## 13 December 2026 · [Hexagon v3](https://hexagonmath.org/2612.01228v3)
+
+Updated the references to the Lean 4.35.0 development and the executable appendix. The [Lean 4.33.1 project](https://github.com/yxchen-leo/A279609-RH/tree/lean4.33.1) remains available separately.
+
+## 12 December 2026 · [Hexagon v2](https://hexagonmath.org/2612.01228v2)
+
+Section 8 documents the Lean proofs of Proposition 5, (12) and all parts of Lemma 10, including the exact count and the decrease from 6 to 12.
+
+## 11 December 2026 · [Hexagon v1](https://hexagonmath.org/2612.01228v1)
+
+First preprint with the equivalences of Theorem 1, one figure, the finite computation and an account of the Lean proof.

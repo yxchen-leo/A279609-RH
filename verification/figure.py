@@ -1,4 +1,4 @@
-"""Rebuild the illustrative figure. It is not used in the verification."""
+"""Rebuild the standalone PDF used by Hexagon v4. The current TeX diagram uses computations/figure.py."""
 from math import log, isqrt
 from pathlib import Path
 from reportlab.pdfgen import canvas
@@ -60,4 +60,3 @@ def make():
 
 if __name__=='__main__':
     make()
-

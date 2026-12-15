@@ -10,6 +10,12 @@ __pycache__/
 *.synctex.gz
 *.out
 *.log
+!verification/lean.log
+!verification/axioms.log
+!verification/comparator.log
+!verification/computations.log
+!verification/pdf.log
+!verification/positions.log
 *.fls
 *.fdb_latexmk
 *.toc

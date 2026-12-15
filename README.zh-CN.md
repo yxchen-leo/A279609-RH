@@ -1,8 +1,15 @@
 # A279609 单调性与黎曼猜想
 
-**Chen Yanxi** · [英文论文](paper/A279609.pdf) · [Lean 主定理](lean/Equivalence.lean) · [核验记录](lean/Verification.txt) · [English](README.md) · [Hexagon](https://hexagonmath.org/2612.01228)
+**Chen Yanxi** · [英文论文](output/A279609.pdf) · [Lean 证明](lean/Paper.lean) · [Hexagon](https://hexagonmath.org/2612.01228) · [Palomar](https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000023&version=1) · [English](README.md)
 
-[论文和配套源文件](paper/) 只在 `main` 维护。这里的 TeX 正文和配图与提交给 [Hexagon](https://hexagonmath.org/2612.01228) 的文件一致。平台公开页展示的是最近获批的版本，正在审核的修订可能尚未显示。
+[论文源文件](paper/) 只在 `main` 维护。[13 页 PDF](output/A279609.pdf) 和[独立编译的 TeX 投稿包](output/A279609-source.zip) 均由这份源码生成。Hexagon 展示最近获批的版本，审核期间可能晚于仓库更新。
+
+| 阅读目的 | 相关材料 |
+| --- | --- |
+| 理解数学论证 | [证明思路](docs/proof-outline.md) · [论文结论与 Lean 定理对照表](docs/theorem-map.md) |
+| 查看形式化 | [Lean 工程](lean/README.md) · [机器可读索引](formalization.yaml) · [独立题面](lean/Challenge.lean) |
+| 复查结果 | [复现指南](docs/reproducibility.md) · [独立计算](computations/) · [核验记录](verification/) |
+| 引用和了解贡献 | [BibTeX](citation.bib) · [引用信息](CITATION.cff) · [修订历史](HISTORY.md) · [贡献与 AI 使用说明](docs/contributions.md) |
 
 任选一个分支即可独立核验论文的三个等价式和配套结论。两个分支分别使用各自的 Lean 工具链和编译缓存。
 
@@ -12,6 +19,8 @@
 | [lean4.33.1](https://github.com/yxchen-leo/A279609-RH/tree/lean4.33.1) | 4.33.1 | [Paper.lean](https://github.com/yxchen-leo/A279609-RH/blob/lean4.33.1/lean/Paper.lean) | [Prove2.me 适配版](https://github.com/yxchen-leo/A279609-RH/tree/lean4.33.1/prove2me) |
 
 [OEIS A279609](https://oeis.org/A279609) 按从小到大的顺序取所有 colossally abundant numbers（下称 CA 数），计算调和数表达式与约数和的差，再向下取整。前六项是 0、0、0、2、6、34。整数 $n\gt 1$ 是 CA 数，当且仅当存在 $\varepsilon\gt 0$ 使得 $\sigma(n)/n^{1+\varepsilon}$ 在所有大于 1 的整数中取得最大值。若有并列，全部计入。
+
+论文按公式和 CA 数的出现次序计算，输入 2 对应第 1 项。[OEIS 数表](https://oeis.org/A279609/b279609.txt) 从下标 2 开始编号。2026 年 12 月 15 日核对时，第 14 至 22 项的展示值均偏小。第 14 项的输入为 367,567,200，公式给出 81,053,642，表中为 81,053,635。详见[前 22 项复算结果](computations/data/positions.csv)和[相应的 Lean 证明](computations/lean/OEISAudit.lean)。
 
 用 $H_n$ 表示第 $n$ 个调和数，用 $\sigma(n)$ 表示 $n$ 的所有正约数之和。定义
 
@@ -67,30 +76,32 @@ $$
 
 [独立题面](lean/Challenge.lean) 只导入 Mathlib，列出定理 1 的三个等价条件。题面保留的唯一待证位置供 Comparator 对照使用。[证明入口](lean/Solution.lean) 导入论文的 Lean 证明，利用取整公式将数列的两种写法对应起来。证明不导入题面。
 
-[Palomar 核验记录](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48951771758) 涵盖定理 1 的三个等价式。核验范围和依赖见[迁移说明](lean/PORTING.md)。
+[Palomar 核验记录](https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000023&version=1) 涵盖定理 1 的三个等价式。核验范围和依赖见[迁移说明](lean/PORTING.md)。
 
 ## 如何核验
 
-使用 [Elan](https://github.com/leanprover/elan) 安装对应的 Lean 工具链。在仓库根目录执行以下命令。`lake exe cache get` 用于下载 Mathlib 缓存，可以省略。
+在仓库根目录运行以下命令。快速核验只需要 Python 3.10 或更高版本的标准库。
 
 ```sh
-cd lean
-lake exe cache get
-lake build +Challenge:olean +Solution:olean
-lake env lean Paper.lean
-lake env lean Solution.lean
+python -I scripts/verify_all.py --quick
 ```
 
-在仓库根目录运行以下命令。需要 Python 3.10 或更高版本。
+快速核验会比对文件哈希、论文与 Lean 对照表及已保存的核验记录，并重新计算 6,663 步整数比较、前 22 项的取整值和图 1。脚本还会在临时目录中重新生成后续 857 步的证明数据，使有限计算与另一条证明所用的解析估计衔接。
+
+完整核验需要 [Elan](https://github.com/leanprover/elan) 和 pdfLaTeX 或 Tectonic。下列命令还会使用 Poppler 测量页边距。若未安装 Poppler，可以去掉 `--measure`。
 
 ```sh
-python -I verification/check.py
+python -I scripts/verify_all.py --measure
 ```
 
-程序会复算论文中的 6,663 步整数比较，并在临时目录里重新生成延长证书。额外的 857 步让有限计算与解析定理的适用范围衔接起来。
+如只核查 Lean，可运行 `python -I scripts/verify_all.py --lean-only`。该命令先用 Lake 构建工程，再用 Lean 内核重放证明所需的 190 个本地模块，检查论文列出的 83 条声明及登记定理的公理依赖，在本地核对题面，再单独检查前 22 项的 Lean 证明。具体步骤见 [Lean 工程说明](lean/README.md) 和[完整复现指南](docs/reproducibility.md)。
 
-[核验记录](lean/Verification.txt) 列出了 10 个编号结论、式（1）至（17）及有关计算的 Lean 陈述和公理依赖。两份主定理证明都只依赖 `propext`、`Classical.choice` 和 `Quot.sound`。构建证明后还可重放全部 29 个论文模块，命令见 [Lean 复现说明](lean/README.txt)。
+[原始核验记录](lean/Verification.txt) 列出了 10 个编号结论、式（1）至（17）及相关计算的 Lean 陈述和公理依赖。两份主定理证明都只依赖 `propext`、`Classical.choice` 和 `Quot.sound`。
 
-Lean 分 14 块核算前三个乘积之后的数值表，两项最小裕量均出现在最后一步。引理 10 的证明还使用了独立的严格增长证书。Python 程序、堆实现和 SHA-256 哈希由复现脚本另行核对，未对程序本身作形式化验证。
+Lean 分 14 块核算前三个乘积之后的数值表，两项最小裕量均出现在最后一步。引理 10 另有一组用于证明严格增长的整数数据。Python 程序、堆实现和 SHA-256 哈希由复现脚本另行核对，程序本身未作形式化验证。
+
+## 论文与许可
+
+论文修订于 2026 年 12 月 15 日。[LaTeX 主文件](paper/main.tex) 按章节载入正文、矢量图和参考文献。[编译与打包说明](paper/README.md) 介绍了如何从同一份源码生成 PDF 和投稿包。
 
 Lean 证明代码采用 [Apache-2.0](LICENSE) 许可。论文采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 许可。投稿时尚未经过人工数学核查。论文写作和证明开发使用了 OpenAI Codex，来源及署名见 [NOTICE](NOTICE.md)。

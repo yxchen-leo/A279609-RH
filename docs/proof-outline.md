@@ -1,6 +1,6 @@
 # Proof outline
 
-[Theorem 1](../paper/sections/01-introduction.tex) relates the Riemann hypothesis (RH) to a question of Gene Ward Smith about [OEIS A279609](https://oeis.org/A279609). A colossally abundant (CA) integer maximizes $\sigma(k)/k^{1+\varepsilon}$ over $k\ge 2$ for some $\varepsilon>0$. List all these integers in increasing order and include tied maximizers.
+[Theorem 1](../paper/sections/01-introduction.tex) relates the Riemann hypothesis (RH) to a question of Gene Ward Smith about [OEIS A279609](https://oeis.org/A279609). A colossally abundant (CA) integer maximizes $\sigma(k)/k^{1+\varepsilon}$ over $k\ge 2$ for some $\varepsilon\gt 0$. List all these integers in increasing order and include tied maximizers.
 
 Let $H_n$ denote the harmonic number and $\sigma(n)$ the divisor sum. Write
 
@@ -12,7 +12,7 @@ The four equivalent assertions are RH, monotonicity of $F$ on the CA numbers, ev
 
 ## The common estimate
 
-For consecutive CA numbers $m<n$, [Lemma 2](../paper/sections/02-support.tex) gives a power function $P(x)=Cx^{1+\varepsilon}$ that dominates the divisor sum and agrees with it at both endpoints. In the variable $s=\log x$, the quotient $P(x)/x=Ce^{\varepsilon s}$ is convex. If a concave function bounds this quotient at both endpoints, it bounds the quotient throughout. Lemma 3 uses this observation in both directions of the proof.
+For consecutive CA numbers $m\lt n$, [Lemma 2](../paper/sections/02-support.tex) gives a power function $P(x)=Cx^{1+\varepsilon}$ that dominates the divisor sum and agrees with it at both endpoints. In the variable $s=\log x$, the quotient $P(x)/x=Ce^{\varepsilon s}$ is convex. If a concave function bounds this quotient at both endpoints, it bounds the quotient throughout. Lemma 3 uses this observation in both directions of the proof.
 
 ## From RH to monotonicity
 
@@ -21,10 +21,10 @@ For consecutive CA numbers $m<n$, [Lemma 2](../paper/sections/02-support.tex) gi
 3. [Lemma 8 and Proposition 9](../paper/sections/05-derivatives.tex) compare $P'$ to the derivative of a smooth extension of $B$. When $\log m\ge100$ as well, integration yields
 
 $$
-D(n)-D(m)>\frac{e^\gamma(n-m)}{100\log n}.
+D(n)-D(m)\gt \frac{e^\gamma(n-m)}{100\log n}.
 $$
 
-4. [Lemma 10](../paper/sections/06-finite.tex) exhausts the 6,664 CA integers through an endpoint $v$ with $\log v>65587$. Every later CA integer is a multiple of $v$, so Proposition 9 applies starting with the pair whose first member is $v$. In the finite range, $D$ increases at every step except from 6 to 12. Both floors there equal zero. Taking floors therefore gives monotonicity everywhere.
+4. [Lemma 10](../paper/sections/06-finite.tex) exhausts the 6,664 CA integers through an endpoint $v$ with $\log v\gt 65587$. Every later CA integer is a multiple of $v$, so Proposition 9 applies starting with the pair whose first member is $v$. In the finite range, $D$ increases at every step except from 6 to 12. Both floors there equal zero. Taking floors therefore gives monotonicity everywhere.
 
 ## From a lower bound to RH
 

@@ -84,7 +84,22 @@ def check_navigation(files):
     for file in files:
         if file.suffix != ".md":
             continue
-        for ref in re.findall(r"\[[^\]\n]*\]\(([^)\n]+)\)", read(file)):
+        text = read(file)
+        # In GitHub's inline math renderer, literal angle brackets may be
+        # escaped twice. Use the same TeX inequalities in both languages.
+        prose = re.sub(r"```.*?```|`[^`\n]*`", "", text, flags=re.S)
+        formula = r"\$\$.*?\$\$|\$[^\n$]+\$"
+        math = re.findall(formula, prose, flags=re.S)
+        require(
+            all(not re.search("[<>]", item) for item in math),
+            rf"Use \lt and \gt in GitHub math in {file.name}",
+        )
+        rest = re.sub(formula, "", prose, flags=re.S)
+        require(
+            "$" not in rest and not re.search(r"\\(?:[a-zA-Z]+|[()\[\]])", rest),
+            f"Check Markdown math delimiters in {file.name}",
+        )
+        for ref in re.findall(r"\[[^\]\n]*\]\(([^)\n]+)\)", text):
             url = urlsplit(ref)
             if url.scheme or not url.path:
                 continue

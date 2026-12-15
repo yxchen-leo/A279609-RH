@@ -1,0 +1,296 @@
+# Manuscript index. For registry metadata use lean/formalization.yaml.
+paper: paper/main.tex
+manuscript_checks: lean/Paper.lean
+specification: lean/Challenge.lean
+solution: lean/Solution.lean
+target: A279609Registry.criteria
+comparator: lean/comparator.json
+palomar_metadata: lean/formalization.yaml
+first_22_positions:
+  source: computations/lean/OEISAudit.lean
+  inputs: IndexAudit.actualInputs
+  input_14: IndexAudit.rank14
+  term_14: IndexAudit.termAt14
+  terms: IndexAudit.first22
+  data_check: scripts/check_positions.py
+  data: computations/data/positions.csv
+  log: verification/positions.log
+numbered_results:
+  Theorem 1: A279609Paper.main
+  Lemma 2: A279609PaperReview.lemma2
+  Lemma 3: A279609PaperReview.lemma3
+  Lemma 4: A279609PaperReview.lemma4
+  Proposition 5: A279609Converse.proposition5
+  Lemma 6: CA279609.large_prime_power
+  Corollary 7: A279609PaperReview.corollary7
+  Lemma 8: A279609PaperReview.lemma8
+  Proposition 9: A279609Growth.equation12
+  Lemma 10: A279609Finite.lemma10
+equations:
+  "(1)": A279609Certificate.floor_realGap
+  "(2)": CA279609.ca_iff
+  "(3)": A279609PaperReview.lemma2
+  "(4)": A279609Robin.equation4
+  "(5)": A279609Robin.equation5
+  "(6)": A279609Intervals.equation6
+  "(7)": A279609Layers.equation7
+  "(8)": A279609Layers.equation8
+  "(9)": A279609PaperReview.corollary7
+  "(10)": A279609Details.hprime
+  "(11)": A279609PaperReview.lemma8
+  "(12)": A279609Growth.equation12
+  "(13)": A279609Numbers.endpoint_log
+  "(14)": A279609Certificate.rate_formula
+  "(15)": A279609Path.interval_test
+  "(16)": A279609Intervals.equation16
+  "(17)": A279609Certificate.normalized_formula
+declarations:
+  - name: A279609Paper.main
+    file: lean/Paper.lean
+    line: 95
+  - name: A279609Equivalence.main
+    file: lean/Equivalence.lean
+    line: 48
+  - name: A279609Background.lagarias_criterion
+    file: lean/Background.lean
+    line: 57
+  - name: A279609Background.divisor_identity
+    file: lean/Background.lean
+    line: 13
+  - name: A279609Background.divisor_upper
+    file: lean/Background.lean
+    line: 23
+  - name: A279609Background.factorial_lower
+    file: lean/Background.lean
+    line: 32
+  - name: A279609Background.unbounded_ratio
+    file: lean/Background.lean
+    line: 41
+  - name: A279609Converse.ca_large
+    file: lean/ReverseCore.lean
+    line: 35
+  - name: A279609Certificate.floor_realGap
+    file: lean/A279609.lean
+    line: 1245
+  - name: CA279609.ca_iff
+    file: lean/A279609.lean
+    line: 178
+  - name: A279609Layers.figure_slope
+    file: lean/Layers.lean
+    line: 207
+  - name: A279609PaperReview.lemma2
+    file: lean/PaperLemmas.lean
+    line: 20
+  - name: A279609PaperReview.lemma3
+    file: lean/PaperLemmas.lean
+    line: 40
+  - name: A279609PaperReview.lemma3_integer
+    file: lean/PaperLemmas.lean
+    line: 56
+  - name: A279609Robin.equation4
+    file: lean/RobinProof.lean
+    line: 57
+  - name: A279609Robin.equation5
+    file: lean/RobinProof.lean
+    line: 74
+  - name: A279609Intervals.equation6
+    file: lean/Intervals.lean
+    line: 74
+  - name: A279609PaperReview.lemma4
+    file: lean/PaperLemmas.lean
+    line: 71
+  - name: A279609Converse.proposition5
+    file: lean/Oscillation.lean
+    line: 107
+  - name: A279609Analytic.second_derivative
+    file: lean/Analytic.lean
+    line: 38
+  - name: A279609Analytic.curvature_limit
+    file: lean/Analytic.lean
+    line: 56
+  - name: A279609Analytic.strict_concavity
+    file: lean/Analytic.lean
+    line: 70
+  - name: A279609Analytic.transfer_oscillation
+    file: lean/Analytic.lean
+    line: 138
+  - name: A279609Paper.unbounded_of_excursions
+    file: lean/Paper.lean
+    line: 60
+  - name: A279609Layers.equation7
+    file: lean/Layers.lean
+    line: 15
+  - name: A279609Layers.equation8
+    file: lean/Layers.lean
+    line: 56
+  - name: A279609Layers.rate_strict
+    file: lean/Layers.lean
+    line: 67
+  - name: A279609Layers.rate_limit
+    file: lean/Layers.lean
+    line: 94
+  - name: A279609Layers.rate_first
+    file: lean/Layers.lean
+    line: 82
+  - name: A279609Layers.finite_layers
+    file: lean/Layers.lean
+    line: 111
+  - name: A279609Layers.layer_criterion
+    file: lean/Layers.lean
+    line: 170
+  - name: A279609Layers.large_parameter
+    file: lean/Layers.lean
+    line: 136
+  - name: A279609Details.central
+    file: lean/Details.lean
+    line: 25
+  - name: A279609Details.prime_estimates
+    file: lean/Details.lean
+    line: 36
+  - name: CA279609.large_prime_power
+    file: lean/A279609.lean
+    line: 432
+  - name: A279609PaperReview.corollary7
+    file: lean/PaperLemmas.lean
+    line: 124
+  - name: A279609Details.harmonic_limits
+    file: lean/Details.lean
+    line: 13
+  - name: A279609Details.compact_bounds
+    file: lean/Details.lean
+    line: 43
+  - name: A279609.extension_harmonic
+    file: lean/A279609.lean
+    line: 661
+  - name: A279609Details.hprime
+    file: lean/Details.lean
+    line: 62
+  - name: A279609Details.offset_monotone
+    file: lean/Details.lean
+    line: 68
+  - name: A279609Details.lower_extension
+    file: lean/Details.lean
+    line: 80
+  - name: A279609Intervals.constants
+    file: lean/Intervals.lean
+    line: 86
+  - name: A279609Intervals.elementary_bounds
+    file: lean/Intervals.lean
+    line: 97
+  - name: A279609Details.intermediate_bound
+    file: lean/Details.lean
+    line: 102
+  - name: A279609PaperReview.lemma8
+    file: lean/PaperLemmas.lean
+    line: 137
+  - name: A279609Details.derivative_gap
+    file: lean/Details.lean
+    line: 125
+  - name: A279609Growth.equation12
+    file: lean/Growth.lean
+    line: 91
+  - name: A279609Analytic.analytic_eventual
+    file: lean/Analytic.lean
+    line: 115
+  - name: A279609Numbers.initial_floors
+    file: lean/Numbers.lean
+    line: 162
+  - name: A279609Finite.initial_pairs
+    file: lean/Finite.lean
+    line: 71
+  - name: A279609Numbers.endpoint_log
+    file: lean/Numbers.lean
+    line: 56
+  - name: A279609Finite.lemma10
+    file: lean/Finite.lean
+    line: 85
+  - name: A279609Finite.unique_drop
+    file: lean/Finite.lean
+    line: 110
+  - name: A279609Certificate.rate_formula
+    file: lean/A279609.lean
+    line: 869
+  - name: A279609Rounding.update
+    file: lean/Rounding.lean
+    line: 62
+  - name: A279609Cutoff.terminal_ceiling
+    file: lean/Cutoff.lean
+    line: 48
+  - name: A279609Cutoff.compulsory
+    file: lean/Cutoff.lean
+    line: 125
+  - name: A279609Cutoff.cutoff_unique
+    file: lean/Cutoff.lean
+    line: 189
+  - name: A279609Path.prefix_chart
+    file: lean/SupportPath.lean
+    line: 113
+  - name: A279609Path.interval_test
+    file: lean/SupportPath.lean
+    line: 34
+  - name: A279609Path.all_separated
+    file: lean/SupportPath.lean
+    line: 23
+  - name: A279609Finite.extension_length
+    file: lean/Finite.lean
+    line: 106
+  - name: A279609Rounding.rounded
+    file: lean/Rounding.lean
+    line: 18
+  - name: A279609Rounding.add
+    file: lean/Rounding.lean
+    line: 24
+  - name: A279609Rounding.sub
+    file: lean/Rounding.lean
+    line: 30
+  - name: A279609Rounding.scale
+    file: lean/Rounding.lean
+    line: 36
+  - name: A279609Rounding.product
+    file: lean/Rounding.lean
+    line: 41
+  - name: A279609Rounding.quotient
+    file: lean/Rounding.lean
+    line: 51
+  - name: A279609Rounding.log_split
+    file: lean/Rounding.lean
+    line: 90
+  - name: A279609Intervals.equation16
+    file: lean/Intervals.lean
+    line: 43
+  - name: A279609Intervals.exponential_remainder
+    file: lean/Intervals.lean
+    line: 57
+  - name: A279609Rounding.exp_four_squares
+    file: lean/Rounding.lean
+    line: 108
+  - name: A279609Certificate.offset_bounds
+    file: lean/A279609.lean
+    line: 1270
+  - name: A279609Certificate.normalized_formula
+    file: lean/A279609.lean
+    line: 1279
+  - name: A279609Rounding.strict_test
+    file: lean/Rounding.lean
+    line: 74
+  - name: A279609Rounding.fallback
+    file: lean/Rounding.lean
+    line: 82
+  - name: A279609Sieve.sieve_bound
+    file: lean/PrimeCount.lean
+    line: 44
+  - name: A279609Sieve.prime_count
+    file: lean/PrimeCount.lean
+    line: 50
+  - name: A279609Table.initial
+    file: lean/NumericalTable.lean
+    line: 120
+  - name: A279609Table.constants
+    file: lean/NumericalTable.lean
+    line: 146
+  - name: A279609Table.terminal
+    file: lean/NumericalTable.lean
+    line: 134
+  - name: A279609Table.all_rows
+    file: lean/NumericalTable.lean
+    line: 172

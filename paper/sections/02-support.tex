@@ -1,0 +1,62 @@
+\section{Common supporting lines}\label{support}
+Lagarias \cite{Lagarias} proved that RH is equivalent
+to \(D(n)\ge 0\) for all positive integers, with equality only at \(1\).
+Smith \cite{Smith} observed that monotonicity would imply RH and asked about
+the converse. A pointwise lower bound for \(D\) alone gives no comparison
+between \(D(m)\) and \(D(n)\). We shall compare the two increments
+\(B(n)-B(m)\) and \(\sigma(n)-\sigma(m)\) on each consecutive pair in \(\CA\).
+Robin showed that his inequality at consecutive endpoints suffices for
+all intervening integers \cite{Robin,Axler}. We use the same geometry to
+control a differentiable function throughout the real interval.
+
+Set \(s_k=\log k\), \(y_k=\log(\sigma(k)/k)\). Condition \eqref{ca}
+says that \(y_k-\eps s_k\) is maximal at \(n\). The maximum exists since
+\(\sigma(k)/k=\sum_{d\mid k}1/d\le H_k\le1+\log k\).
+The set \(\CA\) is unbounded. Indeed, \(\sigma(k)/k\) is unbounded
+since every \(j\le r\) divides \(r!\), giving \(\sigma(r!)/r!\ge H_r\).
+For any finite initial interval choose \(k\) with \(y_k\) larger than all
+its values there. This strict comparison persists for small positive \(\eps\).
+
+\begin{lemma}[Common support]\label{supporting}
+If \(m<n\) are consecutive in \(\CA\), there are \(C,\eps>0\) such that
+\begin{equation}\label{sup}
+ \sigma(k)/k\le C e^{\eps s_k}\quad(k\ge 2),
+ \qquad\text{with equality at } k=m,n.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take supporting parameters \(\alpha\) at \(m\) and \(\beta\) at \(n\).
+Comparing the two points gives
+\[
+ 0<\beta\le\eps:=\frac{y_n-y_m}{s_n-s_m}\le\alpha .
+\]
+At slope \(\eps\), both points have the same score \(y_k-\eps s_k\).
+For \(k\le m\), the excess of the score at \(k\) over that at \(m\)
+changes by \((\alpha-\eps)(s_k-s_m)\le0\) as the slope moves from
+\(\alpha\) to \(\eps\). For \(k\ge n\) use
+\((\beta-\eps)(s_k-s_n)\le0\). Any higher score would force a maximizer
+strictly between \(m\) and \(n\). This contradicts consecutiveness.
+Take \(C=\exp(y_m-\eps s_m)\).
+\end{proof}
+
+\begin{center}
+\input{figures/support.tex}
+\par
+\parbox{.91\linewidth}{\small\textbf{Figure 1.} The points \((s_k,y_k)\) for
+\(2\le k\le120\). The line through the points for \(12\) and \(60\)
+has slope \(\log(6/5)/\log5\).}
+\end{center}
+
+\begin{lemma}[Transfer of an upper bound]\label{transfer}
+Suppose \(q\) is concave on \([s_m,s_n]\) and
+\(\sigma(j)/j\le q(s_j)\) at \(j=m,n\) in Lemma~\ref{supporting}.
+Then \(Ce^{\eps s}\le q(s)\) throughout the interval.
+In particular, \(\sigma(k)/k\le q(s_k)\) for every integer \(m\le k\le n\).
+\end{lemma}
+\begin{proof}
+The convex function \(Ce^{\eps s}-q(s)\) is nonpositive at each endpoint,
+hence throughout the interval. Now apply \eqref{sup}.
+\end{proof}
+
+
+\nextpage

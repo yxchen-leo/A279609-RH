@@ -1,0 +1,102 @@
+\section{An integer certificate for the comparisons}\label{intervals}
+Let \(Q=2^{96}\). An integer pair \((a,b)\) represents
+\([a/Q,b/Q]\). Round each lower endpoint down and each upper endpoint
+up. Add intervals endpoint by endpoint and subtract using opposite
+endpoints. For products of nonnegative intervals the new numerators are
+\(\floor{ac/Q},\lceil bd/Q\rceil\), with \((c,d)\) the second pair.
+For their quotient with \(c>0\) they are
+\(\floor{Qa/d},\lceil Qb/c\rceil\). Multiplication by a nonnegative rational uses the same directed rounding,
+even when the interval contains negative values. Only subtraction and
+such scaling need to handle signed differences. Each operation therefore
+preserves enclosure.
+
+\block{Logarithms}
+For rational \(x\ge1\), write \(x=2^j w\), \(1\le w\le2\), by comparing
+bit lengths and adjusting \(j\) once if necessary. With
+\(z=(w-1)/(w+1)\in[0,1/3]\), the integrated geometric series gives
+\begin{equation}\label{logseries}
+ 0\le\log w-2\sum_{i=0}^{39}\frac{z^{2i+1}}{2i+1}
+ \le\frac{2z^{81}}{81(1-z^2)}
+ \le\frac{9}{4\cdot81\cdot3^{81}}<\frac1Q .
+\end{equation}
+Add one unit to the upper numerator. The same formula at \(w=2\)
+supplies \(\log2\). Add \(j\log2\) to the interval for \(\log w\).
+For an interval input evaluate its endpoints separately.
+
+
+\nextpage
+\block{Exponentials and harmonic numbers}
+For \(0\le x\le16\), put \(t=x/16\). The remainder after
+\(\sum_{i=0}^{32}t^i/i!\) is at most
+\((1/33!)/(1-1/34)<2/33!<1/Q\).
+Add one unit to the upper numerator, then square the interval four times.
+The program checks that the arguments are in range.
+
+Compute \(H_j\) by interval summation up to \(T\). By \eqref{rho},
+\(H_T-\log(T+1)\le\gamma\le H_T-\log T\). For \(k>5040\), enclose
+\(w_k=H_k-\log k\) between \(\gamma\) and \(\gamma+1/k\), then use
+\(H_k=\log k+w_k\). We evaluate
+\begin{equation}\label{normalized}
+ d(k)=\frac{D(k)}k=\frac{H_k}k+e^{w_k}\log H_k-\frac{\sigma(k)}k .
+\end{equation}
+For \(k\le5040\) use the computed \(H_k\) and replace \(e^{w_k}\)
+by \(e^{H_k}/k\). This normalization keeps the exponential arguments
+small even when \(k\) has tens of thousands of digits.
+
+\begin{proof}[Proof of Lemma~\ref{prefix}]
+The program in Appendix~\ref{code} implements the preceding operations.
+The sieve removes every composite at the iteration for its least prime
+factor. For each step \(u\mapsto pu\) after reaching \(2\), the test
+\[
+ \underline d(pu)-\overline d(u)/p>0
+\]
+implies \(D(pu)>D(u)\) upon multiplication by \(pu\). If the test fails, the program checks
+\[
+ F(u)\le\floor{u\,\overline d(u)}\le
+ \floor{pu\,\underline d(pu)}\le F(pu),
+\]
+where the outer inequalities follow from enclosure. The run gives the following exact counts
+and lower bounds. Both margins are in units of \(1/Q\).
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Quantity & Value\\
+\midrule
+Primes at most \(T\) & \(6\,542\)\\
+Members of \(\CA\) from \(2\) through \(v\) & \(6\,664\)\\
+Consecutive comparisons & \(6\,663\)\\
+Strict increases certified before flooring & \(6\,662\)\\
+Minimum separation in \eqref{separation} & \(987584540354195445\)\\
+Minimum positive lower bound for \(d(pu)-d(u)/p\) & \(207516212545245383375996374\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+For the final integer \(v\) the computation gives
+\begin{align*}
+ Q\,\underline{\log v}&=5196401592132500701907068125194283,\\
+ Q\,\overline{\log v}&=5196401592132500701907068129452362.
+\end{align*}
+These imply the bounds for \(\log v\) in \eqref{last}. The lower bound
+for \(\log(2v)\) also follows by adding \(\log2>0.690\).
+Finally, the intervals at the first three members give
+\[
+ 0.31<D(2)<0.32,\qquad 0.83<D(6)<0.84,\qquad 0.32<D(12)<0.33 .
+\]
+The sole fallback comparison is \(6\) to \(12\), with both floors zero.
+The ordering and exhaustiveness argument of Section~\ref{finite} now
+proves the lemma.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+Assume RH and take consecutive \(m<n\) in \(\CA\).
+If \(n\le v\), use Lemma~\ref{prefix}. If \(n>v\), then \(m\ge v\)
+by consecutiveness, so Proposition~\ref{tail} and \eqref{last} give
+\(D(n)>D(m)\). In either case \(F(m)\le F(n)\).
+This proves \(\mathrm{(i)}\Rightarrow\mathrm{(ii)}\), completing the cycle.
+\end{proof}
+
+
+\nextpage

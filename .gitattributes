@@ -6,5 +6,17 @@ paper/** -text
 *.cff text eol=lf
 verification/*.py text eol=lf
 verification/*.txt text eol=lf
+verification/*.log text eol=lf
+verification/*.json text eol=lf
+scripts/*.py text eol=lf
+scripts/*.lean text eol=lf
+computations/*.py text eol=lf
+computations/lean/*.lean text eol=lf
+computations/data/*.csv text eol=lf
+formalization.yaml text eol=lf
+citation.bib text eol=lf
+.github/workflows/*.yml text eol=lf
+LICENSE text eol=lf
+*.zip binary
 .gitattributes text eol=lf
 .gitignore text eol=lf

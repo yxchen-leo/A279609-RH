@@ -1,0 +1,23 @@
+# Manuscript sources
+
+Edit [main.tex](main.tex), [macros.tex](macros.tex) and the files in [sections](sections/) on `main`. The [published PDF](../output/A279609.pdf) and [source archive](../output/A279609-source.zip) are generated from this tree.
+
+- The numbered sections follow the [proof outline](../docs/proof-outline.md). [Appendix A](sections/appendix.tex) prints the [standalone Python program](../verification/verify.py) in three consecutive blocks.
+- [Figure 1](figures/support.tex) uses TeX drawing commands. [The figure script](../computations/figure.py) checks the coordinates. The old [support.pdf](support.pdf) remains available for earlier manuscripts.
+- [references.tex](references.tex) contains the typeset bibliography. [references.bib](references.bib) supplies the same keys for reuse. No BibTeX pass is needed to compile the paper. To cite the paper itself use [citation.bib](../citation.bib).
+
+## Build and check
+
+From the repository root, with Python 3.10 or later, pdfLaTeX and Poppler, run
+
+```sh
+python -I scripts/verify_all.py --paper-only --engine pdflatex --measure
+```
+
+The check compiles the modular and expanded sources in separate temporary directories. It tests the references, page counts and margins. With Tectonic, use `--engine tectonic`. Without Poppler, omit `--measure`. To keep a trial PDF, use `python -I scripts/build_paper.py --output trial.pdf`.
+
+## Distribution
+
+[package_arxiv.py](../scripts/package_arxiv.py) expands the local TeX inputs into one `main.tex` in the root of the ZIP. It includes the drawing, bibliography and appendix. Run `python -I scripts/package_arxiv.py --check` to compare the existing archive with the source. The script only handles local files.
+
+For a release, generate the ZIP first, then compile that archive with `python -I scripts/build_paper.py --archive --publish --engine pdflatex`. The `--publish` option refreshes local outputs and [SHA256SUMS](SHA256SUMS). It writes the same PDF bytes to [the current path](../output/A279609.pdf) and [the historical path](A279609.pdf) so existing citations still open. Follow the [release checks](../docs/reproducibility.md) before submitting a revision.

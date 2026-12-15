@@ -1,0 +1,56 @@
+name: Lean proof
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'lean/**/*.lean'
+      - 'lean/lean-toolchain'
+      - 'lean/lake*'
+      - 'lean/comparator.json'
+      - 'scripts/GroupReplay.lean'
+      - 'scripts/_project.py'
+      - 'scripts/check_lean.py'
+      - 'scripts/check_axioms.py'
+      - 'scripts/check_comparator.py'
+      - 'scripts/check_positions.py'
+      - 'computations/lean/*.lean'
+      - 'computations/data/positions.csv'
+      - 'scripts/verify_all.py'
+      - '.github/workflows/lean.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'lean/**/*.lean'
+      - 'lean/lean-toolchain'
+      - 'lean/lake*'
+      - 'lean/comparator.json'
+      - 'computations/lean/*.lean'
+      - 'computations/data/positions.csv'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    env:
+      LEAN_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Lean and fetch the Mathlib cache
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        with:
+          lake-package-directory: lean
+          auto-config: "false"
+          build: "false"
+          test: "false"
+          lint: "false"
+          use-mathlib-cache: "true"
+          use-github-cache: "false"
+      - name: Build, replay, inspect axioms and compare the statement
+        run: python3 -I -B -u scripts/verify_all.py --lean-only

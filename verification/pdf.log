@@ -1,0 +1,24 @@
+A4, 13 pages, 144 dpi. Ink margins in mm (left, right, top, bottom).
+01  25.93  25.85  26.81  27.13
+02  25.75  25.85  27.16  27.13
+03  25.93  26.03  27.16  26.95
+04  25.93  26.03  27.16  27.13
+05  25.93  25.85  27.87  26.95
+06  25.75  25.85  27.69  26.95
+07  25.93  25.85  27.69  26.95
+08  25.93  26.03  27.69  26.95
+09  25.93  25.85  27.16  26.95
+10  25.93  25.85  27.87  26.95
+11  26.11  55.31  27.16  27.13
+12  26.11  70.12  27.87  27.13
+13  26.11  49.84  27.87  26.95
+All page margins passed, including the page numbers.
+
+Additional release checks on 15 December 2026
+pdfLaTeX (TeX Live 2025) and Tectonic both compiled the expanded source.
+PDF SHA-256 (pdfLaTeX): 8556576d3272f743c0590213689dae408a030cd47c40f11104fe141929972f7c
+Smallest 216 dpi ink margins, left/right/top/bottom in mm: 25.87 25.733 26.929 26.89
+All fonts embedded. The 131 nonblank Python lines recovered from the PDF agree with verify.py.
+Source preflight: success, one main.tex, pdfLaTeX, no reported issues.
+Local run of arXiv/submission-tools tex2pdf-tools at a1649f291b0e393d881334346c7d9bb6c896c431.
+The release checks do not imply a server-side submission or endorsement.

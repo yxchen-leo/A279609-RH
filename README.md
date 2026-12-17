@@ -32,7 +32,7 @@ $$
 
 An integer $n\gt 1$ is *colossally abundant* if, for some $\varepsilon\gt 0$, it maximizes $\sigma(k)/k^{1+\varepsilon}$ over all integers $k\gt 1$. Include all ties and list the maximizers in increasing order.
 
-**Theorem 1.** The following four statements are equivalent.
+**Theorem 1.1.** The following four statements are equivalent.
 
 1. The Riemann hypothesis holds.
 2. $F$ is nondecreasing on the colossally abundant numbers.
@@ -50,42 +50,42 @@ theorem rh_iff_monotonicity :
 | --- | --- |
 | Full proof in manuscript order and statement checks | [`A279609Paper.main`](lean/Paper.lean) |
 | Background results and the Lagarias criterion | [Divisor bounds, unboundedness and the criterion](lean/Background.lean), [strict inequalities up to 5,040](lean/LagariasFinite.lean) |
-| Lemmas 2–4, Corollary 7 and Lemma 8 | [Common support, transfer, harmonic and derivative bounds](lean/PaperLemmas.lean), [calculus and prime estimates](lean/Details.lean) |
-| Equations (4) and (5) | [Robin and oscillation](lean/RobinProof.lean), [initial range](lean/Startup.lean), [finite CA comparisons](lean/RobinRows.lean) |
-| Power layers, ties and Lemma 6 | [Layer decomposition](lean/Layers.lean), [large prime power](lean/A279609.lean) |
-| Lemma 10 and the unique drop in the real difference | [`lemma10` and `unique_drop`](lean/Finite.lean), [exhaustion](lean/Enumeration.lean), [endpoint and first terms](lean/Numbers.lean) |
+| Lemmas 2.1, 2.2 and 3.1, Corollary 4.2 and Lemma 5.1 | [Common support, transfer, harmonic and derivative bounds](lean/PaperLemmas.lean), [calculus and prime estimates](lean/Details.lean) |
+| Equations (3.1) and (3.2) | [Robin and oscillation](lean/RobinProof.lean), [initial range](lean/Startup.lean), [finite CA comparisons](lean/RobinRows.lean) |
+| Power layers, ties and Lemma 4.1 | [Layer decomposition](lean/Layers.lean), [large prime power](lean/A279609.lean) |
+| Lemma 6.1 and the unique drop in the real difference | [`lemma10` and `unique_drop`](lean/Finite.lean), [exhaustion](lean/Enumeration.lean), [endpoint and first terms](lean/Numbers.lean) |
 | Ordering, cutoff and all maximizers at each crossing | [Cutoff](lean/Cutoff.lean), [supporting parameters](lean/SupportPath.lean) |
 | Series, rounding and numerical table | [Remainders](lean/Intervals.lean), [directed rounding](lean/Rounding.lean), [prime count](lean/PrimeCount.lean), [integer table](lean/NumericalTable.lean) |
 | All three equivalences | [`A279609Equivalence.main`](lean/Equivalence.lean) |
 | Monotonicity implies RH | [`rh_of_monotonicity`](lean/Reverse.lean), [transfer from CA numbers](lean/ReverseCore.lean), [shifted logarithm](lean/ReverseBound.lean), [endpoint bounds](lean/ReverseEndpoints.lean) |
 | RH implies monotonicity | [Analytic and finite ranges](lean/ForwardCore.lean), [extended certificate](lean/Extended.lean) |
-| Proposition 5, negative excursions if RH fails | [`A279609Converse.proposition5`](lean/Oscillation.lean) |
-| Equation (12), strict growth under Robin's bound | [`A279609Growth.equation12`](lean/Growth.lean) |
+| Proposition 3.2, negative excursions if RH fails | [`A279609Converse.proposition5`](lean/Oscillation.lean) |
+| Equation (5.3), strict growth under Robin's bound | [`A279609Growth.equation12`](lean/Growth.lean) |
 | Original definitions, finite prefix, support and derivative estimates | [`A279609.lean`](lean/A279609.lean) |
 
 ## The finite lemma
 
-[Lemma 10](lean/Finite.lean) counts the CA numbers themselves. There are 6,664 in the closed interval from 2 through the certified endpoint $v$. Every later CA number is a multiple of $v$. Of the 6,663 consecutive comparisons, 6,662 give strict growth before taking floors. The one decrease from 6 to 12 leaves the floor unchanged. Under RH the same pair is the only decrease on the entire sequence.
+[Lemma 6.1](lean/Finite.lean) counts the CA numbers themselves. There are 6,664 in the closed interval from 2 through the certified endpoint $v$. Every later CA number is a multiple of $v$. Of the 6,663 consecutive comparisons, 6,662 give strict growth before taking floors. The one decrease from 6 to 12 leaves the floor unchanged. Under RH the same pair is the only decrease on the entire sequence.
 
-The [interval calculation](lean/NumericalTable.lean) checks the reported integer margins in fourteen blocks after the first three products. Both minima occur at the last selection. The proof of Lemma 10 uses a separate certificate of strict growth. Neither mathematical proof depends on running Python.
+The [interval calculation](lean/NumericalTable.lean) checks the reported integer margins in fourteen blocks after the first three products. Both minima occur at the last selection. The proof of Lemma 6.1 uses a separate certificate of strict growth. Neither mathematical proof depends on running Python.
 
 ## Quantitative bounds
 
-**Proposition 5.** If RH fails, there are constants $b\gt 0$ and $0 \lt \beta \lt 1/2$ for which infinitely many colossally abundant numbers satisfy
+**Proposition 3.2.** If RH fails, there are constants $b\gt 0$ and $0 \lt \beta \lt 1/2$ for which infinitely many colossally abundant numbers satisfy
 
 $$
 D(n) \lt -b\frac{n\log\log n}{(\log n)^\beta}.
 $$
 
-The [independent oscillation proof](lean/Oscillation.lean) takes $b=1$. The [transfer argument](lean/Analytic.lean) uses the exponent from (5) and takes $b=c/4$. Section 8 explains the logical dependencies.
+The [independent oscillation proof](lean/Oscillation.lean) takes $b=1$. The [transfer argument](lean/Analytic.lean) uses the exponent from (3.2) and takes $b=c/4$. Section 8 explains the logical dependencies.
 
-**Equation (12).** Let $m \lt n$ be consecutive colossally abundant numbers with $\log m\ge 100$ and $\log n\ge 65536$. Robin's bound at the two endpoints suffices for
+**Equation (5.3).** Let $m \lt n$ be consecutive colossally abundant numbers with $\log m\ge 100$ and $\log n\ge 65536$. Robin's bound at the two endpoints suffices for
 
 $$
 D(n)-D(m) \gt \frac{e^\gamma(n-m)}{100\log n}.
 $$
 
-Here $\gamma$ is Euler's constant. The [axiom audit](lean/Verification.txt) reports only `propext`, `Classical.choice` and `Quot.sound` for Theorem 1 and both quantitative results.
+Here $\gamma$ is Euler's constant. The [axiom audit](lean/Verification.txt) reports only `propext`, `Classical.choice` and `Quot.sound` for Theorem 1.1 and both quantitative results.
 
 ## Reproduce the results
 
@@ -109,7 +109,7 @@ The [guide](docs/reproducibility.md) describes the individual commands and the l
 
 The main project contains the analytic sources adapted from Robin1984 and PrimeNumberTheoremAnd. Its external packages are listed in the [Lake manifest](lean/lake-manifest.json). The proof of the paper is independent of the other branch and of the verification services.
 
-The [Palomar verification record](https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000023&version=1) covers the three equivalences of Theorem 1. The [Palomar specification](lean/Challenge.lean) states the three equivalences using Mathlib alone. Its single placeholder belongs to the independent statement. The [proof](lean/Solution.lean) imports the manuscript development and identifies the two formulas for the integer term. See the [porting notes](lean/PORTING.md) for the exact scope, the adapted analytic libraries and the Lean 4.33.1 project.
+The [Palomar verification record](https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000023&version=1) covers the three equivalences of Theorem 1.1. The [Palomar specification](lean/Challenge.lean) states the three equivalences using Mathlib alone. Its single placeholder belongs to the independent statement. The [proof](lean/Solution.lean) imports the manuscript development and identifies the two formulas for the integer term. See the [porting notes](lean/PORTING.md) for the exact scope, the adapted analytic libraries and the Lean 4.33.1 project.
 
 Run `python -I scripts/verify_all.py --lean-only` from the repository root with [Elan](https://github.com/leanprover/elan). This builds the two targets, replays all 190 local modules in the proof, audits 83 paper declarations plus the registry theorem, and checks the statement locally. A separate computation verifies the first 22 ordered inputs and their floors in Lean. See the [Lean instructions](lean/README.md) for manual commands. The independent Python checks cover the computations and file hashes. The Python runtime, heap implementation and SHA-256 are outside the formal proof.
 
@@ -117,6 +117,8 @@ Run `python -I scripts/verify_all.py --lean-only` from the repository root with 
 
 [main.tex](paper/main.tex) includes the sections, vector diagram and bibliography. See [paper/README.md](paper/README.md) for clean builds and source packaging.
 
-> Chen Yanxi. *The Riemann hypothesis and the Lagarias difference on colossally abundant numbers*. Preprint, revised 15 December 2026. [Hexagon 2612.01228](https://hexagonmath.org/2612.01228).
+> Chen Yanxi. *The Riemann hypothesis and the Lagarias difference on colossally abundant numbers*. Preprint, revised 18 December 2026. [Hexagon 2612.01228](https://hexagonmath.org/2612.01228).
 
-The Lean proof code is available under [Apache-2.0](LICENSE). The manuscript is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [NOTICE](NOTICE.md) for source credits and software licenses. OpenAI Codex helped develop the arguments, generate and test the code, and write most of the manuscript. At the time of deposit, the manuscript had not undergone human mathematical verification.
+Copyright 2026 Chen Yanxi. All rights reserved for this edition of the manuscript, including its TeX sources and PDF. Earlier [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) grants remain in force. The Lean development, computation programs, verification and build scripts and workflows use [Apache-2.0](LICENSE). See [NOTICE](NOTICE.md) for scope and third-party credits.
+
+OpenAI Codex helped develop the arguments, generate and test the code, and write most of the manuscript. Chen Yanxi has checked and understood part of the manuscript. [Section 8](paper/sections/08-formalization.tex) describes the scope of human and automated checks.

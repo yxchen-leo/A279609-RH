@@ -2,6 +2,12 @@
 
 The [manuscript](paper/main.tex) on `main` is the source for the [PDF](output/A279609.pdf) and [submission archive](output/A279609-source.zip). Dates below refer to the manuscript revisions. [Hexagon](https://hexagonmath.org/2612.01228) lists the public versions.
 
+## 18 December 2026 · Section numbering, review disclosure and license
+
+- The manuscript now uses the 11-point AMS article class on US Letter paper. The running heads and page numbers fit inside one-inch margins. The [theorem map](docs/theorem-map.md) pairs the new section-based numbers with the earlier continuous numbers.
+- Section 8 records that Chen Yanxi has checked and understood part of the manuscript. The mathematical statements, proofs, appendix program and Lean files are unchanged.
+- Chen Yanxi reserves the rights to this edition of the manuscript, its TeX sources and PDF. The [notice](NOTICE.md) specifies the scope of Apache-2.0 for software and preserves all earlier CC BY 4.0 grants.
+
 ## 15 December 2026 · Table note and reproducibility
 
 - Section 1 specifies the order of the colossally abundant inputs. Positions 14–22 of the [OEIS table](https://oeis.org/A279609/b279609.txt) consulted on this date are smaller than the values from the definition. At position 14, the formula gives 81,053,642 and the table gives 81,053,635. The theorem has always concerned the formula. See the [22 calculations](computations/data/positions.csv).

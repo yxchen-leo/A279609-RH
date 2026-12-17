@@ -16,34 +16,34 @@ first_22_positions:
   data: computations/data/positions.csv
   log: verification/positions.log
 numbered_results:
-  Theorem 1: A279609Paper.main
-  Lemma 2: A279609PaperReview.lemma2
-  Lemma 3: A279609PaperReview.lemma3
-  Lemma 4: A279609PaperReview.lemma4
-  Proposition 5: A279609Converse.proposition5
-  Lemma 6: CA279609.large_prime_power
-  Corollary 7: A279609PaperReview.corollary7
-  Lemma 8: A279609PaperReview.lemma8
-  Proposition 9: A279609Growth.equation12
-  Lemma 10: A279609Finite.lemma10
+  Theorem 1.1: A279609Paper.main
+  Lemma 2.1: A279609PaperReview.lemma2
+  Lemma 2.2: A279609PaperReview.lemma3
+  Lemma 3.1: A279609PaperReview.lemma4
+  Proposition 3.2: A279609Converse.proposition5
+  Lemma 4.1: CA279609.large_prime_power
+  Corollary 4.2: A279609PaperReview.corollary7
+  Lemma 5.1: A279609PaperReview.lemma8
+  Proposition 5.2: A279609Growth.equation12
+  Lemma 6.1: A279609Finite.lemma10
 equations:
-  "(1)": A279609Certificate.floor_realGap
-  "(2)": CA279609.ca_iff
-  "(3)": A279609PaperReview.lemma2
-  "(4)": A279609Robin.equation4
-  "(5)": A279609Robin.equation5
-  "(6)": A279609Intervals.equation6
-  "(7)": A279609Layers.equation7
-  "(8)": A279609Layers.equation8
-  "(9)": A279609PaperReview.corollary7
-  "(10)": A279609Details.hprime
-  "(11)": A279609PaperReview.lemma8
-  "(12)": A279609Growth.equation12
-  "(13)": A279609Numbers.endpoint_log
-  "(14)": A279609Certificate.rate_formula
-  "(15)": A279609Path.interval_test
-  "(16)": A279609Intervals.equation16
-  "(17)": A279609Certificate.normalized_formula
+  "(1.1)": A279609Certificate.floor_realGap
+  "(1.2)": CA279609.ca_iff
+  "(2.1)": A279609PaperReview.lemma2
+  "(3.1)": A279609Robin.equation4
+  "(3.2)": A279609Robin.equation5
+  "(3.3)": A279609Intervals.equation6
+  "(4.1)": A279609Layers.equation7
+  "(4.2)": A279609Layers.equation8
+  "(4.3)": A279609PaperReview.corollary7
+  "(5.1)": A279609Details.hprime
+  "(5.2)": A279609PaperReview.lemma8
+  "(5.3)": A279609Growth.equation12
+  "(6.1)": A279609Numbers.endpoint_log
+  "(6.2)": A279609Certificate.rate_formula
+  "(6.3)": A279609Path.interval_test
+  "(7.1)": A279609Intervals.equation16
+  "(7.2)": A279609Certificate.normalized_formula
 declarations:
   - name: A279609Paper.main
     file: lean/Paper.lean

@@ -39,13 +39,15 @@ strictly between \(m\) and \(n\). This contradicts consecutiveness.
 Take \(C=\exp(y_m-\eps s_m)\).
 \end{proof}
 
-\begin{center}
+\begin{figure}[htbp]
+\centering
+\makebox[\linewidth][c]{%
 \input{figures/support.tex}
-\par
-\parbox{.91\linewidth}{\small\textbf{Figure 1.} The points \((s_k,y_k)\) for
+}
+\caption{The points \((s_k,y_k)\) for
 \(2\le k\le120\). The line through the points for \(12\) and \(60\)
 has slope \(\log(6/5)/\log5\).}
-\end{center}
+\end{figure}
 
 \begin{lemma}[Transfer of an upper bound]\label{transfer}
 Suppose \(q\) is concave on \([s_m,s_n]\) and
@@ -57,6 +59,3 @@ In particular, \(\sigma(k)/k\le q(s_k)\) for every integer \(m\le k\le n\).
 The convex function \(Ce^{\eps s}-q(s)\) is nonpositive at each endpoint,
 hence throughout the interval. Now apply \eqref{sup}.
 \end{proof}
-
-
-\nextpage

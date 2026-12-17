@@ -1,51 +1,31 @@
-\usepackage{amsmath,amssymb,amsthm,booktabs,pict2e}
-\usepackage[left=26mm,right=26mm,top=27mm,bottom=27mm,
-            includefoot,footskip=19pt]{geometry}
-\usepackage{xcolor}
-\usepackage{hyperref}
-\definecolor{deep}{HTML}{18374A}
-\definecolor{link}{HTML}{12625E}
-\definecolor{muted}{HTML}{445D6C}
-\newcommand{\paperAuthor}{Chen Yanxi}
-\newcommand{\paperTitle}{The Riemann hypothesis and the Lagarias difference on colossally abundant numbers}
-\hypersetup{pdftitle={\paperTitle},pdfauthor={\paperAuthor},
-  pdfsubject={A monotonicity criterion for the Riemann hypothesis},
-  pdfkeywords={A279609, divisor sums, colossally abundant numbers, Riemann hypothesis},
-  colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,bookmarksnumbered=true}
-\makeatletter
-\renewcommand{\Large}{\@setfontsize\Large{14}{17}}
-\renewcommand{\@maketitle}{%
-  \begingroup\centering
-  \noindent\parbox{.78\linewidth}{\centering\color{deep}\Large\bfseries\@title}\par
-  \vskip 7pt
-  {\large\@author\par}
-  \vskip 3pt
-  {\small\color{muted}\@date\par}
-  \endgroup}
-\makeatother
-\renewenvironment{abstract}{%
-  \par\medskip\begingroup\small\noindent\textbf{Abstract.}\enspace\ignorespaces
-}{\par\endgroup}
-\pagestyle{plain}
-\setlength{\parindent}{1.35em}
-\setlength{\parskip}{1.5pt}
-\setlength{\emergencystretch}{1.2em}
-\setlength{\jot}{3pt}
-\raggedbottom
-\widowpenalty=9000
-\clubpenalty=9000
-\setcounter{secnumdepth}{2}
-\setcounter{tocdepth}{1}
-\newtheorem{theorem}{Theorem}
+\usepackage[letterpaper,textwidth=6.04in,top=1.04in,bottom=1.04in,
+            includeheadfoot,footskip=21pt,headheight=14pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,pict2e}
+\usepackage[nopatch=footnote]{microtype}
+\usepackage{booktabs,xcolor}
+\definecolor{links}{RGB}{15,64,105}
+\usepackage[unicode,colorlinks=true,linkcolor=links,citecolor=links,urlcolor=links]{hyperref}
+\hypersetup{pdfauthor={Chen Yanxi}}
+\newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\renewcommand{\theequation}{\thesection.\arabic{equation}}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\definecolor{deep}{HTML}{18374A}
+\widowpenalty=10000
+\clubpenalty=10000
+\setcounter{tocdepth}{1}
 \newcommand{\CA}{\mathcal C}
 \newcommand{\eps}{\varepsilon}
 \newcommand{\RH}{\mathrm{RH}}
 \newcommand{\dd}{\mathrm d}
 \newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
 \newcommand{\block}[1]{\par\smallskip\noindent\textbf{#1.}\enspace\ignorespaces}
-\newcommand{\nextpage}{\clearpage}
-\newcommand{\proofcode}{\par\begingroup\small
+\newcommand{\proofcode}{\par\begingroup\fontsize{10}{10.45}\selectfont
   \setlength{\parskip}{0pt}\setlength{\topsep}{3pt}\setlength{\partopsep}{0pt}}

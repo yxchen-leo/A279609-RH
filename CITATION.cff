@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "Please cite the accompanying preprint when using these results."
 title: "A279609-RH: Lean proofs and verification programs"
 type: software
+license: Apache-2.0
 authors:
   - family-names: "Chen"
     given-names: "Yanxi"

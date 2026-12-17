@@ -38,7 +38,7 @@ The last three commands require the completed build. Use `--direct` only when th
 
 ## What to compare
 
-- The [theorem map](theorem-map.md) identifies the ten numbered results, equations (1)–(17) and 83 selected declarations. The root [formalization.yaml](../formalization.yaml) provides a machine-readable index. [Registry metadata](../lean/formalization.yaml) remains with the Lean project.
+- The [theorem map](theorem-map.md) identifies the ten numbered results, seventeen equations and 83 selected declarations, with a crosswalk to the numbering through v5. The root [formalization.yaml](../formalization.yaml) provides a machine-readable index. [Registry metadata](../lean/formalization.yaml) remains with the Lean project.
 - Read the [Lean instructions](../lean/README.md) for the specification, proof and replay. Check the [recorded results](../verification/) for expected counts and axiom sets.
 - The [expanded source](../output/A279609-source.zip) must contain exactly one `main.tex` equal to the expanded modular source. Different TeX versions can produce different PDF bytes. Compare the content and layout of local builds separately from the hashes of the distributed files.
 - The local type comparison imports `Solution` and asks Lean to use its theorem at the independently restated type in a fresh namespace. The [Palomar registry](https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000023&version=1) reports the external comparison for its own registered version.

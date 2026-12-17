@@ -133,11 +133,28 @@ def check_map():
         line = read(src).splitlines()[int(num) - 1]
         require(name.split(".")[-1] in line, f"Check the source line for {name}")
     thms = re.findall(
-        r"(?m)^  (Theorem|Lemma|Proposition|Corollary) (\d+): (\S+)$", text
+        r"(?m)^  (Theorem|Lemma|Proposition|Corollary) (\d+\.\d+): (\S+)$", text
     )
-    eqs = re.findall(r'(?m)^  "\((\d+)\)": (\S+)$', text)
-    require([int(t[1]) for t in thms] == list(range(1, 11)), "Missing numbered results")
-    require([int(t[0]) for t in eqs] == list(range(1, 18)), "Missing equations")
+    eqs = re.findall(r'(?m)^  "\((\d+\.\d+)\)": (\S+)$', text)
+    # The four result environments share a counter. Equations have their own.
+    expected_results, expected_equations = [], []
+    section = result = equation = 0
+    for match in re.finditer(
+        r"\\section\{|\\begin\{(theorem|lemma|proposition|corollary|equation)\}",
+        expand(),
+    ):
+        kind = match[1]
+        if kind is None:
+            section += 1
+            result = equation = 0
+        elif kind == "equation":
+            equation += 1
+            expected_equations.append(f"{section}.{equation}")
+        else:
+            result += 1
+            expected_results.append((kind.title(), f"{section}.{result}"))
+    require([t[:2] for t in thms] == expected_results, "Check result numbers and types")
+    require([t[0] for t in eqs] == expected_equations, "Check equation numbers")
     require(all(t[-1] in names for t in thms + eqs), "Unknown declaration in the map")
     require(f"target: {TARGET}\n" in text, "Unexpected top-level target")
     links = {k: f"../{f}#L{n}" for k, f, n in rows}

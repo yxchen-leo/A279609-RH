@@ -1,12 +1,12 @@
 # Verification records
 
-The checks on 15 December 2026 used the Lean sources in [this project](../lean/) and the [manuscript](../paper/) on `main`. [manifest.json](manifest.json) records SHA-256 hashes, the Lean toolchain, the Mathlib revision and the comparison target. The manifest excludes itself. See the [reproduction guide](../docs/reproducibility.md) to run the checks.
+The Lean records from 15 December 2026 refer to the unchanged [Lean sources](../lean/). The PDF checks on 18 December 2026 cover the revised [manuscript](../paper/). The [numbering table](../docs/theorem-map.md) connects the editions. [manifest.json](manifest.json) records SHA-256 hashes, the Lean toolchain, the Mathlib revision and the comparison target. The manifest excludes itself. See the [reproduction guide](../docs/reproducibility.md) to run the checks.
 
 | Record | Scope |
 | --- | --- |
 | [lean.log](lean.log) | Group replay of the 190 local modules needed by `Solution`, with no project module in the imported base. The independent `Challenge` was compiled separately. |
 | [axioms.log](axioms.log) | Lean's axiom sets for the 83 declarations selected in [Paper.lean](../lean/Paper.lean) and the additional registry target. |
-| [comparator.log](comparator.log) | Local Lean type check of the three equivalences in Theorem 1 against the independent statement. |
+| [comparator.log](comparator.log) | Local Lean type check of the three equivalences in Theorem 1.1 (formerly Theorem 1) against the independent statement. |
 | [computations.log](computations.log) | Integer comparisons, prime multipliers, extended proof data, the first 22 formula values and Figure 1. |
 | [positions.log](positions.log) | Axiom checks of 38 supplementary declarations and replay of the six table proof modules plus the generated CSV comparison. |
 | [pdf.log](pdf.log) | Page dimensions, measured margins and source package checks. |

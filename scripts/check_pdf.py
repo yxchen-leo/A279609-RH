@@ -53,13 +53,13 @@ def run(path=PDF):
     require(count and size, "Missing PDF page metadata")
     width, height = (float(x) * DPI / 72 for x in size.groups())
     require(
-        abs(width * 25.4 / DPI - 210) < 0.15 and abs(height * 25.4 / DPI - 297) < 0.15,
-        "Expected A4 paper",
+        abs(width / DPI - 8.5) < 0.005 and abs(height / DPI - 11) < 0.005,
+        "Expected US Letter paper",
     )
     require(re.search(r"(?m)^Author:\s+Chen Yanxi\s*$", info), "Unexpected author")
     pages = int(count[1])
     print(
-        f"A4, {pages} pages, {DPI} dpi. Ink margins in mm (left, right, top, bottom)."
+        f"US Letter, {pages} pages, {DPI} dpi. Ink margins in mm (left, right, top, bottom)."
     )
     for n in range(1, pages + 1):
         m = margins(path, n, width, height)

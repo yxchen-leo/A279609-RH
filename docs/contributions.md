@@ -1,6 +1,6 @@
 # Contributions and use of AI
 
-Chen Yanxi is the sole named contributor to this preprint and maintains the accompanying repository. The manuscript was prepared with OpenAI Codex. Codex helped develop the arguments, generate and test the Lean and Python code, and write most of the English text. The author reported no human mathematical verification of the manuscript at deposit. Automated checks do not change that disclosure.
+Chen Yanxi is the sole named contributor to this preprint and maintains the accompanying repository. The manuscript was prepared with OpenAI Codex. Codex helped develop the arguments, generate and test the Lean and Python code, and write most of the English text. Chen Yanxi reports having checked and understood part of the manuscript. The remaining parts have not undergone human mathematical verification. This updates the disclosure in [v5](https://hexagonmath.org/2612.01228v5).
 
 ## Prior work
 
@@ -10,6 +10,6 @@ Chen Yanxi is the sole named contributor to this preprint and maintains the acco
 
 ## Citation and reuse
 
-Use [CITATION.cff](../CITATION.cff) or [citation.bib](../citation.bib) to cite the preprint. The manuscript, figure and appendix are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The original Lean proof code is available under [Apache-2.0](../LICENSE). Third-party software retains the terms in its original notices.
+Use [CITATION.cff](../CITATION.cff) or [citation.bib](../citation.bib) to cite the preprint. Chen Yanxi reserves all rights in this edition of the paper, its TeX sources and its PDF. Earlier [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) grants remain valid. The software uses [Apache-2.0](../LICENSE). See the [notice](../NOTICE.md) for the scope of each license and third-party attribution.
 
 When reporting a discrepancy, include the manuscript version, theorem or equation number and the relevant source file. For a build failure, include the toolchain version, command and first error. Keep account details and local credentials out of reports.

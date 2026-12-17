@@ -6,6 +6,8 @@ Edit [main.tex](main.tex), [macros.tex](macros.tex) and the files in [sections](
 - [Figure 1](figures/support.tex) uses TeX drawing commands. [The figure script](../computations/figure.py) checks the coordinates. The old [support.pdf](support.pdf) remains available for earlier manuscripts.
 - [references.tex](references.tex) contains the typeset bibliography. [references.bib](references.bib) supplies the same keys for reuse. No BibTeX pass is needed to compile the paper. To cite the paper itself use [citation.bib](../citation.bib).
 
+The 11-point `amsart` layout uses US Letter paper. The running heads, page numbers and figure count toward the minimum one-inch margin. Results and equations are numbered by section. The [theorem map](../docs/theorem-map.md) includes the preceding numbers for reference. See [NOTICE](../NOTICE.md) for manuscript and software rights.
+
 ## Build and check
 
 From the repository root, with Python 3.10 or later, pdfLaTeX and Poppler, run

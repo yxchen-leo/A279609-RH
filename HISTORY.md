@@ -2,6 +2,10 @@
 
 The [manuscript](paper/main.tex) on `main` is the source for the [PDF](output/A279609.pdf) and [submission archive](output/A279609-source.zip). Dates below refer to the manuscript revisions. [Hexagon](https://hexagonmath.org/2612.01228) lists the public versions.
 
+## GitHub release v1.0.0 · 18 December 2026
+
+This first GitHub release pairs the manuscript of 18 December with its Lean 4.35.0 project. Its numbering is independent of the Hexagon versions and the Palomar record.
+
 ## 18 December 2026 · Section numbering, review disclosure and license
 
 - The manuscript now uses the 11-point AMS article class on US Letter paper. The running heads and page numbers fit inside one-inch margins. The [theorem map](docs/theorem-map.md) pairs the new section-based numbers with the earlier continuous numbers.

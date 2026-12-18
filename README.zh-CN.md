@@ -1,8 +1,8 @@
 # A279609 单调性与黎曼猜想
 
-**Chen Yanxi** · [英文论文](output/A279609.pdf) · [Lean 证明](lean/Paper.lean) · [Hexagon](https://hexagonmath.org/2612.01228) · [Palomar](https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000023&version=1) · [English](README.md)
+**Chen Yanxi** · [英文论文](output/A279609.pdf) · [Lean 证明](lean/Paper.lean) · [Hexagon](https://hexagonmath.org/2612.01228) · [Palomar](https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000023&version=1) · [发行版](https://github.com/yxchen-leo/A279609-RH/releases) · [English](README.md)
 
-[论文源文件](paper/) 只在 `main` 维护。[13 页 PDF](output/A279609.pdf) 和[独立编译的 TeX 投稿包](output/A279609-source.zip) 均由这份源码生成。Hexagon 展示最近获批的版本，审核期间可能晚于仓库更新。
+GitHub 发行版 v1.0.0 收录了 2026 年 12 月 18 日的[论文源文件](paper/)及主分支的 Lean 4.35.0 证明。Hexagon 和 Palomar 分别使用各自的版本号。[13 页 PDF](output/A279609.pdf) 和[独立编译的 TeX 投稿包](output/A279609-source.zip) 均由这份源码生成。Hexagon 展示最近获批的版本，审核期间可能晚于仓库更新。
 
 | 阅读目的 | 相关材料 |
 | --- | --- |
@@ -18,7 +18,7 @@
 | [main](https://github.com/yxchen-leo/A279609-RH/tree/main) | 4.35.0 | [Paper.lean](lean/Paper.lean) | [Palomar 对照检查](lean/PORTING.md) |
 | [lean4.33.1](https://github.com/yxchen-leo/A279609-RH/tree/lean4.33.1) | 4.33.1 | [Paper.lean](https://github.com/yxchen-leo/A279609-RH/blob/lean4.33.1/lean/Paper.lean) | [Prove2.me 适配版](https://github.com/yxchen-leo/A279609-RH/tree/lean4.33.1/prove2me) |
 
-[OEIS A279609](https://oeis.org/A279609) 按从小到大的顺序取所有 colossally abundant numbers（下称 CA 数），计算调和数表达式与约数和的差，再向下取整。前六项是 0、0、0、2、6、34。整数 $n\gt 1$ 是 CA 数，当且仅当存在 $\varepsilon\gt 0$ 使得 $\sigma(n)/n^{1+\varepsilon}$ 在所有大于 1 的整数中取得最大值。若有并列，全部计入。
+[OEIS A279609](https://oeis.org/A279609) 按从小到大的顺序取所有 colossally abundant numbers（下称 CA 数），计算调和数表达式与约数和的差，再向下取整。前六项是 0、0、0、2、6、34。整数 $n\gt 1$ 是 CA 数，当且仅当存在 $\varepsilon\gt 0$ 使得函数 $k\mapsto \sigma(k)/k^{1+\varepsilon}$ 在所有整数 $k\gt 1$ 中于 $k=n$ 处取得最大值。若有并列，全部计入。
 
 论文按公式和 CA 数的出现次序计算，输入 2 对应第 1 项。[OEIS 数表](https://oeis.org/A279609/b279609.txt) 从下标 2 开始编号。2026 年 12 月 15 日核对时，第 14 至 22 项的展示值均偏小。第 14 项的输入为 367,567,200，公式给出 81,053,642，表中为 81,053,635。详见[前 22 项复算结果](computations/data/positions.csv)和[相应的 Lean 证明](computations/lean/OEISAudit.lean)。
 

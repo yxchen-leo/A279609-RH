@@ -1,8 +1,8 @@
 # OEIS A279609 and the Riemann hypothesis
 
-**Chen Yanxi** · [Read the paper](output/A279609.pdf) · [Lean proof](lean/Paper.lean) · [Hexagon](https://hexagonmath.org/2612.01228) · [Palomar](https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000023&version=1) · [中文说明](README.zh-CN.md)
+**Chen Yanxi** · [Read the paper](output/A279609.pdf) · [Lean proof](lean/Paper.lean) · [Hexagon](https://hexagonmath.org/2612.01228) · [Palomar](https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000023&version=1) · [Releases](https://github.com/yxchen-leo/A279609-RH/releases) · [中文说明](README.zh-CN.md)
 
-The [manuscript](paper/) is maintained on `main`. The [13-page PDF](output/A279609.pdf) and [self-contained TeX archive](output/A279609-source.zip) come from these sources. Hexagon displays the latest approved version, which can lag behind the repository during review.
+GitHub release v1.0.0 pairs the [manuscript](paper/) of 18 December 2026 with its Lean 4.35.0 proof. Hexagon and Palomar use separate version numbers. The [13-page PDF](output/A279609.pdf) and [self-contained TeX archive](output/A279609-source.zip) come from these sources. Hexagon displays the latest approved version, which can lag behind the repository during review.
 
 | Goal | Start here |
 | --- | --- |
@@ -18,7 +18,7 @@ Choose one branch to check the proofs. Each branch proves all three equivalences
 | [main](https://github.com/yxchen-leo/A279609-RH/tree/main) | 4.35.0 | [Paper.lean](lean/Paper.lean) | [Palomar comparison](lean/PORTING.md) |
 | [lean4.33.1](https://github.com/yxchen-leo/A279609-RH/tree/lean4.33.1) | 4.33.1 | [Paper.lean](https://github.com/yxchen-leo/A279609-RH/blob/lean4.33.1/lean/Paper.lean) | [Prove2.me adaptation](https://github.com/yxchen-leo/A279609-RH/tree/lean4.33.1/prove2me) |
 
-Is the floor of the Lagarias difference nondecreasing along the colossally abundant numbers? Gene Ward Smith posed this question in [OEIS A279609](https://oeis.org/A279609). The first terms are `0, 0, 0, 2, 6, 34`. The difference drops from about 0.83 at 6 to about 0.32 at 12, while both floors are zero.
+Is the floor of the Lagarias difference nondecreasing along the colossally abundant numbers? Gene Ward Smith posed this question in [OEIS A279609](https://oeis.org/A279609). The first six terms are `0, 0, 0, 2, 6, 34`. The difference drops from about 0.83 at 6 to about 0.32 at 12, while both floors are zero.
 
 Position 1 corresponds to the input 2. The [OEIS table](https://oeis.org/A279609/b279609.txt) consulted on 15 December 2026 labels that term 2. Its values at positions 14–22 are smaller than the floors defined by the formula. At position 14 the input is 367,567,200 and the floor is 81,053,642, compared with 81,053,635 in the table. See the [22 calculations](computations/data/positions.csv) and the [Lean proof of the first 22 terms](computations/lean/OEISAudit.lean).
 

@@ -2,6 +2,9 @@ The Riemann hypothesis and the Lagarias difference on colossally abundant number
 Chen Yanxi, December 2026
 
 Scope
+This guide uses the original numbering through Hexagon v5. Theorem 1 is
+Theorem 1.1 in the edition of 18 December 2026. See ../docs/theorem-map.md
+for the correspondence of the ten results and seventeen equations.
 The manuscript and source files are maintained on main.
 https://github.com/yxchen-leo/A279609-RH/tree/main/paper
 A279609Paper.main in Paper.lean follows the order of the manuscript. The
@@ -106,7 +109,8 @@ Proposition 5. For a < t < beta < 1/2, concavity of log(s + s^(1-t))
 transfers a putative upper bound from CA numbers to all large integers.
 The resulting excess is too small on the lcm sequence. This yields an
 infinite set of CA numbers satisfying the strict inequality with b = 1.
-The English preprint has not yet been verified by a human.
+Chen Yanxi has checked and understood part of the 18 December manuscript.
+The remaining parts have not undergone human mathematical verification.
 
 Sources and credit
 Chen Yanxi releases the original Lean code under Apache-2.0.
@@ -122,5 +126,7 @@ arbitrary constant and an eventual upper bound. The original is licensed
 under Apache 2.0. Replay.lean adapts Lean 4.33.1's LeanChecker.lean by
 Kim Morrison and Sebastian Ullrich, under Apache 2.0. The Apache license
 is included. Consult the paper for the mathematical sources and AI
-disclosure. The manuscript's CC BY 4.0 license does not supersede the
-licenses of third-party software.
+disclosure. Chen Yanxi reserves all rights to the 18 December manuscript. Earlier
+CC BY 4.0 grants remain in force for the material from those editions.
+See ../NOTICE.md for the scope of each license. Third-party software
+retains its own licenses.

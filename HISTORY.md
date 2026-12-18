@@ -2,6 +2,10 @@
 
 The [manuscript](paper/main.tex) on `main` is the source for the [PDF](output/A279609.pdf) and [submission archive](output/A279609-source.zip). Dates below refer to the manuscript revisions. [Hexagon](https://hexagonmath.org/2612.01228) lists the public versions.
 
+## GitHub release v1.0.1 · 18 December 2026
+
+The Lean documentation and project metadata now distinguish the original numbering from the current [numbering](docs/theorem-map.md), record the partial author check described in [Section 8](paper/sections/08-formalization.tex) and identify the [rights for each edition](NOTICE.md). The manuscript, Lean proof sources, computations and the archived Palomar submission are unchanged.
+
 ## GitHub release v1.0.0 · 18 December 2026
 
 This first GitHub release pairs the manuscript of 18 December with its Lean 4.35.0 project. Its numbering is independent of the Hexagon versions and the Palomar record.

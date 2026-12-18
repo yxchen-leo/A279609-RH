@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Please cite the accompanying preprint when using these results."
 title: "A279609-RH: Lean proofs and verification programs"
 type: software
-version: 1.0.0
+version: 1.0.1
 date-released: '2026-12-18'
 license: Apache-2.0
 authors:
@@ -23,4 +23,4 @@ preferred-citation:
   year: 2026
   month: 12
   notes: "Repository manuscript of 18 December 2026. Hexagon preprint 2612.01228."
-  url: "https://github.com/yxchen-leo/A279609-RH/blob/v1.0.0/output/A279609.pdf"
+  url: "https://github.com/yxchen-leo/A279609-RH/blob/v1.0.1/output/A279609.pdf"

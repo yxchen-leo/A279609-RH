@@ -24,7 +24,9 @@ Eventual nondecrease implies a uniform lower bound. In the converse,
 the Nicolas–Landau oscillation rules out that bound under failure of RH.
 The proof does not assume a strict Robin inequality as an extra axiom.
 
-The comparison covers Theorem 1 of the [paper](../paper/main.tex).
+The comparison covers Theorem 1.1 of the [paper](../paper/main.tex).
+The Palomar submission used the earlier number, Theorem 1. The
+[numbering table](../docs/theorem-map.md) pairs the two editions.
 The supporting lemmas and numerical checks are compiled as part of
 `Paper`. They are not individual Comparator targets. The [manuscript](../paper/A279609.pdf)
 is maintained on [main](https://github.com/yxchen-leo/A279609-RH/tree/main/paper). Both
@@ -85,5 +87,8 @@ uses `abel`. No omitted declaration is supplied as an assumption. See
 
 Chen Yanxi directed the project. OpenAI Codex developed the mathematical
 arguments, wrote and tested the code, drafted most of the paper and
-performed this port. No human mathematical review has been reported.
+performed this port. As reported in [Section 8](../paper/sections/08-formalization.tex),
+Chen Yanxi has checked and understood part of the manuscript. The rest
+has not undergone human mathematical verification. No independent peer
+review is claimed.
 A successful automated check only concerns the formal declarations it tests.

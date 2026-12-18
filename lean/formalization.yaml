@@ -20,7 +20,8 @@ sources:
     url: https://hexagonmath.org/2612.01228
     relationship: formalizes
     notes: >-
-      Theorem 1 in the manuscript in paper/main.tex. The paper and its
+      Theorem 1.1 in the 18 December manuscript, numbered Theorem 1 in
+      the Palomar submission and through Hexagon v5. The paper and its
       formalization were developed together. Version 2 describes the Lean 4.33.1
       implementation. The port uses Lean 4.35.0.
   - type: other
@@ -76,13 +77,15 @@ automation:
 review:
   status: unchecked
   notes: >-
-    No human mathematical verification or independent peer review has been
-    reported. Machine checks and automated assistance are recorded separately.
+    Chen Yanxi has checked and understood part of the 18 December manuscript.
+    The remaining parts have not undergone human mathematical verification.
+    No independent peer review is claimed. Machine checks and automated
+    assistance are recorded separately.
 scope: >-
   The compared conjunction A279609Registry.criteria covers the three
-  equivalences of Theorem 1. The paper's ancillary estimates are supporting
-  results. The comparison does not certify the manuscript, its historical
-  claims or its Python program.
+  equivalences of Theorem 1.1 (formerly Theorem 1). The paper's ancillary
+  estimates are supporting results. The comparison does not certify the
+  manuscript, its historical claims or its Python program.
 proof_overview: >-
   A279609Paper.main combines a finite certificate and a growth estimate
   under RH with a converse via oscillation. The floor at the step from 6

@@ -20,4 +20,6 @@ python -I scripts/verify_all.py --lean-only
 
 The parenthesized command is for a POSIX shell. In PowerShell, enter `lean`, run `lake exe cache get` and return to the root. The main command builds the two Lake targets, replays the 190 modules leading to `Solution`, reads the axiom dependencies and checks the theorem against a fresh copy of the specification. It also runs the [supplementary checks of the first 22 terms](../computations/README.md) in a temporary directory. See [verification records](../verification/) for the scope of the replay.
 
-For manual Lake commands, the original per-module replay of the 29 manuscript modules, and the initial verification output, see [README.txt](README.txt) and [Verification.txt](Verification.txt). The [Lean 4.33.1 branch](https://github.com/yxchen-leo/A279609-RH/tree/lean4.33.1) is self-contained. Use separate Lake build directories for the two toolchains.
+For manual Lake commands, the original per-module replay of the 29 manuscript modules, and the initial verification output, see [README.txt](README.txt) and [Verification.txt](Verification.txt). The [numbering table](../docs/theorem-map.md) matches the earlier labels in the manual and source comments to those used in the current manuscript.
+
+The [Lean 4.33.1 branch](https://github.com/yxchen-leo/A279609-RH/tree/lean4.33.1) is self-contained. Use separate Lake build directories for the two toolchains.

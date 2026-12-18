@@ -2,7 +2,7 @@
 
 **Chen Yanxi** · [Read the paper](output/A279609.pdf) · [Lean proof](lean/Paper.lean) · [Hexagon](https://hexagonmath.org/2612.01228) · [Palomar](https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000023&version=1) · [Releases](https://github.com/yxchen-leo/A279609-RH/releases) · [中文说明](README.zh-CN.md)
 
-GitHub release v1.0.0 pairs the [manuscript](paper/) of 18 December 2026 with its Lean 4.35.0 proof. Hexagon and Palomar use separate version numbers. The [13-page PDF](output/A279609.pdf) and [self-contained TeX archive](output/A279609-source.zip) come from these sources. Hexagon displays the latest approved version, which can lag behind the repository during review.
+GitHub release v1.0.1 pairs the [manuscript](paper/) of 18 December 2026 with its Lean 4.35.0 proof. Hexagon and Palomar use separate version numbers. The [13-page PDF](output/A279609.pdf) and [self-contained TeX archive](output/A279609-source.zip) come from these sources. Hexagon displays the latest approved version, which can lag behind the repository during review.
 
 | Goal | Start here |
 | --- | --- |

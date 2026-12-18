@@ -1,6 +1,6 @@
 # Verification records
 
-GitHub release v1.0.0 packages the 18 December manuscript. Its TeX attachment is a copy of [A279609-source.zip](../output/A279609-source.zip) under the name `paper-source.zip`.
+GitHub release v1.0.1 retains the manuscript, Lean proof sources and computations of v1.0.0. Its TeX attachment is a copy of [A279609-source.zip](../output/A279609-source.zip) under the name `paper-source.zip`. The updated digests cover the revised Lean documentation and project metadata.
 
 The Lean records from 15 December 2026 refer to the unchanged [Lean sources](../lean/). The PDF checks on 18 December 2026 cover the revised [manuscript](../paper/). The [numbering table](../docs/theorem-map.md) connects the editions. [manifest.json](manifest.json) records SHA-256 hashes, the Lean toolchain, the Mathlib revision and the comparison target. The manifest excludes itself. See the [reproduction guide](../docs/reproducibility.md) to run the checks.
 

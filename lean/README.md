@@ -1,6 +1,6 @@
 # Lean proof of the A279609 equivalences
 
-This branch uses [Lean 4.35.0](lean-toolchain) and the dependencies pinned in [lake-manifest.json](lake-manifest.json). It includes the required parts of [Robin1984](Robin1984/) and [PrimeNumberTheoremAnd](PrimeNumberTheoremAnd/). The [porting notes](PORTING.md) describe their provenance. Historical comments in the sources may refer to earlier toolchains.
+This project uses [Lean 4.35.0](lean-toolchain) and the dependencies pinned in [lake-manifest.json](lake-manifest.json). It includes the required parts of [Robin1984](Robin1984/) and [PrimeNumberTheoremAnd](PrimeNumberTheoremAnd/). The [porting notes](PORTING.md) describe their provenance. Historical comments in the sources may refer to earlier toolchains.
 
 ## Reading the proof
 

@@ -14,7 +14,7 @@ This checks the release hashes, local documentation links, manuscript references
 
 ## Full check
 
-Install [Elan](https://github.com/leanprover/elan) and either pdfLaTeX with the [required packages](../paper/macros.tex) or [Tectonic](https://tectonic-typesetting.github.io/). Install Poppler's `pdfinfo` and `pdftoppm` for margin measurements. The initial Lake build needs network access to fetch the pinned dependencies. Optionally run `lake exe cache get` inside `lean` before returning to the repository root. Keep the two branches' build directories separate.
+Install [Elan](https://github.com/leanprover/elan) and either pdfLaTeX with the [required packages](../paper/macros.tex) or [Tectonic](https://tectonic-typesetting.github.io/). Install Poppler's `pdfinfo` and `pdftoppm` for margin measurements. The initial Lake build needs network access to fetch the pinned dependencies. Optionally run `lake exe cache get` inside `lean` before returning to the repository root. Use separate Lake build directories for Lean 4.35.0 and the archived Lean 4.33.1 project.
 
 ```sh
 python -I scripts/verify_all.py --measure

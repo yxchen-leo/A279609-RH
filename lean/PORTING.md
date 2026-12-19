@@ -31,9 +31,9 @@ The supporting lemmas and numerical checks are compiled as part of
 `Paper`. They are not individual Comparator targets. The [manuscript](../paper/A279609.pdf)
 is maintained on [main](https://github.com/yxchen-leo/A279609-RH/tree/main/paper). Both
 [Lean 4.35.0](https://github.com/yxchen-leo/A279609-RH/tree/main/lean) and
-[Lean 4.33.1](https://github.com/yxchen-leo/A279609-RH/tree/lean4.33.1/lean) include the full
+[Lean 4.33.1](https://github.com/yxchen-leo/A279609-RH/tree/684a7afcbaf3cdcb6c90878c0b9fcc74439cb873/lean) include the full
 proof in manuscript order. Use the toolchain, manifest and build directory of
-the chosen branch. Neither build checks out the other branch.
+the selected version. Each project builds independently.
 
 The paper, its Python appendix, the comparison between formal and informal
 statements, and the novelty of the result are outside the kernel check.

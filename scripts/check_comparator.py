@@ -61,10 +61,10 @@ def run(direct=False):
     output = run_lean_text(independent_target(), direct)
     rows = verify_axioms(output, [name])
     print(
-        f"Lean accepted {TARGET} at the independently restated type of Challenge.criteria."
+        f"Lean accepted {TARGET} at the type restated from Challenge.lean."
     )
     print(f"{name} uses {', '.join(sorted(rows[name]))}")
-    print("Scope: all three equivalences in Theorem 1. Local Lean check only.")
+    print("Local Lean check of the three equivalences in Theorem 1.1 (formerly Theorem 1).")
 
 
 if __name__ == "__main__":

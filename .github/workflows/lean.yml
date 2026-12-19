@@ -25,8 +25,16 @@ on:
       - 'lean/lean-toolchain'
       - 'lean/lake*'
       - 'lean/comparator.json'
+      - 'scripts/GroupReplay.lean'
+      - 'scripts/_project.py'
+      - 'scripts/check_lean.py'
+      - 'scripts/check_axioms.py'
+      - 'scripts/check_comparator.py'
+      - 'scripts/check_positions.py'
       - 'computations/lean/*.lean'
       - 'computations/data/positions.csv'
+      - 'scripts/verify_all.py'
+      - '.github/workflows/lean.yml'
   workflow_dispatch:
 
 permissions:

@@ -5,7 +5,7 @@ Chen Yanxi is the sole named contributor to this preprint and maintains the acco
 ## Prior work
 
 - Gene Ward Smith posed the question in [OEIS A279609](https://oeis.org/A279609). The [table comparison](../computations/README.md) describes the discrepancy observed on 15 December 2026. It does not establish how the original numbers were computed.
-- [The bibliography](../paper/references.tex) gives the mathematical sources. The [Left to Solve statement](https://lefttosolve.com/p/oeis-a279609/) and [the contribution under yxchen-leo](https://github.com/lefttosolve2/open-math-agents/pull/227278) are discussed in [Section 8](../paper/sections/08-formalization.tex).
+- [The bibliography](../paper/references.tex) lists the mathematical sources. [Section 8](../paper/sections/08-formalization.tex) describes the [Left to Solve statement](https://github.com/lefttosolve2/open-math-agents/pull/124977). Chen Yanxi (`yxchen-leo`) contributed the [reduction](https://github.com/lefttosolve2/open-math-agents/pull/227278) and the separate proofs of [H1](https://github.com/lefttosolve2/open-math-agents/pull/262051), [H2](https://github.com/lefttosolve2/open-math-agents/pull/262049) and [H4](https://github.com/lefttosolve2/open-math-agents/pull/262048).
 - [NOTICE.md](../NOTICE.md) credits the upstream formalizations, including the Robin1984 and PrimeNumberTheoremAnd developments, and the Lean checker. The [porting notes](../lean/PORTING.md) identify the changes made for this toolchain.
 
 ## Citation and reuse

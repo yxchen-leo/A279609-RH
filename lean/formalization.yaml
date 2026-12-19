@@ -1,28 +1,30 @@
+version: "v0.4"
+
 project:
   name: The Riemann hypothesis and the Lagarias difference on colossally abundant numbers
   description: >-
-    We prove that the Riemann hypothesis is equivalent to each of three
-    assertions about the Lagarias difference on the colossally abundant
-    integers. Its integer part, OEIS A279609, is nondecreasing. Its integer
-    part is eventually nondecreasing. The real difference has a uniform lower
-    bound. The criteria include every tied maximizer. The equivalences do
-    not determine the truth of the Riemann hypothesis.
+    We prove that each of the following conditions on the colossally
+    abundant integers is equivalent to the Riemann hypothesis (RH).
+    The conditions are nondecrease of the floor of the Lagarias difference
+    (OEIS A279609), eventual nondecrease of that floor, and a uniform
+    lower bound for the real difference. All tied maximizers are included.
+    These equivalences leave RH open.
   authors: ["Chen Yanxi"]
   responsible_maintainers: ["Chen Yanxi"]
   license: Apache-2.0
 classification:
   arxiv: [math.NT]
-  msc2020: ["11M26", "11N37"]
+  msc2020: ["11M26", "11A25", "11N37"]
 sources:
   - type: paper
     title: The Riemann hypothesis and the Lagarias difference on colossally abundant numbers
     authors: ["Chen Yanxi"]
-    url: https://hexagonmath.org/2612.01228
+    url: https://hexagonmath.org/2612.01228v6
     relationship: formalizes
     notes: >-
       Theorem 1.1 in the 18 December manuscript, numbered Theorem 1 in
       the Palomar submission and through Hexagon v5. The paper and its
-      formalization were developed together. Version 2 describes the Lean 4.33.1
+      formalization were developed together. Hexagon v2 describes the Lean 4.33.1
       implementation. The port uses Lean 4.35.0.
   - type: other
     title: OEIS A279609
@@ -52,8 +54,16 @@ related_formalizations:
   - id: https://github.com/lefttosolve2/open-math-agents/pull/227278
     relationship: adapts
     note: >-
-      The earlier Left to Solve reduction by yxchen-leo and the proofs of
-      H1, H2 and H4 supply parts of the forward implication.
+      The reduction by yxchen-leo organizes the forward implication.
+  - id: https://github.com/lefttosolve2/open-math-agents/pull/262051
+    relationship: adapts
+    note: The H1 proof by yxchen-leo supplies the finite prefix argument.
+  - id: https://github.com/lefttosolve2/open-math-agents/pull/262049
+    relationship: adapts
+    note: The H2 proof by yxchen-leo supplies the supporting exponent argument.
+  - id: https://github.com/lefttosolve2/open-math-agents/pull/262048
+    relationship: adapts
+    note: The H4 proof by yxchen-leo supplies the harmonic interpolation argument.
   - id: https://github.com/kimihiro64/Robin1984/tree/5ce18bf3487c68d9353276ef5811057f60d17808
     relationship: adapts
     note: >-

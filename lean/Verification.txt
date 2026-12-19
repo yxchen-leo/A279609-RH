@@ -11,7 +11,7 @@ below. The Challenge is a separate specification with an intentional hole.
 These local axiom reports do not establish the result of Palomar's checks.
 
 The Lean 4.33.1 audit and its per-module replay are available at
-https://github.com/yxchen-leo/A279609-RH/blob/lean4.33.1/lean/Verification.txt
+https://github.com/yxchen-leo/A279609-RH/blob/684a7afcbaf3cdcb6c90878c0b9fcc74439cb873/lean/Verification.txt
 
 == A279609 ==
 'A279609Replay.h1' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,4 +1,4 @@
 Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
-Lean accepted A279609Registry.criteria at the independently restated type of Challenge.criteria.
+Lean accepted A279609Registry.criteria at the type restated from Challenge.lean.
 A279609Readback.criteria uses Classical.choice, Quot.sound, propext
-Scope: all three equivalences in Theorem 1. Local Lean check only.
+Local Lean check of the three equivalences in Theorem 1.1 (formerly Theorem 1).

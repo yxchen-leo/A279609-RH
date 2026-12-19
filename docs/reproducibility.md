@@ -1,6 +1,6 @@
 # Reproducing the results
 
-Use the root of a checkout of `main` for every command below. On systems where Python 3 is installed as `python3`, replace `python` with `python3`. The [Lean 4.33.1 branch](https://github.com/yxchen-leo/A279609-RH/tree/lean4.33.1) has its own instructions and dependencies.
+To reproduce [v1.0.2](https://github.com/yxchen-leo/A279609-RH/tree/v1.0.2), check out that tag and run the commands below from the repository root. On systems where Python 3 is installed as `python3`, replace `python` with `python3`. The [archived Lean 4.33.1 project](https://github.com/yxchen-leo/A279609-RH/tree/684a7afcbaf3cdcb6c90878c0b9fcc74439cb873) has its own instructions and dependencies.
 
 ## Quick check
 
@@ -42,6 +42,17 @@ The last three commands require the completed build. Use `--direct` only when th
 - Read the [Lean instructions](../lean/README.md) for the specification, proof and replay. Check the [recorded results](../verification/) for expected counts and axiom sets.
 - The [expanded source](../output/A279609-source.zip) must contain exactly one `main.tex` equal to the expanded modular source. Different TeX versions can produce different PDF bytes. Compare the content and layout of local builds separately from the hashes of the distributed files.
 - The local type comparison imports `Solution` and asks Lean to use its theorem at the independently restated type in a fresh namespace. The [Palomar registry](https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000023&version=1) reports the external comparison for its own registered version.
+
+## Temporary build files on Windows
+
+The supplementary check compiles Lean modules in a temporary directory. If Windows reports `failed to write 'HarmonicAudit.olean': 22 Invalid argument`, check that Lean can create object files in that directory. In a fresh PowerShell session you can choose a writable directory for this run. From the repository root, use
+
+```powershell
+$env:TMPDIR = (New-Item -ItemType Directory -Force -Path .\lean\.lake\audit-tmp).FullName
+python -I scripts/verify_all.py --lean-only
+```
+
+For a completed main build, `python -I scripts/check_positions.py` reruns just the supplementary proofs. The environment setting lasts for the current shell session.
 
 ## Preparing a release
 

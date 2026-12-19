@@ -1,6 +1,14 @@
 # Revision history
 
-The [manuscript](paper/main.tex) on `main` is the source for the [PDF](output/A279609.pdf) and [submission archive](output/A279609-source.zip). Dates below refer to the manuscript revisions. [Hexagon](https://hexagonmath.org/2612.01228) lists the public versions.
+The [manuscript](paper/main.tex) on `main` is the source for the [PDF](output/A279609.pdf) and [submission archive](output/A279609-source.zip). GitHub dates refer to releases. Hexagon dates refer to manuscript revisions. [Hexagon](https://hexagonmath.org/2612.01228) lists the public versions.
+
+## GitHub release v1.0.2 · 19 December 2026
+
+The [Lean replay driver](scripts/GroupReplay.lean) now uses the module system. The [comparison script](scripts/check_comparator.py) reports the registered theorem by name and identifies Theorem 1.1 by its current and original numbers. The Lean workflow checks changes to the verification scripts on pushes to `main`. The [reproduction guide](docs/reproducibility.md) includes an alternative temporary directory for Windows.
+
+The English and Chinese guides focus on Lean 4.35.0 and distinguish the [three registered equivalences](lean/PORTING.md) from the [supplementary checks of the first 22 terms](computations/README.md). The [earlier Lean 4.33.1 development](https://github.com/yxchen-leo/A279609-RH/tree/684a7afcbaf3cdcb6c90878c0b9fcc74439cb873) is preserved at its original commit. The [credits](docs/contributions.md) link each contribution separately.
+
+The manuscript, mathematical proof sources, pinned dependencies and two manuscript attachments are unchanged from v1.0.1. The Palomar record remains at v1.
 
 ## GitHub release v1.0.1 · 18 December 2026
 
@@ -10,13 +18,13 @@ The Lean documentation and project metadata now distinguish the original numberi
 
 This first GitHub release pairs the manuscript of 18 December with its Lean 4.35.0 project. Its numbering is independent of the Hexagon versions and the Palomar record.
 
-## 18 December 2026 · Section numbering, review disclosure and license
+## 18 December 2026 · [Hexagon v6](https://hexagonmath.org/2612.01228v6) · Section numbering, review disclosure and license
 
 - The manuscript now uses the 11-point AMS article class on US Letter paper. The running heads and page numbers fit inside one-inch margins. The [theorem map](docs/theorem-map.md) pairs the new section-based numbers with the earlier continuous numbers.
 - Section 8 records that Chen Yanxi has checked and understood part of the manuscript. The mathematical statements, proofs, appendix program and Lean files are unchanged.
 - Chen Yanxi reserves the rights to this edition of the manuscript, its TeX sources and PDF. The [notice](NOTICE.md) specifies the scope of Apache-2.0 for software and preserves all earlier CC BY 4.0 grants.
 
-## 15 December 2026 · Table note and reproducibility
+## 15 December 2026 · [Hexagon v5](https://hexagonmath.org/2612.01228v5) · Table note and reproducibility
 
 - Section 1 specifies the order of the colossally abundant inputs. Positions 14–22 of the [OEIS table](https://oeis.org/A279609/b279609.txt) consulted on this date are smaller than the values from the definition. At position 14, the formula gives 81,053,642 and the table gives 81,053,635. The theorem has always concerned the formula. See the [22 calculations](computations/data/positions.csv).
 - The paper now occupies 13 A4 pages with at least one inch of visible margin. The appendix prints the same program in three blocks. The diagram and bibliography are included in the expanded TeX source. This resolves a missing external figure dependency in the previous source archive.
@@ -29,7 +37,7 @@ Section 8 links to the repository, the Lean project and the executable appendix 
 
 ## 13 December 2026 · [Hexagon v3](https://hexagonmath.org/2612.01228v3)
 
-Updated the references to the Lean 4.35.0 development and the executable appendix. The [Lean 4.33.1 project](https://github.com/yxchen-leo/A279609-RH/tree/lean4.33.1) remains available separately.
+Updated the references to the Lean 4.35.0 development and the executable appendix. The [Lean 4.33.1 project](https://github.com/yxchen-leo/A279609-RH/tree/684a7afcbaf3cdcb6c90878c0b9fcc74439cb873) remains available separately.
 
 ## 12 December 2026 · [Hexagon v2](https://hexagonmath.org/2612.01228v2)
 

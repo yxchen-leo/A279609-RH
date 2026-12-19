@@ -1,8 +1,8 @@
-# A279609 单调性与黎曼猜想
+# OEIS A279609 的单调不减性与黎曼猜想
 
 **Chen Yanxi** · [英文论文](output/A279609.pdf) · [Lean 证明](lean/Paper.lean) · [Hexagon](https://hexagonmath.org/2612.01228) · [Palomar](https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000023&version=1) · [发行版](https://github.com/yxchen-leo/A279609-RH/releases) · [English](README.md)
 
-GitHub 发行版 v1.0.1 收录了 2026 年 12 月 18 日的[论文源文件](paper/)及主分支的 Lean 4.35.0 证明。Hexagon 和 Palomar 分别使用各自的版本号。[13 页 PDF](output/A279609.pdf) 和[独立编译的 TeX 投稿包](output/A279609-source.zip) 均由这份源码生成。Hexagon 展示最近获批的版本，审核期间可能晚于仓库更新。
+[GitHub v1.0.2](https://github.com/yxchen-leo/A279609-RH/releases/tag/v1.0.2) 收录了 2026 年 12 月 18 日的[论文](paper/)及其 Lean 4.35.0 证明。[13 页 PDF](output/A279609.pdf) 和[独立编译的 TeX 投稿包](output/A279609-source.zip) 对应 [Hexagon v6](https://hexagonmath.org/2612.01228v6)。两份源码包的 `main.tex` 完全相同，Hexagon 的 PDF 在首页左侧带有版本标记。
 
 | 阅读目的 | 相关材料 |
 | --- | --- |
@@ -11,16 +11,11 @@ GitHub 发行版 v1.0.1 收录了 2026 年 12 月 18 日的[论文源文件](pap
 | 复查结果 | [复现指南](docs/reproducibility.md) · [独立计算](computations/) · [核验记录](verification/) |
 | 引用和了解贡献 | [BibTeX](citation.bib) · [引用信息](CITATION.cff) · [修订历史](HISTORY.md) · [贡献与 AI 使用说明](docs/contributions.md) |
 
-任选一个分支即可独立核验论文的三个等价式和配套结论。两个分支分别使用各自的 Lean 工具链和编译缓存。
-
-| 分支 | Lean 版本 | 按论文顺序核验 | 额外核验 |
-| --- | --- | --- | --- |
-| [main](https://github.com/yxchen-leo/A279609-RH/tree/main) | 4.35.0 | [Paper.lean](lean/Paper.lean) | [Palomar 对照检查](lean/PORTING.md) |
-| [lean4.33.1](https://github.com/yxchen-leo/A279609-RH/tree/lean4.33.1) | 4.33.1 | [Paper.lean](https://github.com/yxchen-leo/A279609-RH/blob/lean4.33.1/lean/Paper.lean) | [Prove2.me 适配版](https://github.com/yxchen-leo/A279609-RH/tree/lean4.33.1/prove2me) |
+[Paper.lean](lean/Paper.lean) 按论文顺序给出定理 1.1 的证明。[Palomar 题面](lean/Challenge.lean) 列出了其中的三个等价式。[前 22 项的取整结果](computations/README.md)另有独立的 Lean 核验。
 
 [OEIS A279609](https://oeis.org/A279609) 按从小到大的顺序取所有 colossally abundant numbers（下称 CA 数），计算调和数表达式与约数和的差，再向下取整。前六项是 0、0、0、2、6、34。整数 $n\gt 1$ 是 CA 数，当且仅当存在 $\varepsilon\gt 0$ 使得函数 $k\mapsto \sigma(k)/k^{1+\varepsilon}$ 在所有整数 $k\gt 1$ 中于 $k=n$ 处取得最大值。若有并列，全部计入。
 
-论文按公式和 CA 数的出现次序计算，输入 2 对应第 1 项。[OEIS 数表](https://oeis.org/A279609/b279609.txt) 从下标 2 开始编号。2026 年 12 月 15 日核对时，第 14 至 22 项的展示值均偏小。第 14 项的输入为 367,567,200，公式给出 81,053,642，表中为 81,053,635。详见[前 22 项复算结果](computations/data/positions.csv)和[相应的 Lean 证明](computations/lean/OEISAudit.lean)。
+论文按公式和 CA 数的出现次序计算，输入 2 对应第 1 项。[OEIS 数表](https://oeis.org/A279609/b279609.txt) 从下标 2 开始编号。2026 年 12 月 15 日核对时，第 14 至 22 项的展示值均偏小。第 14 项（OEIS 下标 15）的输入为 367,567,200，公式给出 81,053,642，表中为 81,053,635。详见[前 22 项复算结果](computations/data/positions.csv)和[相应的 Lean 证明](computations/lean/OEISAudit.lean)。
 
 用 $H_n$ 表示第 $n$ 个调和数，用 $\sigma(n)$ 表示 $n$ 的所有正约数之和。定义
 
@@ -72,11 +67,11 @@ $$
 
 ## Palomar 形式化证明
 
-本分支包含从 Robin1984 和 PrimeNumberTheoremAnd 移植的解析数论源码。其余依赖见 [Lake 清单](lean/lake-manifest.json)。核验论文不需要下载另一个分支，也无需登录任何证明平台。
+工程包含从 Robin1984 和 PrimeNumberTheoremAnd 移植的解析数论源码。其余依赖见 [Lake 清单](lean/lake-manifest.json)。在本地核验证明无需登录任何证明平台。
 
 [独立题面](lean/Challenge.lean) 只导入 Mathlib，列出定理 1.1 的三个等价条件。题面保留的唯一待证位置供 Comparator 对照使用。[证明入口](lean/Solution.lean) 导入论文的 Lean 证明，利用取整公式将数列的两种写法对应起来。证明不导入题面。
 
-[Palomar 核验记录](https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000023&version=1) 涵盖定理 1.1 的三个等价式。核验范围和依赖见[迁移说明](lean/PORTING.md)。
+[Palomar v1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000023&version=1) 登记了[提交 `0d578ed`](https://github.com/yxchen-leo/A279609-RH/tree/0d578ed0f8abbd0e4b092d33cd9597bcd878ac56/lean) 中的 `A279609Registry.criteria`。这一条声明包含定理 1.1（原定理 1）的全部三个等价式。GitHub v1.0.2 沿用了相同的 Lean 证明源码、对照目标和固定依赖。前 22 项的补充证明单独核验。详见[迁移说明](lean/PORTING.md)。
 
 ## 如何核验
 
@@ -86,7 +81,7 @@ $$
 python -I scripts/verify_all.py --quick
 ```
 
-快速核验会比对文件哈希、论文与 Lean 对照表及已保存的核验记录，并重新计算 6,663 步整数比较、前 22 项的取整值和图 1。脚本还会在临时目录中重新生成后续 857 步的证明数据，使有限计算与另一条证明所用的解析估计衔接。
+快速核验只读取已保存的 Lean 记录，不调用 Lean 编译器。它会比对文件哈希、论文与 Lean 对照表及已保存的核验记录，并重新计算 6,663 步整数比较、前 22 项的取整值和图 1。脚本还会在临时目录中重新生成后续 857 步的证明数据，使有限计算与另一条证明所用的解析估计衔接。
 
 完整核验需要 [Elan](https://github.com/leanprover/elan) 和 pdfLaTeX 或 Tectonic。下列命令还会使用 Poppler 测量页边距。若未安装 Poppler，可以去掉 `--measure`。
 
@@ -95,6 +90,8 @@ python -I scripts/verify_all.py --measure
 ```
 
 如只核查 Lean，可运行 `python -I scripts/verify_all.py --lean-only`。该命令先用 Lake 构建工程，再用 Lean 内核重放证明所需的 190 个本地模块，检查论文列出的 83 条声明及登记定理的公理依赖，在本地核对题面，再单独检查前 22 项的 Lean 证明。具体步骤见 [Lean 工程说明](lean/README.md) 和[完整复现指南](docs/reproducibility.md)。
+
+如果 Windows 在编译补充证明时提示无法写入 `HarmonicAudit.olean`，可按[临时目录说明](docs/reproducibility.md)指定可写目录。主工程已经构建完成时，可以单独重跑 `python -I scripts/check_positions.py`。
 
 [原始核验记录](lean/Verification.txt) 列出了 10 个编号结论、17 个编号公式及相关计算的 Lean 陈述和公理依赖。两份主定理证明都只依赖 `propext`、`Classical.choice` 和 `Quot.sound`。
 

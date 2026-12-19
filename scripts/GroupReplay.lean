@@ -9,12 +9,14 @@ none of the audited modules are already available there, and recheck each
 module's declarations in compiler dependency order using Lean.Replay.
 The compiler check of the original imports is done separately.
 -/
+module
+
 import Lean.CoreM
 import Lean.Replay
 
 open Lean
 
-unsafe def main (args : List String) : IO UInt32 := do
+public unsafe def main (args : List String) : IO UInt32 := do
   initSearchPath (← findSysroot)
   let wanted := args.map String.toName
   let mut libs : Array Import := #[]

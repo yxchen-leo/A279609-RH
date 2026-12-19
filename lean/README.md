@@ -22,4 +22,4 @@ The parenthesized command is for a POSIX shell. In PowerShell, enter `lean`, run
 
 For manual Lake commands, the original per-module replay of the 29 manuscript modules, and the initial verification output, see [README.txt](README.txt) and [Verification.txt](Verification.txt). The [numbering table](../docs/theorem-map.md) matches the earlier labels in the manual and source comments to those used in the current manuscript.
 
-The [Lean 4.33.1 branch](https://github.com/yxchen-leo/A279609-RH/tree/lean4.33.1) is self-contained. Use separate Lake build directories for the two toolchains.
+The [archived Lean 4.33.1 project](https://github.com/yxchen-leo/A279609-RH/tree/684a7afcbaf3cdcb6c90878c0b9fcc74439cb873) is self-contained. Use separate Lake build directories for the two toolchains.

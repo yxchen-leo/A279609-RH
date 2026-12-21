@@ -1,7 +1,8 @@
 \usepackage[letterpaper,textwidth=6.04in,top=1.04in,bottom=1.04in,
             includeheadfoot,footskip=21pt,headheight=14pt,headsep=18pt]{geometry}
 \usepackage{amsmath,amssymb,mathtools,pict2e}
-\usepackage[nopatch=footnote]{microtype}
+% Avoid pdfTeX font expansion on installations with bitmap symbols.
+\usepackage[nopatch=footnote,expansion=false]{microtype}
 \usepackage{booktabs,xcolor}
 \definecolor{links}{RGB}{15,64,105}
 \usepackage[unicode,colorlinks=true,linkcolor=links,citecolor=links,urlcolor=links]{hyperref}

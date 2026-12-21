@@ -1,26 +1,18 @@
-US Letter, 13 pages, 144 dpi. Ink margins in mm (left, right, top, bottom).
+US Letter, 16 pages, 144 dpi. Ink margins in mm (left, right, top, bottom).
 01  31.04  31.04  49.57  26.46
-02  31.04  30.87  29.10  36.87
-03  31.04  31.04  29.10  32.81
-04  31.04  30.87  29.10  41.10
-05  31.04  30.87  29.10  33.51
-06  31.04  30.69  29.10  44.45
-07  31.04  30.69  29.10  36.34
-08  31.04  30.69  29.10  35.81
-09  30.87  30.69  29.10  39.51
-10  31.22  30.87  29.10  170.74
-11  31.22  31.40  29.10  87.49
-12  31.22  31.40  29.10  96.84
-13  31.22  31.40  29.10  38.10
+02  31.04  30.69  29.10  34.04
+03  31.22  31.04  29.10  34.75
+04  31.04  30.87  29.10  33.34
+05  31.04  30.69  29.10  46.04
+06  31.04  30.69  29.10  47.27
+07  31.04  31.04  29.10  52.03
+08  31.04  30.69  29.10  34.22
+09  31.04  30.69  29.10  36.51
+10  31.22  30.69  29.10  55.74
+11  31.04  30.69  29.10  34.22
+12  31.04  30.69  29.10  36.16
+13  31.22  30.69  29.10  96.84
+14  31.22  31.22  29.10  71.61
+15  31.22  31.40  29.10  96.84
+16  31.22  31.40  29.10  38.10
 All page margins passed, including the page numbers.
-
-Additional release checks on 18 December 2026
-pdfLaTeX (TeX Live 2025), expanded TeX, shell escape disabled.
-PDF SHA-256 (pdfLaTeX): c068a0ce67ed2dd41038db339bf4d4903314caec15434dae38e5fa8ec1f27292
-Smallest 216 dpi ink margins, left/right/top/bottom in mm: 30.809 30.692 29.281 26.458
-All fonts embedded. The 131 nonblank Python lines recovered from the PDF agree with verify.py.
-The 10 statements, 10 proofs and 17 equations match the v5 source after removing pagination commands.
-Source preflight: success, one main.tex, pdfLaTeX, no reported issues.
-Local run of arXiv/submission-tools tex2pdf-tools at a1649f291b0e393d881334346c7d9bb6c896c431.
-Windows path handling accounts for drive letter case, separators and two TeX Live trees.
-The release checks do not imply a server-side submission or endorsement.

@@ -1,7 +1,7 @@
 \section{If the Riemann hypothesis fails}\label{reverse}
-Write \(K=e^\gamma\), where \(\gamma\) is Euler's constant. We use two
-results of Robin \cite{Robin}, in the form stated by Lagarias
-\cite[Propositions 3.1 and 3.2]{Lagarias}. If RH holds, then
+We use Robin's bounds \cite[Theorem~1 and \S4, Proposition~1]{Robin}
+in the form stated by Lagarias \cite[Propositions~3.1 and~3.2]{Lagarias}.
+If RH holds, then
 \begin{equation}\label{robin}
  \frac{\sigma(k)}{k}\le K\log s_k\qquad(k>5040).
 \end{equation}
@@ -55,10 +55,13 @@ strictly concave, since
  s^2 q''(s)=-K+\frac{c}{2s^\beta}
    \bigl(\beta(\beta+1)\log s-2\beta-1\bigr)\longrightarrow -K.
 \]
-If \(\sigma(n)/n\le q(s_n)\) for every sufficiently large \(n\in\CA\),
-Lemma~\ref{transfer} would extend the bound to every sufficiently large
-integer, contradicting \eqref{osc}. Thus infinitely many \(n\in\CA\)
-exceed this bound. At those points Lemma~\ref{Bupper} gives
+Suppose that \(\sigma(n)/n\le q(s_n)\) for every sufficiently large
+\(n\in\CA\). Choose \(c_j\) beyond this threshold with \(s_{c_j}\) in
+the range of concavity. Every integer \(k\ge c_j\) lies between two
+successive members of \(\CA\) in this range. Lemma~\ref{transfer}
+would give \(\sigma(k)/k\le q(s_k)\), contradicting \eqref{osc}.
+Thus \(\sigma(n)/n>q(s_n)\) for infinitely many \(n\in\CA\).
+At these points Lemma~\ref{Bupper} gives
 \[
  \frac{D(n)}{n}<
  \frac{2K}{s_n}-\frac{c}{2}\frac{\log s_n}{s_n^\beta}
@@ -68,3 +71,13 @@ for all sufficiently large \(n\), because \(s^{1-\beta}\log s\to\infty\).
 Take \(b=c/4\).
 \end{proof}
 This proves \(\mathrm{(iv)}\Rightarrow\mathrm{(i)}\) of Theorem~\ref{main}.
+
+\begin{corollary}\label{hthree}
+The non-strict bound \eqref{robin} for every integer \(k>5040\)
+is equivalent to RH.
+\end{corollary}
+\begin{proof}
+Robin's bound gives \eqref{robin} under RH. If RH fails,
+take \(k>5040\) in \eqref{osc}. The extra summand is positive, which
+contradicts \eqref{robin}.
+\end{proof}

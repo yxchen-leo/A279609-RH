@@ -6,13 +6,13 @@ public import Mathlib
 
 /-!
 # A279609: the strict Robin inequality implies monotonicity
-Companion to the paper on OEIS A279609.  Lean 4.33.1.
+Companion to the paper on OEIS A279609. Ported from Lean 4.33.1 to 4.35.0.
 The statement and its definitions are due to @rantech-za:
 https://github.com/lefttosolve2/open-math-agents/blob/061b5b8d8dbbd3f7caf95d2529a95dc41fc285c4/statements/oeis-a279609.lean
 The reduction and proofs of H1, H2 and H4 are from @yxchen-leo:
 https://github.com/lefttosolve2/open-math-agents/pull/227278 .
-No external RH or Robin module is imported. The input of the last theorem is
-the strict Robin inequality. The reverse implication is proved in the paper.
+The reduction uses the weak bound H3. The final wrapper takes the strict
+inequality and weakens it. The reverse direction is in Reverse.lean and Paper.lean.
 -/
 
 namespace OMA.S_oeis_a279609

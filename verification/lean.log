@@ -1,6 +1,6 @@
 Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 Using the caller's existing LEAN_PATH and previously built objects.
-Read 190 modules with 146 direct imports outside this group
+Read 197 modules with 146 direct imports outside this group
 10976 imported modules. No project overlap.
 Replaying A279609 (467 entries)
 OK A279609
@@ -10,15 +10,15 @@ Replaying ReverseBound (12 entries)
 OK ReverseBound
 Replaying Robin1984.Arithmetic.Definitions (4 entries)
 OK Robin1984.Arithmetic.Definitions
-Replaying Robin1984.Arithmetic.RobinBounds (25 entries)
+Replaying Robin1984.Arithmetic.RobinBounds (23 entries)
 OK Robin1984.Arithmetic.RobinBounds
 Replaying Robin1984.Helpers.Event (43 entries)
 OK Robin1984.Helpers.Event
 Replaying Robin1984.Helpers.Lyapunov (24 entries)
 OK Robin1984.Helpers.Lyapunov
-Replaying Robin1984.ColossallyAbundant.CAProfile (122 entries)
+Replaying Robin1984.ColossallyAbundant.CAProfile (87 entries)
 OK Robin1984.ColossallyAbundant.CAProfile
-Replaying Robin1984.Mathlib.Analysis.SpecialFunctions.Log.RatBounds (18 entries)
+Replaying Robin1984.Mathlib.Analysis.SpecialFunctions.Log.RatBounds (11 entries)
 OK Robin1984.Mathlib.Analysis.SpecialFunctions.Log.RatBounds
 Replaying Robin1984.Finite.FiniteLogCertificate (8 entries)
 OK Robin1984.Finite.FiniteLogCertificate
@@ -28,7 +28,7 @@ Replaying Robin1984.Lagarias.Definitions (1 entries)
 OK Robin1984.Lagarias.Definitions
 Replaying Robin1984.Lagarias.Elementary (3 entries)
 OK Robin1984.Lagarias.Elementary
-Replaying Robin1984.Lagarias.Upper (17 entries)
+Replaying Robin1984.Lagarias.Upper (10 entries)
 OK Robin1984.Lagarias.Upper
 Replaying ReverseEndpoints (5 entries)
 OK ReverseEndpoints
@@ -52,57 +52,57 @@ Replaying Robin1984.NicolasLandau.LcmTransfer (43 entries)
 OK Robin1984.NicolasLandau.LcmTransfer
 Replaying Robin1984.Mathlib.Probability.Moments.MGFAnalyticContinuation (5 entries)
 OK Robin1984.Mathlib.Probability.Moments.MGFAnalyticContinuation
-Replaying Robin1984.Mathlib.NumberTheory.LSeries.RiemannZetaReal (56 entries)
+Replaying Robin1984.Mathlib.NumberTheory.LSeries.RiemannZetaReal (49 entries)
 OK Robin1984.Mathlib.NumberTheory.LSeries.RiemannZetaReal
 Replaying PrimeNumberTheoremAnd.Auxiliary (12 entries)
 OK PrimeNumberTheoremAnd.Auxiliary
-Replaying PrimeNumberTheoremAnd.MellinCalculus (185 entries)
+Replaying PrimeNumberTheoremAnd.MellinCalculus (118 entries)
 OK PrimeNumberTheoremAnd.MellinCalculus
 Replaying PrimeNumberTheoremAnd.Sobolev (142 entries)
 OK PrimeNumberTheoremAnd.Sobolev
-Replaying PrimeNumberTheoremAnd.Fourier (45 entries)
+Replaying PrimeNumberTheoremAnd.Fourier (29 entries)
 OK PrimeNumberTheoremAnd.Fourier
 Replaying PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Log.Basic (1 entries)
 OK PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Log.Basic
 Replaying PrimeNumberTheoremAnd.Rectangle (59 entries)
 OK PrimeNumberTheoremAnd.Rectangle
-Replaying PrimeNumberTheoremAnd.ResidueCalcOnRectangles (163 entries)
+Replaying PrimeNumberTheoremAnd.ResidueCalcOnRectangles (135 entries)
 OK PrimeNumberTheoremAnd.ResidueCalcOnRectangles
 Replaying PrimeNumberTheoremAnd.EulerMaclaurin (12 entries)
 OK PrimeNumberTheoremAnd.EulerMaclaurin
-Replaying PrimeNumberTheoremAnd.ZetaBounds (431 entries)
+Replaying PrimeNumberTheoremAnd.ZetaBounds (339 entries)
 OK PrimeNumberTheoremAnd.ZetaBounds
 Replaying PrimeNumberTheoremAnd.ZetaConj (6 entries)
 OK PrimeNumberTheoremAnd.ZetaConj
 Replaying PrimeNumberTheoremAnd.Mathlib.Algebra.Notation.Support (2 entries)
 OK PrimeNumberTheoremAnd.Mathlib.Algebra.Notation.Support
-Replaying PrimeNumberTheoremAnd.SmoothExistence (34 entries)
+Replaying PrimeNumberTheoremAnd.SmoothExistence (28 entries)
 OK PrimeNumberTheoremAnd.SmoothExistence
-Replaying PrimeNumberTheoremAnd.MediumPNT (231 entries)
+Replaying PrimeNumberTheoremAnd.MediumPNT (164 entries)
 OK PrimeNumberTheoremAnd.MediumPNT
-Replaying PrimeNumberTheoremAnd.IEANTN.Mertens (376 entries)
+Replaying PrimeNumberTheoremAnd.IEANTN.Mertens (231 entries)
 OK PrimeNumberTheoremAnd.IEANTN.Mertens
-Replaying PrimeNumberTheoremAnd.IEANTN.RosserSchoenfeld.RosserSchoenfeldPrime (250 entries)
+Replaying PrimeNumberTheoremAnd.IEANTN.RosserSchoenfeld.RosserSchoenfeldPrime (156 entries)
 OK PrimeNumberTheoremAnd.IEANTN.RosserSchoenfeld.RosserSchoenfeldPrime
-Replaying Robin1984.NicolasLandau.NicolasOscillation (63 entries)
+Replaying Robin1984.NicolasLandau.NicolasOscillation (46 entries)
 OK Robin1984.NicolasLandau.NicolasOscillation
 Replaying Robin1984.NicolasLandau.NicolasLandau (59 entries)
 OK Robin1984.NicolasLandau.NicolasLandau
-Replaying Robin1984.NicolasLandau.NicolasLandauPositiveTail (88 entries)
+Replaying Robin1984.NicolasLandau.NicolasLandauPositiveTail (85 entries)
 OK Robin1984.NicolasLandau.NicolasLandauPositiveTail
-Replaying Robin1984.Analytic.RiemannZetaRealNonzero (56 entries)
+Replaying Robin1984.Analytic.RiemannZetaRealNonzero (54 entries)
 OK Robin1984.Analytic.RiemannZetaRealNonzero
-Replaying Robin1984.NicolasLandau.NicolasLandauCompactBlock (60 entries)
+Replaying Robin1984.NicolasLandau.NicolasLandauCompactBlock (57 entries)
 OK Robin1984.NicolasLandau.NicolasLandauCompactBlock
 Replaying Robin1984.NicolasLandau.LandauMellinPrinciple (4 entries)
 OK Robin1984.NicolasLandau.LandauMellinPrinciple
 Replaying Robin1984.NicolasLandau.NicolasLandauFrontier (2 entries)
 OK Robin1984.NicolasLandau.NicolasLandauFrontier
-Replaying Robin1984.NicolasLandau.NicolasLandauPositiveStrip (33 entries)
+Replaying Robin1984.NicolasLandau.NicolasLandauPositiveStrip (31 entries)
 OK Robin1984.NicolasLandau.NicolasLandauPositiveStrip
-Replaying Robin1984.NicolasLandau.NicolasLandauComplexFrontier (46 entries)
+Replaying Robin1984.NicolasLandau.NicolasLandauComplexFrontier (30 entries)
 OK Robin1984.NicolasLandau.NicolasLandauComplexFrontier
-Replaying Robin1984.NicolasLandau.NicolasLandauRightmostRay (69 entries)
+Replaying Robin1984.NicolasLandau.NicolasLandauRightmostRay (52 entries)
 OK Robin1984.NicolasLandau.NicolasLandauRightmostRay
 Replaying Robin1984.NicolasLandau.NicolasLandauRobinBridge (2 entries)
 OK Robin1984.NicolasLandau.NicolasLandauRobinBridge
@@ -128,7 +128,7 @@ Replaying PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.Norm (7 entries)
 OK PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.Norm
 Replaying PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.WeierstrassFactor (36 entries)
 OK PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.WeierstrassFactor
-Replaying PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.CanonicalProduct (27 entries)
+Replaying PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.CanonicalProduct (26 entries)
 OK PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.CanonicalProduct
 Replaying PrimeNumberTheoremAnd.Mathlib.Analysis.Meromorphic.DivisorSupport (7 entries)
 OK PrimeNumberTheoremAnd.Mathlib.Analysis.Meromorphic.DivisorSupport
@@ -142,21 +142,21 @@ Replaying PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.DivisorUnits (3 entries
 OK PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.DivisorUnits
 Replaying PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.DivisorFiber (14 entries)
 OK PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.DivisorFiber
-Replaying PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.DivisorComplement (30 entries)
+Replaying PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.DivisorComplement (26 entries)
 OK PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.DivisorComplement
 Replaying PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.DivisorPartialProductFactor (6 entries)
 OK PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.DivisorPartialProductFactor
-Replaying PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.DivisorQuotientConvergence (14 entries)
+Replaying PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.DivisorQuotientConvergence (12 entries)
 OK PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.DivisorQuotientConvergence
 Replaying PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.DivisorQuotientRemovable (10 entries)
 OK PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.DivisorQuotientRemovable
 Replaying PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.Divisor (13 entries)
 OK PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.Divisor
-Replaying PrimeNumberTheoremAnd.Mathlib.Topology.MetricSpace.Annulus (93 entries)
+Replaying PrimeNumberTheoremAnd.Mathlib.Topology.MetricSpace.Annulus (90 entries)
 OK PrimeNumberTheoremAnd.Mathlib.Topology.MetricSpace.Annulus
 Replaying PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.HadamardFactorization (24 entries)
 OK PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.HadamardFactorization
-Replaying PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.ValueDistribution.LogCounting.Basic (11 entries)
+Replaying PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.ValueDistribution.LogCounting.Basic (10 entries)
 OK PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.ValueDistribution.LogCounting.Basic
 Replaying PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Log.PosLog (4 entries)
 OK PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Log.PosLog
@@ -168,13 +168,13 @@ Replaying PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.ValueDistribution.LogCo
 OK PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.ValueDistribution.LogCounting.Growth
 Replaying PrimeNumberTheoremAnd.Mathlib.Analysis.Meromorphic.DivisorHolomorphic (1 entries)
 OK PrimeNumberTheoremAnd.Mathlib.Analysis.Meromorphic.DivisorHolomorphic
-Replaying PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Log.Dyadic (29 entries)
+Replaying PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Log.Dyadic (22 entries)
 OK PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Log.Dyadic
 Replaying PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.HadamardFactorization.Summability (19 entries)
 OK PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.HadamardFactorization.Summability
 Replaying PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.AbsMax (2 entries)
 OK PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.AbsMax
-Replaying PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.CartanBound (73 entries)
+Replaying PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.CartanBound (57 entries)
 OK PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.CartanBound
 Replaying PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.CartanInverseFactorBound (4 entries)
 OK PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.CartanInverseFactorBound
@@ -208,7 +208,7 @@ Replaying PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.GammaBounds (4
 OK PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.GammaBounds
 Replaying PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Gamma.GammaStirlingAux (4 entries)
 OK PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Gamma.GammaStirlingAux
-Replaying PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Gamma.StripBounds (45 entries)
+Replaying PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Gamma.StripBounds (38 entries)
 OK PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Gamma.StripBounds
 Replaying PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Pow.Real (9 entries)
 OK PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Pow.Real
@@ -250,7 +250,7 @@ Replaying Robin1984.NicolasLandau.XiDivisorCriticalLine (3 entries)
 OK Robin1984.NicolasLandau.XiDivisorCriticalLine
 Replaying Robin1984.NicolasLandau.XiZeroConstant (13 entries)
 OK Robin1984.NicolasLandau.XiZeroConstant
-Replaying Robin1984.NicolasLandau.RobinWeightedIntegral (75 entries)
+Replaying Robin1984.NicolasLandau.RobinWeightedIntegral (47 entries)
 OK Robin1984.NicolasLandau.RobinWeightedIntegral
 Replaying Robin1984.Equivalence.WeightedKernelBounds (9 entries)
 OK Robin1984.Equivalence.WeightedKernelBounds
@@ -258,7 +258,7 @@ Replaying Robin1984.Mathlib.MeasureTheory.Integral.IntervalIntegral.TailReweight
 OK Robin1984.Mathlib.MeasureTheory.Integral.IntervalIntegral.TailReweight
 Replaying Robin1984.Equivalence.WeightedTailReweight (5 entries)
 OK Robin1984.Equivalence.WeightedTailReweight
-Replaying Robin1984.NicolasLandau.WeightedEndpoint (28 entries)
+Replaying Robin1984.NicolasLandau.WeightedEndpoint (21 entries)
 OK Robin1984.NicolasLandau.WeightedEndpoint
 Replaying PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Gamma.DigammaSeries (30 entries)
 OK PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Gamma.DigammaSeries
@@ -268,17 +268,17 @@ Replaying Robin1984.NicolasLandau.WeightedMellin (29 entries)
 OK Robin1984.NicolasLandau.WeightedMellin
 Replaying Robin1984.NicolasLandau.WeightedZeroPairing (4 entries)
 OK Robin1984.NicolasLandau.WeightedZeroPairing
-Replaying Robin1984.NicolasLandau.WeightedZeroInterchange (21 entries)
+Replaying Robin1984.NicolasLandau.WeightedZeroInterchange (20 entries)
 OK Robin1984.NicolasLandau.WeightedZeroInterchange
-Replaying Robin1984.NicolasLandau.WeightedGammaPairing (25 entries)
+Replaying Robin1984.NicolasLandau.WeightedGammaPairing (18 entries)
 OK Robin1984.NicolasLandau.WeightedGammaPairing
-Replaying PrimeNumberTheoremAnd.IEANTN.HadamardLogDerivative (46 entries)
+Replaying PrimeNumberTheoremAnd.IEANTN.HadamardLogDerivative (39 entries)
 OK PrimeNumberTheoremAnd.IEANTN.HadamardLogDerivative
 Replaying Robin1984.NicolasLandau.XiLogDerivative (6 entries)
 OK Robin1984.NicolasLandau.XiLogDerivative
 Replaying Robin1984.NicolasLandau.WeightedExplicitFormula (7 entries)
 OK Robin1984.NicolasLandau.WeightedExplicitFormula
-Replaying Robin1984.NicolasLandau.WeightedPsiIntegral (15 entries)
+Replaying Robin1984.NicolasLandau.WeightedPsiIntegral (13 entries)
 OK Robin1984.NicolasLandau.WeightedPsiIntegral
 Replaying Robin1984.NicolasLandau.WeightedTrivialCorrection (17 entries)
 OK Robin1984.NicolasLandau.WeightedTrivialCorrection
@@ -292,17 +292,17 @@ Replaying Robin1984.Equivalence.RobinLemmaTwo (4 entries)
 OK Robin1984.Equivalence.RobinLemmaTwo
 Replaying Robin1984.NicolasLandau.WeightedPrimePowerTail (26 entries)
 OK Robin1984.NicolasLandau.WeightedPrimePowerTail
-Replaying Robin1984.Equivalence.PrimePowerFirstWeightBounds (37 entries)
+Replaying Robin1984.Equivalence.PrimePowerFirstWeightBounds (29 entries)
 OK Robin1984.Equivalence.PrimePowerFirstWeightBounds
 Replaying Robin1984.Equivalence.LargeHeightExplicitBounds (9 entries)
 OK Robin1984.Equivalence.LargeHeightExplicitBounds
-Replaying Robin1984.NicolasLandau.MertensWeightedBound (17 entries)
+Replaying Robin1984.NicolasLandau.MertensWeightedBound (16 entries)
 OK Robin1984.NicolasLandau.MertensWeightedBound
 Replaying Robin1984.Analytic.MertensExplicitCoefficient (3 entries)
 OK Robin1984.Analytic.MertensExplicitCoefficient
 Replaying Robin1984.Analytic.PrimeCostLowerBound (14 entries)
 OK Robin1984.Analytic.PrimeCostLowerBound
-Replaying Robin1984.Analytic.PrimePowerSecondWeightBounds (28 entries)
+Replaying Robin1984.Analytic.PrimePowerSecondWeightBounds (27 entries)
 OK Robin1984.Analytic.PrimePowerSecondWeightBounds
 Replaying Robin1984.Mathlib.NumberTheory.Chebyshev.PrimeLogAbel (4 entries)
 OK Robin1984.Mathlib.NumberTheory.Chebyshev.PrimeLogAbel
@@ -312,7 +312,7 @@ Replaying Robin1984.Mathlib.NumberTheory.Chebyshev.PrimeSquareAbel (24 entries)
 OK Robin1984.Mathlib.NumberTheory.Chebyshev.PrimeSquareAbel
 Replaying Robin1984.Finite.PrimeSquareAbel (14 entries)
 OK Robin1984.Finite.PrimeSquareAbel
-Replaying Robin1984.Analytic.PrimeSquareAbelBound (22 entries)
+Replaying Robin1984.Analytic.PrimeSquareAbelBound (19 entries)
 OK Robin1984.Analytic.PrimeSquareAbelBound
 Replaying Robin1984.Analytic.PrimeCostExplicitCoefficient (19 entries)
 OK Robin1984.Analytic.PrimeCostExplicitCoefficient
@@ -380,6 +380,20 @@ Replaying NumericalTable (106 entries)
 OK NumericalTable
 Replaying Paper (8 entries)
 OK Paper
-Replaying Solution (6 entries)
+Replaying Indexed (22 entries)
+OK Indexed
+Replaying HarmonicAudit (38 entries)
+OK HarmonicAudit
+Replaying LogExpAudit (19 entries)
+OK LogExpAudit
+Replaying FloorsAudit (31 entries)
+OK FloorsAudit
+Replaying TableAudit (80 entries)
+OK TableAudit
+Replaying OEISAudit (39 entries)
+OK OEISAudit
+Replaying Scaled (31 entries)
+OK Scaled
+Replaying Solution (28 entries)
 OK Solution
-Replayed 190 modules ending at Solution. Challenge is separate.
+Replayed 197 modules ending at Solution. Challenge is separate.

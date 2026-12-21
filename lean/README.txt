@@ -2,14 +2,14 @@ The Riemann hypothesis and the Lagarias difference on colossally abundant number
 Chen Yanxi, December 2026
 
 Scope
-This guide uses the original numbering through Hexagon v5. Theorem 1 is
-Theorem 1.1 in the edition of 18 December 2026. See ../docs/theorem-map.md
-for the correspondence of the ten results and seventeen equations.
-The manuscript and source files are maintained on main.
-https://github.com/yxchen-leo/A279609-RH/tree/main/paper
+The original labels (1 to 10) in this manual refer to Hexagon v5.
+See ../docs/theorem-map.md for the current 13 numbered results and
+17 equations. In particular, the former Theorem 1 is Theorem 1.1.
+The current paper and proofs are archived with GitHub release v1.1.0.
+https://github.com/yxchen-leo/A279609-RH/tree/v1.1.0/paper
 A279609Paper.main in Paper.lean follows the order of the manuscript. The
 file prints the types and axiom dependencies of 83 declarations, including
-the ten numbered results, the numbered formulas and supporting estimates.
+the earlier results, the numbered formulas and supporting estimates.
 Theorem A279609Equivalence.main in Equivalence.lean proves the three
 equivalences of Theorem 1 by reference to Mathlib's RiemannHypothesis.
 The predicate OMA.S_oeis_a279609.Monotonicity is the exact Lean formulation
@@ -19,7 +19,18 @@ The quantitative results are A279609Converse.proposition5 in Oscillation.lean
 and A279609Growth.equation12 in Growth.lean. The first assumes failure of
 RH. The second assumes the weak Robin inequality (4), named H3 in Lean.
 A279609Robin.equation4 proves this implication under RH for all n > 5040.
-The equivalences do not decide the truth of RH.
+The equivalences leave the truth of RH open.
+
+Additions in v1.1.0
+Indexed.lean identifies the sequence with its all-pairs statement.
+OEISAudit.lean and Scaled.lean give all 25 floors of Theorem 7.1.
+Scaled.lean proves that the sequence divided by powers of two first
+decreases at Lean index 23, i.e. between positions 24 and 25. The
+unscaled sequence increases at this pair. The file also contains the
+proofs of Corollaries 1.2 and 3.3. They identify nonnegativity and the
+non-strict H3 condition as two further criteria for RH.
+Solution.lean provides thirteen separate targets. The only placeholders
+are in the independent Challenge.lean, outside the proof graph.
 
 Reproduction
 Use Lean 4.35.0, Git and Lake. The archive contains the source proofs and
@@ -30,6 +41,9 @@ With the project as the working directory run the following commands.
   lake build +Challenge:olean +Solution:olean
   lake env lean Solution.lean
   lake env lean Paper.lean
+
+For the historical 29-module subset only, one may also run
+
   lake env lean -j1 --run Replay.lean A279609 ReverseCore ReverseBound ReverseEndpoints Reverse Oscillation Extended Growth ForwardCore Equivalence PaperLemmas Enumeration Numbers Finite Startup Intervals Layers Cutoff RobinRows RobinProof LagariasFinite Analytic SupportPath Background PrimeCount Rounding Details NumericalTable Paper
 
 The first command is optional and obtains the Mathlib cache. Building the
@@ -37,12 +51,14 @@ dependencies from scratch may take considerable time. The compilation
 reported here used local checkouts of the pinned sources. The adapted
 LeanChecker replayFromImports routine in Replay.lean takes
 explicit module names in place of the default filesystem discovery.
-It replays the declarations in each of the 29 project modules with
+It replays the declarations in each of the 29 selected modules with
 its imported environment. This is Lean kernel replay and does not constitute
 an independent implementation of the kernel. The dependency audit of each
 final theorem includes its transitive dependencies. See Verification.txt
 for the Lean 4.35.0 build and axiom reports and SHA256SUMS for file digests. Replay can also
 be run in batches with the corresponding subsets of module names.
+For the full 197-module replay, run python -I scripts/verify_all.py
+--lean-only as a single command from the repository root.
 NumericalTable.lean checks the full table using kernel reduction and may
 take several minutes. Run one compiler at a time on memory-limited systems.
 
@@ -109,7 +125,7 @@ Proposition 5. For a < t < beta < 1/2, concavity of log(s + s^(1-t))
 transfers a putative upper bound from CA numbers to all large integers.
 The resulting excess is too small on the lcm sequence. This yields an
 infinite set of CA numbers satisfying the strict inequality with b = 1.
-Chen Yanxi has checked and understood part of the 18 December manuscript.
+Chen Yanxi has checked and understood part of the manuscript.
 The remaining parts have not undergone human mathematical verification.
 
 Sources and credit
@@ -126,7 +142,7 @@ arbitrary constant and an eventual upper bound. The original is licensed
 under Apache 2.0. Replay.lean adapts Lean 4.33.1's LeanChecker.lean by
 Kim Morrison and Sebastian Ullrich, under Apache 2.0. The Apache license
 is included. Consult the paper for the mathematical sources and AI
-disclosure. Chen Yanxi reserves all rights to the 18 December manuscript. Earlier
+disclosure. Chen Yanxi reserves all rights to the 21 December manuscript. Earlier
 CC BY 4.0 grants remain in force for the material from those editions.
 See ../NOTICE.md for the scope of each license. Third-party software
 retains its own licenses.

@@ -1,6 +1,6 @@
 # Reproducing the results
 
-To reproduce [v1.0.2](https://github.com/yxchen-leo/A279609-RH/tree/v1.0.2), check out that tag and run the commands below from the repository root. On systems where Python 3 is installed as `python3`, replace `python` with `python3`. The [archived Lean 4.33.1 project](https://github.com/yxchen-leo/A279609-RH/tree/684a7afcbaf3cdcb6c90878c0b9fcc74439cb873) has its own instructions and dependencies.
+To reproduce [v1.1.0](https://github.com/yxchen-leo/A279609-RH/tree/v1.1.0), check out that tag and run the commands below from the repository root. On systems where Python 3 is installed as `python3`, replace `python` with `python3`. The [archived Lean 4.33.1 project](https://github.com/yxchen-leo/A279609-RH/tree/684a7afcbaf3cdcb6c90878c0b9fcc74439cb873) has its own instructions and dependencies.
 
 ## Quick check
 
@@ -20,7 +20,7 @@ Install [Elan](https://github.com/leanprover/elan) and either pdfLaTeX with the 
 python -I scripts/verify_all.py --measure
 ```
 
-This adds two clean paper builds, three PDF inspections, a Lake build, group replay, axiom inspection and a local comparison of the main theorem with the independent specification. The final step compiles the supplementary Lean proofs of the first 22 terms, checks the dated table and replays the supplementary modules. Omit `--measure` if Poppler is unavailable. Use `--engine pdflatex` or `--engine tectonic` to choose a compiler. The build and kernel replay can take considerable time. Each step stops on failure. A successful run ends with `Selected checks passed.`
+This adds two clean paper builds, three PDF inspections, a Lake build, group replay, axiom inspection and a local comparison of the thirteen targets with independent statements. The final step relates the 25 printed floors and the saved 22-row comparison to Lean proofs. It replays the generated data check separately. Omit `--measure` if Poppler is unavailable. Use `--engine pdflatex` or `--engine tectonic` to choose a compiler. The build and kernel replay can take considerable time. Each step stops on failure. A successful run ends with `Selected checks passed.`
 
 | Selected task | Command from the repository root |
 | --- | --- |
@@ -31,34 +31,34 @@ This adds two clean paper builds, three PDF inspections, a Lake build, group rep
 | Run all Lean checks | `python -I scripts/verify_all.py --lean-only` |
 | Build with Lake and replay the proof | `python -I scripts/check_lean.py` |
 | Inspect the compiled axiom dependencies | `python -I scripts/check_axioms.py` |
-| Use Lean to compare with the independent statement | `python -I scripts/check_comparator.py` |
-| Prove the first 22 inputs and values and check the CSV | `python -I scripts/check_positions.py` |
+| Compare the 13 independent statements with the Lean proofs | `python -I scripts/check_comparator.py` |
+| Check the first 25 inputs and floors, the printed table and the 22-row CSV | `python -I scripts/check_positions.py` |
 
 The last three commands require the completed build. Use `--direct` only when the matching compiler is on `PATH` and `LEAN_PATH` already points to objects built from the same sources and locked dependencies. This option skips the Lake build. The normal command resolves the environment through Lake.
 
 ## What to compare
 
-- The [theorem map](theorem-map.md) identifies the ten numbered results, seventeen equations and 83 selected declarations, with a crosswalk to the numbering through v5. The root [formalization.yaml](../formalization.yaml) provides a machine-readable index. [Registry metadata](../lean/formalization.yaml) remains with the Lean project.
+- The [theorem map](theorem-map.md) identifies the thirteen numbered results, seventeen equations and 147 selected declarations. The [machine-readable index](statement-index.yaml) lists the source lines. The [registry metadata](../formalization.yaml) describes the project, scope and thirteen targets.
 - Read the [Lean instructions](../lean/README.md) for the specification, proof and replay. Check the [recorded results](../verification/) for expected counts and axiom sets.
 - The [expanded source](../output/A279609-source.zip) must contain exactly one `main.tex` equal to the expanded modular source. Different TeX versions can produce different PDF bytes. Compare the content and layout of local builds separately from the hashes of the distributed files.
-- The local type comparison imports `Solution` and asks Lean to use its theorem at the independently restated type in a fresh namespace. The [Palomar registry](https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000023&version=1) reports the external comparison for its own registered version.
+- The local type comparison imports `Solution` and asks Lean to apply each of its thirteen proofs to the independently restated type in a fresh namespace. The [Palomar registry](https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000023&version=1) reports the external comparison for its own registered version.
 
 ## Temporary build files on Windows
 
-The supplementary check compiles Lean modules in a temporary directory. If Windows reports `failed to write 'HarmonicAudit.olean': 22 Invalid argument`, check that Lean can create object files in that directory. In a fresh PowerShell session you can choose a writable directory for this run. From the repository root, use
+The data check compiles a generated Lean module in a temporary directory. If Windows reports `failed to write 'ComparePositions.olean': 22 Invalid argument`, check that Lean can create object files in that directory. In a fresh PowerShell session you can choose a writable directory for this run. From the repository root, use
 
 ```powershell
 $env:TMPDIR = (New-Item -ItemType Directory -Force -Path .\lean\.lake\audit-tmp).FullName
 python -I scripts/verify_all.py --lean-only
 ```
 
-For a completed main build, `python -I scripts/check_positions.py` reruns just the supplementary proofs. The environment setting lasts for the current shell session.
+For a completed main build, `python -I scripts/check_positions.py` reruns the data comparison alone. The environment setting lasts for the current shell session.
 
 ## Preparing a release
 
 1. Review source changes and update [HISTORY.md](../HISTORY.md). Maintain the paper on `main` only. Preserve existing direct links to the appendix and PDF.
 2. For manuscript changes, run `python -I scripts/package_arxiv.py` and `python -I scripts/build_paper.py --engine pdflatex --archive --publish`. See the [paper guide](../paper/README.md). Recheck both builds and inspect every page.
-3. For changed proofs, review the target, update [Lean checksums](../lean/SHA256SUMS) and the two theorem indexes, then rerun the Lean checks. Refresh each affected record from actual command output, excluding local account information.
+3. For changed proofs, review the target, update [Lean checksums](../lean/SHA256SUMS) and the declaration index and registry metadata, then rerun the Lean checks. Refresh each affected record from actual command output, excluding local account information.
 4. After reviewing the changes, run `python -I scripts/check_repository.py --write` to update the inventory. Inspect the diff and rerun the full check. Writing hashes records the reviewed bytes. It does not prove a theorem.
 
 [The repository workflow](../.github/workflows/verification.yml) runs the quick check. Separate [paper](../.github/workflows/paper.yml) and [Lean](../.github/workflows/lean.yml) workflows check their respective inputs. These scripts can all be run without a submission account.

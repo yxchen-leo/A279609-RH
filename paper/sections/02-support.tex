@@ -1,15 +1,15 @@
 \section{Common supporting lines}\label{support}
-Lagarias \cite{Lagarias} proved that RH is equivalent
-to \(D(n)\ge 0\) for all positive integers, with equality only at \(1\).
-Smith \cite{Smith} observed that monotonicity would imply RH and asked about
-the converse. A pointwise lower bound for \(D\) alone gives no comparison
-between \(D(m)\) and \(D(n)\). We shall compare the two increments
-\(B(n)-B(m)\) and \(\sigma(n)-\sigma(m)\) on each consecutive pair in \(\CA\).
-Robin showed that his inequality at consecutive endpoints suffices for
-all intervening integers \cite{Robin,Axler}. We use the same geometry to
-control a differentiable function throughout the real interval.
+To compare \(B(n)-B(m)\) with \(\sigma(n)-\sigma(m)\), we first
+find a single power function that agrees with the divisor sum at \(m\)
+and \(n\). Robin showed that his strict inequality at consecutive
+colossally abundant numbers implies it for every intervening integer
+\cite[\S3, Proposition~1]{Robin}. See also Axler
+\cite[\S2, after Lemma~2]{Axler}. We need an upper bound on the
+power function at every \emph{real} point of the interval in order to
+control its derivative. We will also use this bound in the converse
+direction, with a different majorant.
 
-Set \(s_k=\log k\), \(y_k=\log(\sigma(k)/k)\). Condition \eqref{ca}
+Set \(y_k=\log(\sigma(k)/k)\). Condition \eqref{ca}
 says that \(y_k-\eps s_k\) is maximal at \(n\). The maximum exists since
 \(\sigma(k)/k=\sum_{d\mid k}1/d\le H_k\le1+\log k\).
 The set \(\CA\) is unbounded. Indeed, \(\sigma(k)/k\) is unbounded
@@ -30,25 +30,32 @@ Comparing the two points gives
 \[
  0<\beta\le\eps:=\frac{y_n-y_m}{s_n-s_m}\le\alpha .
 \]
-At slope \(\eps\), both points have the same score \(y_k-\eps s_k\).
-For \(k\le m\), the excess of the score at \(k\) over that at \(m\)
+At slope \(\eps\) the two points have equal scores \(y_k-\eps s_k\).
+For \(2\le k\le m\), the excess of the score at \(k\) over that at \(m\)
 changes by \((\alpha-\eps)(s_k-s_m)\le0\) as the slope moves from
 \(\alpha\) to \(\eps\). For \(k\ge n\) use
 \((\beta-\eps)(s_k-s_n)\le0\). Any higher score would force a maximizer
 strictly between \(m\) and \(n\). This contradicts consecutiveness.
 Take \(C=\exp(y_m-\eps s_m)\).
 \end{proof}
+For example, \(\sigma(12)/12=7/3\) and \(\sigma(60)/60=14/5\).
+Dividing the second value by the first gives
+\((14/5)/(7/3)=6/5\), and \(60/12=5\). Thus the supporting line in
+Figure~\ref{fig:support} has slope \(\log(6/5)/\log 5\).
 
 \begin{figure}[htbp]
 \centering
 \makebox[\linewidth][c]{%
 \input{figures/support.tex}
 }
-\caption{The points \((s_k,y_k)\) for
-\(2\le k\le120\). The line through the points for \(12\) and \(60\)
-has slope \(\log(6/5)/\log5\).}
+\caption{The line through the points for \(12\) and \(60\) lies above
+all the other points \((s_k,y_k)\) shown for \(2\le k\le120\).}
+\label{fig:support}
 \end{figure}
 
+Two endpoint inequalities bound the whole curve. We will use the
+contrapositive in Section~\ref{reverse} to locate large values of
+\(\sigma(k)/k\) on \(\CA\).
 \begin{lemma}[Transfer of an upper bound]\label{transfer}
 Suppose \(q\) is concave on \([s_m,s_n]\) and
 \(\sigma(j)/j\le q(s_j)\) at \(j=m,n\) in Lemma~\ref{supporting}.

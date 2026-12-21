@@ -1,14 +1,18 @@
 \section{An integer certificate for the comparisons}\label{intervals}
-Let \(Q=2^{96}\). An integer pair \((a,b)\) represents
-\([a/Q,b/Q]\). Round each lower endpoint down and each upper endpoint
-up. Add intervals endpoint by endpoint and subtract using opposite
-endpoints. For products of nonnegative intervals the new numerators are
-\(\floor{ac/Q},\lceil bd/Q\rceil\), with \((c,d)\) the second pair.
-For their quotient with \(c>0\) they are
-\(\floor{Qa/d},\lceil Qb/c\rceil\). Multiplication by a nonnegative rational uses the same directed rounding,
-even when the interval contains negative values. Only subtraction and
-such scaling need to handle signed differences. Each operation therefore
-preserves enclosure.
+We use rational intervals to decide both the order of the rates
+and the sign of each increment. Let \(Q=2^{96}\). An integer pair
+\((a,b)\) represents \([a/Q,b/Q]\). Round lower endpoints down and
+upper endpoints up. Addition uses corresponding endpoints, subtraction
+opposite endpoints. For two nonnegative intervals with numerator pairs
+\((a,b)\), \((c,d)\), the product and quotient have numerator pairs
+\[
+ \left(\floor{ac/Q},\lceil bd/Q\rceil\right),\qquad
+ \left(\floor{Qa/d},\lceil Qb/c\rceil\right)
+\]
+respectively, with \(c>0\) required for division. Multiplication by a
+nonnegative rational \(r\) uses
+\((\floor{ra},\lceil rb\rceil)\) even when \(a<0\). These operations
+preserve enclosure.
 
 \block{Logarithms}
 For rational \(x\ge1\), write \(x=2^j w\), \(1\le w\le2\), by comparing
@@ -44,17 +48,24 @@ small even when \(k\) has tens of thousands of digits.
 \begin{proof}[Proof of Lemma~\ref{prefix}]
 The program in Appendix~\ref{code} implements the preceding operations.
 The sieve removes every composite at the iteration for its least prime
-factor. For each step \(u\mapsto pu\) after reaching \(2\), the test
+factor. In each comparison \(u\mapsto pu\) after reaching \(2\), write
+\([a/Q,b/Q]\) for the enclosure of \(d(u)\) and \([c/Q,e/Q]\) for
+that of \(d(pu)\). Set \(\delta=c-\lceil b/p\rceil\). Then
 \[
- \underline d(pu)-\overline d(u)/p>0
+ \delta>0\quad\Longrightarrow\quad D(pu)-D(u)\ge pu\,\delta/Q>0 .
 \]
-implies \(D(pu)>D(u)\) upon multiplication by \(pu\). If the test fails, the program checks
+For \(\delta\le0\) the program checks
 \[
  F(u)\le\floor{u\,\overline d(u)}\le
  \floor{pu\,\underline d(pu)}\le F(pu),
 \]
-where the outer inequalities follow from enclosure. The run gives the following exact counts
-and lower bounds. Both margins are in units of \(1/Q\).
+where the outer inequalities follow from enclosure. For the rate
+comparison define
+\[
+ \eta=Q L_p-\max\bigl\{Q\overline\tau,\ \max_{q\ne p}Q U_q\bigr\}
+\]
+before updating \(p\), with \(q\) ranging over the other stored primes.
+The following table records integer numerators for both minima.
 \begin{center}
 \small
 \renewcommand{\arraystretch}{1.08}
@@ -66,8 +77,8 @@ Primes at most \(T\) & \(6\,542\)\\
 Members of \(\CA\) from \(2\) through \(v\) & \(6\,664\)\\
 Consecutive comparisons & \(6\,663\)\\
 Strict increases certified before flooring & \(6\,662\)\\
-Minimum separation in \eqref{separation} & \(987584540354195445\)\\
-Minimum positive lower bound for \(d(pu)-d(u)/p\) & \(207516212545245383375996374\)\\
+Minimum \(\eta\) over all selections & \(987584540354195445\)\\
+Minimum \(\delta\) over strict increases & \(207516212545245383375996374\)\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -90,8 +101,99 @@ proves the lemma.
 
 \begin{proof}[Completion of the proof of Theorem~\ref{main}]
 Assume RH and take consecutive \(m<n\) in \(\CA\).
-If \(n\le v\), use Lemma~\ref{prefix}. If \(n>v\), then \(m\ge v\)
-by consecutiveness, so Proposition~\ref{tail} and \eqref{last} give
-\(D(n)>D(m)\). In either case \(F(m)\le F(n)\).
+If \(n\le v\), apply Lemma~\ref{prefix}. If \(n>v\), then \(m\ge v\)
+by consecutiveness. Both endpoints exceed \(5040\), so \eqref{robin}
+holds there. By \eqref{last} we can apply Proposition~\ref{tail} to
+obtain \(D(n)>D(m)\). In either case \(F(m)\le F(n)\).
 This proves \(\mathrm{(i)}\Rightarrow\mathrm{(ii)}\), completing the cycle.
 \end{proof}
+
+\subsection*{The effect of scaling}
+A second suggestion in Smith's comment \cite{Smith} asks for a factor
+of two at every step. The first comparison that fails lies just beyond
+the 22 positions in the OEIS table.
+
+\begin{theorem}\label{scaled}
+Write \(a_j=F(c_j)\) for \(j\ge1\). Then \(a_{j+1}\ge2a_j\) for
+\(1\le j\le23\), whereas
+\[
+ a_{25}>a_{24},\qquad 2a_{24}-a_{25}=718636135679194643 .
+\]
+Consequently \(a_j/2^j\) first decreases from \(j=24\) to \(j=25\).
+\end{theorem}
+\begin{proof}
+Start at \(c_1=2\). The first 24 multipliers in the ordering of
+Section~\ref{finite} are
+\[
+\begin{gathered}
+ 3,2,5,2,3,7,2,11,13,2,3,5,\\
+ 17,19,23,2,29,31,7,3,37,41,43,2 .
+\end{gathered}
+\]
+In particular the final step doubles the argument of \(F\).
+The intervals used for the sign of \(d(pu)-d(u)/p\) need not
+determine the two floors. We describe the tighter bounds used here.
+
+Put \(U(x)=x/2-x^2/12+x^4/120\) and \(L(x)=U(x)-x^6/252\).
+For \(f=U,L\) let
+\[
+ E_f(x)=\log(1+x)-\frac{x}{1+x}-f(x)+f\left(\frac{x}{1+x}\right).
+\]
+Both functions vanish at zero. Differentiation gives
+\begin{align*}
+ (1+x)^5 E'_U(x)&=-x^6(1/6+x/6+x^2/30),\\
+ (1+x)^7 E'_L(x)&=x^8(3/10+3x/5+7x^2/15+x^3/6+x^4/42).
+\end{align*}
+Since \(E_f(1/k)\) is the value of
+\(H_k-\log k-f(1/k)\) minus its value at \(k+1\), summation gives
+\[
+ L(1/k)\le H_k-\log k-\gamma\le U(1/k).
+\]
+
+Use integer pairs as above with denominator \(10^{68}\).
+Compute \(H_k\) by summation up to \(T=65536\), use the last
+inequalities at \(T\) to enclose \(\gamma\), and then apply them to
+each larger argument. For each logarithm sum the first 80 terms of
+\eqref{logseries} exactly before rounding, bounding the tail by
+\(2z^{161}/(161(1-z^2))\). To enclose \(e^x\) for \(0\le x\le64\),
+sum the Taylor series for \(e^{x/64}\) through degree 55 and square
+six times. The omitted tail before squaring is less than
+\(2/56!<10^{-68}\). Round the terms and partial products outwards
+and use the prime factors to compute \(\sigma\) exactly.
+
+At each of the 25 arguments, both endpoints of the resulting
+interval for \(D\) give the same floor. For ease of checking, the
+following table lists every such integer.
+\begin{center}
+\small
+\begin{tabular}{@{}rr@{\qquad\qquad}rr@{}}
+\toprule
+\(j\)&\(a_j\)&\(j\)&\(a_j\)\\
+\midrule
+1 & 0 & 14 & 81053642\\
+2 & 0 & 15 & 1334916535\\
+3 & 0 & 16 & 29106963160\\
+4 & 2 & 17 & 58655170483\\
+5 & 6 & 18 & 1817552074193\\
+6 & 34 & 19 & 56466291676347\\
+7 & 207 & 20 & 376943534112429\\
+8 & 492 & 21 & 1144452310131356\\
+9 & 9051 & 22 & 41803530162253946\\
+10 & 143828 & 23 & 1712740195139495761\\
+11 & 306310 & 24 & 70751447496390094448\\
+12 & 963859 & 25 & 140784258857100994253\\
+13 & 5155084 &  & \\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+The last two arguments are \(395622702669701707200\) and
+\(791245405339403414400\). Subtracting twice each entry from its
+successor gives zero for the first two differences, positive values
+for the next 21, and \(-718636135679194643\) for the last.
+\end{proof}
+
+If we retain the labels of the b-file, the same comparison would
+have labels 25 and 26. Multiplying every denominator by the same
+positive constant cannot affect the conclusion. Starting instead
+with \(c_2\) also preserves the offending pair.

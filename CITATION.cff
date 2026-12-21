@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "Please cite the accompanying preprint when using these results."
 title: "A279609-RH: Lean proofs and verification programs"
 type: software
-version: 1.0.2
-date-released: '2026-12-19'
+version: 1.1.0
+date-released: '2026-12-21'
 license: Apache-2.0
 authors:
   - family-names: "Chen"
@@ -22,5 +22,5 @@ preferred-citation:
   title: "The Riemann hypothesis and the Lagarias difference on colossally abundant numbers"
   year: 2026
   month: 12
-  notes: "Repository manuscript of 18 December 2026. Hexagon preprint 2612.01228."
-  url: "https://github.com/yxchen-leo/A279609-RH/blob/v1.0.2/output/A279609.pdf"
+  notes: "Repository manuscript of 21 December 2026. Revision of Hexagon preprint 2612.01228."
+  url: "https://github.com/yxchen-leo/A279609-RH/blob/v1.1.0/output/A279609.pdf"

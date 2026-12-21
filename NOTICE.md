@@ -2,7 +2,7 @@
 
 ## Manuscript
 
-*The Riemann hypothesis and the Lagarias difference on colossally abundant numbers* was first issued on 11 December 2026. Copyright 2026 Chen Yanxi. All rights reserved for the edition dated 18 December 2026, including its text, figure, appendix, TeX sources and PDF. The software license below covers the Python program reproduced in Appendix A.
+*The Riemann hypothesis and the Lagarias difference on colossally abundant numbers* was first issued on 11 December 2026. Copyright 2026 Chen Yanxi. All rights reserved for the edition dated 21 December 2026, including its text, figure, appendix, TeX sources and PDF. The software license below covers the Python program reproduced in Appendix A.
 
 Earlier versions, including [Hexagon v5](https://hexagonmath.org/2612.01228v5) and the [corresponding GitHub revision](https://github.com/yxchen-leo/A279609-RH/tree/cb9a2d32f6ccfd371a2b6f5df8189b8ac381e0b6), were distributed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). All rights previously granted under that license continue to apply to material from those versions.
 
@@ -12,7 +12,7 @@ Copyright 2026 Chen Yanxi for the new material. The Lean development, computatio
 
 ## Formalization
 
-- [Gene Ward Smith, OEIS A279609](https://oeis.org/A279609) recorded the sequence and the monotonicity conjecture. See also [A004490](https://oeis.org/A004490).
+- [Gene Ward Smith, OEIS A279609](https://oeis.org/A279609) recorded the sequence, the monotonicity conjecture and the stronger scaled question. See also [A004490](https://oeis.org/A004490).
 - [rantech-za](https://github.com/lefttosolve2/open-math-agents/pull/124977) contributed the Lean statement. yxchen-leo contributed the [original reduction](https://github.com/lefttosolve2/open-math-agents/pull/227278) and the proofs of [H1](https://github.com/lefttosolve2/open-math-agents/pull/262051), [H2](https://github.com/lefttosolve2/open-math-agents/pull/262049) and [H4](https://github.com/lefttosolve2/open-math-agents/pull/262048). The companion file combines these sources and defines monotonicity as a proposition. The [original project](https://github.com/lefttosolve2/open-math-agents) uses the Apache License 2.0.
 - [Jonas Whidden, Robin1984](https://github.com/kimihiro64/Robin1984/tree/5ce18bf3487c68d9353276ef5811057f60d17808) supplies the large-height implication of RH, a finite Robin bound starting at 7,560, existence of maximizers, bounds for the Lagarias expression and the Nicolas–Landau oscillation results. The argument in [Reverse.lean](lean/Reverse.lean) adapts the upstream Lagarias converse to an eventual upper bound with an arbitrary constant. The upstream software uses the Apache License 2.0.
 - [PrimeNumberTheoremAnd contributors](https://github.com/kimihiro64/PrimeNumberTheoremAnd/tree/f8f58c749d6cde8a641348fcd5e4702993651cd6) supplied the analytic number theory development used by Robin1984. The [ported sources](lean/PrimeNumberTheoremAnd) and [Robin1984 subset](lean/Robin1984) are distributed under Apache-2.0. Original notices are retained. The [porting notes](lean/PORTING.md) describe the changes.

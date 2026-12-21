@@ -1,6 +1,6 @@
 \section{Exhausting the initial segment}\label{finite}
 It remains to connect the first term to the range of
-Proposition~\ref{tail}. We give the precise finite assertion first.
+Proposition~\ref{tail}.
 \begin{lemma}[Finite verification]\label{prefix}
 There is a \(v\in\CA\) with
 \begin{equation}\label{last}
@@ -24,16 +24,17 @@ the largest unselected rate. If \(u\) is the current integer, set
 Initially \(u=S=1\), where \(S=\sigma(u)\), and every \(b_p=1\).
 
 \block{Ordering the rates}
-Enclose each \(R_p\) in \([L_p,U_p]\) and the cutoff in
-\([\underline\tau,\overline\tau]\). Store the primes in a heap ordered
-by decreasing \(U_p\). If the largest upper endpoint is below
-\(\underline\tau\), stop. Otherwise remove its prime \(p\) and require
+Enclose each next rate \(R_p\) in \([L_p,U_p]\) and the cutoff in
+\([\underline\tau,\overline\tau]\) by the rules of
+Section~\ref{intervals}. Keep one entry per prime in a heap ordered by
+decreasing \(U_p\). Stop if \(\max_p U_p<\underline\tau\).
+Otherwise remove a prime \(p\) with largest \(U_p\) and require
 \begin{equation}\label{separation}
  L_p>\max\bigl\{\overline\tau,\ \max_{q\ne p}U_q\bigr\},
 \end{equation}
-where \(q\) ranges over the other stored primes. The new heap maximum
-gives exactly the second bound. If the comparison fails, the calculation
-aborts. With \(b=b_p\), update
+The second maximum is the upper endpoint at the new head of the
+heap, taken over primes \(q\le T\) other than \(p\). If the test fails,
+the calculation aborts. With \(b=b_p\), update
 \[
  u\gets pu,\qquad S\gets(S/b)(pb+1),\qquad b_p\gets pb+1
 \]
@@ -51,9 +52,10 @@ finitely many exceed \(\tau\). By \eqref{separation} and the stopping test,
 \]
 For \(\lambda_{i+1}<\eps<\lambda_i\), with \(\lambda_{M+1}=\tau\),
 formula \eqref{layers} gives the unique maximizer \(u_i\).
-At \(\eps=\lambda_i\) only the \(i\)-th term is optional, giving
-\(u_{i-1},u_i\) after excluding \(1\). At or above \(\lambda_1\) only
-\(2\) qualifies. At \(\tau\) only \(v\) qualifies, and for
+At \(\eps=\lambda_i\) with \(2\le i\le M\), only the \(i\)-th term
+is optional, giving precisely \(u_{i-1}\) and \(u_i\).
+At or above \(\lambda_1\) only \(2\) qualifies, since \(1\) is excluded.
+At \(\tau\) only \(v\) qualifies, and for
 \(0<\eps<\tau\) every selected term is compulsory. This proves that
 the enumeration misses no element up to \(v\) and that \(v\) divides
 each subsequent element. No assumption about ties beyond \(v\) is needed.

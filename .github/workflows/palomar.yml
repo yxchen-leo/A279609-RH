@@ -1,22 +1,17 @@
-name: Palomar full verification
-
+name: Palomar mechanical preflight
 on:
   push:
-    branches: [codex/palomar-a279609]
-  workflow_dispatch:
-
+    branches: [codex/palomar-v2]
 permissions:
   contents: read
-
 jobs:
   palomar-preflight:
-    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@3b141ab0924673aa660985e7c1b3ac51442e5663
     with:
       repository: ${{ github.repository }}
       commit: ${{ github.sha }}
-      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
-      request_id: a279609pf001
+      pipeline_commit: 3b141ab0924673aa660985e7c1b3ac51442e5663
+      request_id: a279609pf002
       mode: full
       execution_profile: palomar-standard-v1
-      options: >-
-        {"project_path":"lean","comparator_config_path":"lean/comparator.json","formalization_metadata_path":"lean/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}
+      options: '{"project_path":"lean","formalization_metadata_path":"formalization.yaml","comparator_config_path":"lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'

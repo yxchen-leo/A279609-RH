@@ -1,4 +1,15 @@
 Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
-Lean accepted A279609Registry.criteria at the type restated from Challenge.lean.
-A279609Readback.criteria uses Classical.choice, Quot.sound, propext
-Local Lean check of the three equivalences in Theorem 1.1 (formerly Theorem 1).
+Lean accepted A279609Registry.criteria with Classical.choice, Quot.sound, propext
+Lean accepted A279609Registry.all_pairs with Classical.choice, Quot.sound, propext
+Lean accepted A279609Registry.shifted with Classical.choice, Quot.sound, propext
+Lean accepted A279609Registry.nonnegative with Classical.choice, Quot.sound, propext
+Lean accepted A279609Registry.robin_criterion with Classical.choice, Quot.sound, propext
+Lean accepted A279609Registry.excursions with Classical.choice, Quot.sound, propext
+Lean accepted A279609Registry.growth with Classical.choice, Quot.sound, propext
+Lean accepted A279609Registry.exception with Classical.choice, Quot.sound, propext
+Lean accepted A279609Registry.inputs with Classical.choice, Quot.sound, propext
+Lean accepted A279609Registry.values with Classical.choice, Quot.sound, propext
+Lean accepted A279609Registry.deficit with Classical.choice, Quot.sound, propext
+Lean accepted A279609Registry.first_scaled_drop with Classical.choice, Quot.sound, propext
+Lean accepted A279609Registry.scaled_failure with Classical.choice, Quot.sound, propext
+Matched 13 statements from the independent specification.

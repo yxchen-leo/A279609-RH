@@ -1,42 +1,18 @@
-# Reproducing the Palomar submission
+# Scope and provenance of the Lean project
 
-The statement in [Challenge.lean](Challenge.lean) uses only Mathlib. It compares
-the terms at all pairs of colossally abundant integers, including tied
-maximizers. The eventual condition quantifies over a single natural-number
-threshold. The lower bound is a real number independent of the argument.
-The theorem concludes three equivalences with Mathlib's
-`RiemannHypothesis`. It leaves RH open.
+The [original Palomar entry](https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000023&version=1) records the [conjunction](https://github.com/yxchen-leo/A279609-RH/blob/0d578ed0f8abbd0e4b092d33cd9597bcd878ac56/lean/Challenge.lean) of the three equivalences in Theorem 1.1. The comparison described below is for the current GitHub release. Its twelve further targets are outside the original entry.
 
-[Solution.lean](Solution.lean) has the same mathematical interface. Its proof
-applies the floor translation identity and [A279609Paper.main](Paper.lean).
-It never imports the Challenge. The one deliberate `sorry` in the Challenge
-is part of the Comparator specification. The Solution and every proof it
-uses must be free of placeholders. The portable result is
-`A279609Registry.criteria`. The [Comparator configuration](comparator.json)
-lists that theorem and the three standard Lean axioms.
+[Challenge.lean](Challenge.lean) uses Mathlib alone. Each of the thirteen statements has a deliberate `sorry` in the specification. [Solution.lean](Solution.lean) never imports the specification. It uses the integer translation law for the floor to identify the two formulas for each term. The [comparison configuration](comparator.json) lists the thirteen target names in order and the three permitted axioms.
 
 ## Proof and coverage
 
-Under RH, Robin's bound gives the growth estimate for consecutive large
-maximizers. The integer certificate in the small range includes the exceptional
-step from 6 to 12. The real gap drops there, but both floors are zero.
-Eventual nondecrease implies a uniform lower bound. In the converse,
-the Nicolas–Landau oscillation rules out that bound under failure of RH.
-The proof does not assume a strict Robin inequality as an extra axiom.
+The all-pairs statement allows every pair of colossally abundant integers in increasing order, including tied maximizers. [Indexed.lean](Indexed.lean) constructs the enumeration from finite sums. The eventual condition quantifies over one natural-number threshold. The lower bound for the real gap is uniform in the argument. Each condition is equivalent to Mathlib’s `RiemannHypothesis`.
 
-The comparison covers Theorem 1.1 of the [paper](../paper/main.tex).
-The Palomar submission used the earlier number, Theorem 1. The
-[numbering table](../docs/theorem-map.md) pairs the two editions.
-The supporting lemmas and numerical checks are compiled as part of
-`Paper`. They are not individual Comparator targets. The [manuscript](../paper/A279609.pdf)
-is maintained on [main](https://github.com/yxchen-leo/A279609-RH/tree/main/paper). Both
-[Lean 4.35.0](https://github.com/yxchen-leo/A279609-RH/tree/main/lean) and
-[Lean 4.33.1](https://github.com/yxchen-leo/A279609-RH/tree/684a7afcbaf3cdcb6c90878c0b9fcc74439cb873/lean) include the full
-proof in manuscript order. Use the toolchain, manifest and build directory of
-the selected version. Each project builds independently.
+Under RH the proof obtains Robin’s inequality at both endpoints of each sufficiently large pair. In the finite range the step from 6 to 12 decreases the real gap but leaves both floors at zero. Eventual nondecrease gives a uniform lower bound for the gap. Under failure of RH, the Nicolas–Landau oscillation rules out that bound. [Scaled.lean](Scaled.lean) proves the equivalence of the non-strict Robin condition H3 with RH. No extra axiom supplies H3.
 
-The paper, its Python appendix, the comparison between formal and informal
-statements, and the novelty of the result are outside the kernel check.
+The scaled comparison uses rational numbers and quantifies over every exponent offset. For the sequence starting at position 1, its first decrease has Lean index 23. More generally, dropping `start` initial terms with `start ≤ 23` makes it index `23 - start`. This range keeps both terms of the counterexample. The ordinary unscaled criterion allows deletion of *any* finite prefix.
+
+See the [numbering table](../docs/theorem-map.md), the [manuscript](../output/A279609.pdf) and the [scope metadata](../formalization.yaml). The 197 proof modules include the arithmetic and indexing proofs. The external table, the PDF, the Python programs and the novelty of the results lie outside the kernel check. The [Lean 4.33.1 archive](https://github.com/yxchen-leo/A279609-RH/tree/684a7afcbaf3cdcb6c90878c0b9fcc74439cb873/lean) concerns the earlier equivalences. Keep separate toolchains and build directories.
 
 ## Toolchain and sources
 
@@ -54,8 +30,8 @@ lake env lean Solution.lean
 The first command is optional. For a machine with limited RAM set
 `LEAN_NUM_THREADS` to a small number. See [README.txt](README.txt)
 for the detailed manuscript map and replay commands. From the repository
-root, `python -I verification/check.py` checks the archived file digests and
-regenerates the finite certificate independently.
+root, `python -I scripts/verify_all.py --lean-only` replays the full proof,
+checks the axioms and compares the thirteen independent statements.
 
 ## Adapted libraries
 

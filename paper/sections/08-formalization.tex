@@ -1,116 +1,195 @@
 \section{Reproducibility and formal verification}\label{rep}
+There are two checks of the initial segment. A short Python
+calculation reconstructs it from the prime rates. A Lean proof starts
+from the list of multipliers and verifies its completeness, the
+inequalities and the analytic argument. The digest below is a way of
+comparing the two lists.
+
 \block{Integer calculation}
-Download \href{https://github.com/yxchen-leo/A279609-RH/blob/main/verification/verify.py}{\texttt{verify.py}} from the \href{https://github.com/yxchen-leo/A279609-RH}{project repository} or copy the three code blocks of Appendix~\ref{code} in order.
-Run \texttt{python -I verify.py} with Python 3.10 or later. The program
-uses only the standard library. It initializes the sequence at \(2\) and
-checks \(6\,663\) transitions. Encoding each multiplier in two bytes,
-least significant byte first, gives the same list as in
-\texttt{A279609.lean}. Its SHA-256 digest is
+Join the three code blocks of Appendix~\ref{code} in order and save
+the result as \texttt{verify.py}, or use the
+\href{https://github.com/yxchen-leo/A279609-RH/blob/e9b31d68689200b519a4cbd1f6935e27b0766961/verification/verify.py}{archived program}.
+Run \texttt{python -I verify.py} with Python 3.10 or later and its
+standard library. The program starts with \(u=S=1\) and records all
+\(6\,664\) selected prime factors, with repetitions, in
+\texttt{trace}. The initial factor \(2\) produces the first member of
+\(\CA\). To compare the remaining \(6\,663\) transitions with
+\texttt{A279609.lean}, encode each entry of \texttt{trace[1:]} in
+two bytes, least significant byte first. The \(13\,326\) concatenated
+bytes have SHA-256 digest
 \begin{center}
 \small\texttt{fb0a6bbe4e119ce4751a633152baf87ac442bc6d6f9bec6deb2b84a611cd9060}
 \end{center}
 
+\noindent
+The repository script \texttt{computations/finite.py} compares the
+appendix program with the distributed file and the multiplier bytes
+with the decoded Lean list. A separate check in
+\texttt{computations/oeis.py} recomputes the first 22 floors by
+rational bounds. Subtracting the listed discrepancies recovers every
+row of the dated OEIS table, whose digest is checked separately.
+For Theorem~\ref{scaled}, \texttt{computations/scaled.py} checks all
+25 positions independently. The file \texttt{Scaled.lean} uses
+rational bounds from \texttt{HarmonicAudit.lean} and the verified
+prime ordering, with no external table as a hypothesis.
+
 \block{Lean verification}
-The companion file \texttt{Paper.lean} follows the proof above.
-Its theorem \texttt{A279609Paper.main} and the earlier
-\texttt{A279609Equivalence.main} each give all three equivalences of
-Theorem~\ref{main} with Mathlib's \texttt{RiemannHypothesis}.
-The \href{https://github.com/yxchen-leo/A279609-RH/tree/main/lean}{Lean sources on \texttt{main}} use Lean 4.35.0,
-\href{https://github.com/leanprover-community/mathlib4}{Mathlib \texttt{56a00585}}
+The \href{https://github.com/yxchen-leo/A279609-RH}{repository} uses
+Lean 4.35.0,
+\href{https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679}{Mathlib \texttt{56a00585}}
 and a port of Whidden's formalization \cite{Whidden}.
-The Lake manifest records the dependency versions.
-The two main theorems depend only on \texttt{propext},
-\texttt{Classical.choice} and \texttt{Quot.sound}.
+Two declarations prove all three equivalences of Theorem~\ref{main}
+with Mathlib's \texttt{RiemannHypothesis}.
+The first, \texttt{A279609Paper.main}, follows the order of the paper.
+The second, \texttt{A279609Equivalence.main}, proceeds directly from
+the extended finite calculation and the large-height estimates
+described below. They share the results on supporting lines and
+the arithmetic of the initial segment. Both use only
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 
 \block{Counting all maximizers}
-For \(u>1\), write \(R_q(u)=r_{q,\nu_q(u)+1}\).
-In \texttt{Finite.lean}, the proof of Lemma~\ref{prefix} carries a
-divisibility invariant along the list. At a selected product \(u\), every larger
-CA number is divisible by \(u\), as is every maximizer at a parameter
-below the last selected rate. The invariant starts at \(2\).
-Suppose the next selection is \(p\) and put \(e=R_p(u)\).
-A maximizer at \(e\) is a multiple of \(u\), and all unused rates
-after this selection are strictly below \(e\).
-Thus the maximizer divides \(up\) by \eqref{layers}.
-Only \(u,up\) are possible, and their scores agree.
-At a smaller parameter \(u\) loses to \(up\).
-Every larger CA number must take the \(p\)-layer, since it takes
-some new layer and \(R_p(u)\) strictly dominates the other choices.
-This proves the invariant at \(up\) and rules out intermediate CA
-numbers. Induction gives the cardinality of \(\CA\cap[2,v]\).
-The strict comparisons of \(D\) and the exceptional decrease are
-verified separately.
+At the \(i\)-th selection put \(u=u_i\). The invariant in
+\texttt{Finite.lean} is that \(u\in\CA\), every larger member of
+\(\CA\) is divisible by \(u\), and \(u\) divides every maximizer
+at a parameter below \(\lambda_i\). At \(u=2\) the first layer of
+\(2\) is compulsory below \(\lambda_1\), and at larger parameters
+only \(2\) qualifies.
+
+Suppose the next prime is \(p\) and \(e=R_p(u)=\lambda_{i+1}\).
+At \(e\), any maximizer is a multiple of \(u\) by the invariant.
+Every additional layer except the next one at \(p\) has rate less
+than \(e\). Thus the only possibilities are \(u\) and \(up\), and
+their scores agree. Below \(e\) the extra layer at \(p\) is compulsory.
+Above \(e\) every extension of \(u\) has smaller score than \(u\).
+Hence a member of \(\CA\) greater than \(u\) must be divisible by
+\(up\). This rules out an intervening member and proves the next
+instance of the invariant. Induction counts \(\CA\cap[2,v]\).
+The proof of the comparisons of \(D\) uses separate inequalities.
 
 \block{The integer table}
-\texttt{NumericalTable.lean} checks the two margins in
-Section~\ref{intervals} in fourteen blocks following the first three
-products. It compares consecutive rate intervals on the certified
-list. Successive primes differ, so the next winner is the largest
-remaining competitor after removal of the current winner. The cutoff
-also enters every comparison. Both minima occur at the last selection,
-which multiplies by \(2\). Lean recomputes the two numerators for
-\(\log v\). The independent Python check compares the appendix with
-the distributed program and the full list with the Lean input.
-The kernel proof of Lemma~\ref{prefix} uses separate inequalities. It is independent of the Python implementation
-and the hash comparison.
+\texttt{NumericalTable.lean} checks the first three products
+separately and splits the remaining \(6\,661\) selections into
+fourteen blocks of at most 512. Each step checks that the two
+successive selected primes differ. Thus, after the current winner is
+removed, the next winner already has its next rate in the heap.
+By strict separation it has the largest upper endpoint among the
+other primes. This is why the comparison of consecutive rate
+intervals suffices for that part of \(\eta\). The cutoff enters
+\(\eta\) alone. At the final selection the remaining upper endpoints
+are below the cutoff, \(p=2\) and \(b_2=524287\). In particular the
+two minima in Section~\ref{intervals} are attained there as
+\[
+ Q(L_2-\overline\tau),\qquad
+ Q\underline d(v)-\left\lceil Q\overline d(v/2)/2\right\rceil .
+\]
+Lean also recomputes both numerators for \(\log v\).
+The proof of Lemma~\ref{prefix} does not rely on file hashes or on
+running Python.
 
 \block{Robin's bound and growth}
-\texttt{A279609Robin.equation4} proves \eqref{robin} under RH.
-Direct divisor sums cover \(5041\le k<7560\), and \cite{Whidden}
-covers \(7560\le k<720720\).
-Lean checks \(857\) further transitions past \(v\) to an endpoint \(w\)
-with \(\log w\ge74500\). The extended list supplies the remaining
-finite CA bounds, and \cite{Whidden} supplies the large-height bound.
-Lemma~\ref{transfer}, starting from the CA number \(55440\), covers
-intervening integers. For \eqref{growth},
-\texttt{A279609Growth.equation12} assumes \eqref{robin} and applies it
-only at the two endpoints. The resulting bounds suffice for
-\texttt{growth\_of\_endpoints}.
-The separate proof of eventual monotonicity starts at log-height
-\(74500\) and needs no finite calculation.
+To prove \eqref{robin} under RH, \texttt{A279609Robin.equation4}
+uses direct divisor sums for \(5041\le k<7560\) and Whidden's
+finite theorem \cite{Whidden} for \(7560\le k<720720\).
+For the remaining integers the proof first treats \(\CA\). Another
+857 transitions after \(v\) give a member \(w\) with
+\(\log w\ge74500\). Lean checks the bound at every member of
+\(\CA\) in \((5040,w]\). Above \(w\), the large-height theorem of
+\cite{Whidden} applies because \(\log k\ge74500\). If
+\(k\ge720720\) lies outside \(\CA\), the member \(55440\)
+ensures that its left neighbor in \(\CA\) exceeds \(5040\).
+Lemma~\ref{transfer} now fills this interval.
 
-\block{Oscillation}
-\texttt{A279609Converse.proposition5} independently proves Proposition~\ref{bad} with
-\(b=1\). If RH fails, the Nicolas--Landau result in \cite{Whidden}
-gives \(c>0\) and \(0<a<1/2\) such that
-\(\sigma(n)/n-K\log s\ge c x^{-a}\) for arbitrarily large \(x\),
-where \(n=\operatorname{lcm}(1,\ldots,\floor{x})\) and \(s=\log n\ge x/8\).
+The proof of \eqref{growth} in
+\texttt{A279609Growth.growth\_of\_endpoints} takes only the two
+endpoint inequalities. The declaration \texttt{equation12}
+supplies them from \eqref{robin}. In contrast, for
+\(\log m\ge74500\) the large-height result applies to both
+endpoints directly. Iteration gives \(D(m)<D(n)\) for
+\emph{any} members \(m<n\) in this range under RH.
+This proves eventual monotonicity without the finite enumeration.
+
+\block{Oscillation from the failure of RH}
+The proof of Proposition~\ref{bad} in Section~\ref{reverse}
+starts from \eqref{osc}. The Lean proof can instead start from
+Whidden's formalization of the Nicolas--Landau argument
+\cite{Whidden}. Under the failure of RH, the declaration
+\texttt{lcm\_omega} in \texttt{Reverse.lean} gives \(c>0\) and
+\(0<a<1/2\) such that, for arbitrarily large \(x\),
+\[
+ n=\operatorname{lcm}(1,\ldots,\floor{x}),\qquad
+ \frac{\sigma(n)}{n}-K\log s\ge c x^{-a},\qquad s=\log n.
+\]
+We also have \(s\ge x/8\) for large \(x\).
 Choose \(a<t<\beta<1/2\). For \(s\ge1\),
 \[
  K\log s+\frac{1}{2s^t}\le K\log(s+s^{1-t})\le K\log s+\frac{K}{s^t}.
 \]
-If only finitely many CA numbers satisfied the conclusion, then
-\(\sigma(n)/n\le K\log s+24/s+(\log s)/s^\beta\) on the remaining
-tail by the harmonic bound in \cite{Whidden}. The last two terms sum
-to \(o(s^{-t})\). The middle function in the display is concave, so
-Lemma~\ref{transfer} extends its upper bound to all large integers.
-This contradicts the excursions since \(K/s^t=o(x^{-a})\).
-The direct proof of \(\mathrm{(iv)}\Rightarrow\mathrm{(i)}\) uses a
-constant shift of \(s\) in the logarithm.
+Suppose only finitely many members of \(\CA\) satisfied the conclusion
+of Proposition~\ref{bad} with \(b=1\) and this \(\beta\).
+Whidden's bound \(B(n)/n\le K\log s+24/s\) for \(n\ge20\) gives
+\[
+ \frac{\sigma(n)}n\le K\log s+\frac{24}s+
+                          \frac{\log s}{s^\beta}
+\]
+on the remaining tail of \(\CA\). The last two terms sum to
+\(o(s^{-t})\), so the concave function \(K\log(s+s^{1-t})\)
+majorizes the left side there. Lemma~\ref{transfer} extends the
+bound to all sufficiently large integers. At the above least common
+multiples this contradicts \(K/s^t=o(x^{-a})\).
+This proves Proposition~\ref{bad} in
+\texttt{A279609Converse.proposition5}.
 
-\block{How the two converse arguments fit together}
-In \texttt{Analytic.lean}, the transfer argument of Section~\ref{reverse}
-takes \eqref{osc} as input and preserves its exponent, with \(b=c/4\).
-The Lean derivation of \eqref{osc} itself starts from the independent
-Nicolas--Landau argument above, using \(B(n)/n\ge K\log\log n\) for
-\(n\ge3\). Thus no step assumes the conclusion of its own proof.
-The file \texttt{Background.lean} also derives Lagarias's criterion
-in Section~\ref{support}. A direct check covers \(2\le n\le5040\),
-and \eqref{robin} together with the harmonic lower bound gives
-\(D(n)>0\) above that range under RH.
+There is a shorter route to (iv) \(\Rightarrow\) (i) alone.
+If \(D(n)\ge L\) on \(\CA\), put \(b=24+|L|\).
+For \(n\ge20\) in \(\CA\) and \(s\ge2b\),
+\[
+ \frac{\sigma(n)}n\le K\log s+\frac b{s}
+ \le K\log(s+2b)\le K\log s+\frac{2Kb}s .
+\]
+Transfer the middle bound to all large integers and use the same
+excursions. The two arguments use different shifts of \(s\).
+
+\block{Recovering the classical inputs}
+For \(n\ge3\), the harmonic lower bound of \cite{Whidden} gives
+\(e^{H_n}\log H_n\ge Kn\log\log n\).
+Applying it to the conclusion of \texttt{proposition5} yields
+\eqref{osc} in \texttt{A279609Robin.equation5}. The proof in
+\texttt{Analytic.lean} can then apply the transfer of
+Section~\ref{reverse} to \eqref{osc}, keeping its exponent and
+taking \(b=c/4\). Thus \eqref{osc} is derived before it is used in
+this second proof. For Lagarias's criterion in Section~\ref{intro},
+\texttt{Background.lean} treats \(1\) separately, checks \(2\le n\le
+5040\) directly and combines \eqref{robin} with the harmonic lower
+bound for \(n>5040\). In that range \(H_n>0\) makes \(D(n)>0\)
+under RH. The reverse direction follows from Theorem~\ref{main}(iv).
 
 \block{Checking the statements}
-From the \texttt{lean} directory, run \texttt{lake build +Challenge:olean +Solution:olean},
-then \texttt{lake env lean Paper.lean} to display the statements and their axioms.
-The \href{https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48951771758}{Palomar check} compares \texttt{A279609Registry.criteria} in \texttt{Solution.lean}
-with an independent statement of Theorem~\ref{main}.
+In the \texttt{lean} directory, run \texttt{lake build}, then
+\texttt{lake env lean Paper.lean} to display the statements and
+their axioms. The
+\href{https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48951771758}{archived Palomar check}
+compared \texttt{A279609Registry.criteria} with an independent
+statement of Theorem~\ref{main} at the registered revision.
+The present comparison has thirteen targets, including
+Corollaries~\ref{sign} and~\ref{hthree}, and the first failure of
+doubling in Theorem~\ref{scaled}. The formal enumeration starts
+at index zero. Its index 23 refers to position 24 in the paper.
 
 \block{Provenance and use of AI}
-\href{https://github.com/lefttosolve2/open-math-agents/pull/124977}{\texttt{rantech-za}}
-contributed the Lean statement. The original reduction and proofs of
-H1, H2 and H4 are in
-\href{https://github.com/lefttosolve2/open-math-agents/pull/227278}{\texttt{yxchen-leo}'s contribution to Left to Solve}.
+The \href{https://github.com/lefttosolve2/open-math-agents/pull/124977}{Lean statement}
+on Left to Solve is due to \texttt{rantech-za}.
+Chen Yanxi (\texttt{yxchen-leo}) contributed
+\href{https://github.com/lefttosolve2/open-math-agents/pull/227278}{the reduction}
+and the proofs of
+\href{https://github.com/lefttosolve2/open-math-agents/pull/262051}{the finite comparison},
+\href{https://github.com/lefttosolve2/open-math-agents/pull/262049}{the support bound}
+and
+\href{https://github.com/lefttosolve2/open-math-agents/pull/262048}{the smooth interpolation bound}.
+The remaining hypothesis in that reduction is \eqref{robin}.
+Corollary~\ref{hthree} identifies its strength. The scaled sequence
+in Theorem~\ref{scaled} lies outside the catalogue statement.
 OpenAI Codex helped develop the arguments, generate and test the Lean
-and Python code, and write most of the English text. Chen Yanxi has
-checked and understood part of the manuscript. The remaining parts
-have not undergone human mathematical verification.
+and Python code, and write most of the English text. The present
+revision used \texttt{gpt-6.3-astra}. Chen Yanxi has checked and
+understood part of the manuscript. The remaining parts have not
+undergone human mathematical verification.

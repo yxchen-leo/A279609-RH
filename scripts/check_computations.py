@@ -74,7 +74,7 @@ if __name__ == "__main__":
     check_files()
     check_appendix()
     check_extension()
-    for name in ("oeis.py", "figure.py"):
+    for name in ("oeis.py", "figure.py", "scaled.py"):
         run(
             [
                 sys.executable,

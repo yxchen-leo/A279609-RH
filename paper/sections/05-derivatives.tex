@@ -1,4 +1,10 @@
 \section{Comparing derivatives between consecutive endpoints}\label{derivatives}
+We now interpolate \(B\) on the positive real axis. The term
+\(3K/(2s)\) allowed for the exponent of the supporting power leaves
+a narrow margin. With \(s=\log x\), we will obtain \(151K/(100s)\)
+in the lower bound for the derivative of the interpolation, in addition
+to the common term \(K\log s\).
+
 For \(x>0\), put
 \[
  h(x)=\sum_{j=1}^{\infty}\left(\frac1j-\frac1{j+x}\right),
@@ -21,8 +27,8 @@ For \(s=\log x\ge100\) one has
 \end{equation}
 \end{lemma}
 \begin{proof}
-The constants in this proof and Lemma~\ref{bigprime} follow from short
-rational sums. We have
+We first record the numerical bounds for \(\gamma\) and \(\log2\),
+the latter also used in Lemma~\ref{bigprime}. Direct summation gives
 \(H_{32}>4.058\) and \(\sum_{j=0}^{12}3.497^j/j!>33\), so
 \(1>\gamma\ge H_{32}-\log 33>0.56\). Also
 \[
@@ -43,23 +49,24 @@ where \(1.56/1.01>1.52\). Using \eqref{hprime} and \(e^u\ge Kx\), we get
  G'(x)=h'(x)\bigl[1+e^u(\log u+1/u)\bigr]
  >K\,\frac{x}{x+1}\left(\log s+\frac{152}{100s}\right).
 \]
+It remains to absorb the factor \(x/(x+1)\).
 Set \(A=\log s+151/(100s)\le s\). As \(x=e^s\ge s^4/24\ge100s^2\),
 we have \(x/(100s)\ge A\), or \(x(A+1/(100s))\ge(x+1)A\).
 This gives \eqref{Gprime}.
 \end{proof}
 
 \begin{proposition}[Growth on the tail]\label{tail}
-Assume \eqref{robin}. If \(m<n\) are consecutive in \(\CA\),
-\(\log m\ge100\) and \(\log n\ge65536\), then
+Let \(m<n\) be consecutive in \(\CA\), with \(\log m\ge100\)
+and \(\log n\ge65536\). If \eqref{robin} holds at \(m\) and \(n\), then
 \begin{equation}\label{growth}
  D(n)-D(m)>\frac{K(n-m)}{100\log n}.
 \end{equation}
 \end{proposition}
 \begin{proof}
 Take \(C,\eps\) from Lemma~\ref{supporting} and put \(P(x)=Cx^{1+\eps}\).
-We have \(P(m)=\sigma(m)\) and \(P(n)=\sigma(n)\). Both endpoints
-exceed \(5040\). Apply Lemma~\ref{transfer} with \(q(s)=K\log s\),
-using \eqref{robin} only at those endpoints. Thus
+Since \(P(m)=\sigma(m)\) and \(P(n)=\sigma(n)\), the two endpoint
+bounds allow us to apply Lemma~\ref{transfer} with \(q(s)=K\log s\).
+It follows that
 \[
  \frac{P(x)}x=Ce^{\eps s}\le K\log s
  \qquad(m\le x\le n,\ s=\log x).
@@ -74,6 +81,7 @@ Subtract this from \eqref{Gprime}. We obtain
 \(G'(x)-P'(x)>K/(100s)\ge K/(100\log n)\).
 Integration gives \eqref{growth}, since \(G-P=D\) at both endpoints.
 \end{proof}
+Under RH both endpoint bounds hold whenever \(m>5040\).
 As \(\CA\) is unbounded, \eqref{growth} proves eventual monotonicity
 under RH. Together with Proposition~\ref{bad}, this establishes the
 equivalence of (i), (iii) and (iv) independently of the finite calculation.

@@ -2,7 +2,19 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "A279609Registry.criteria"
+    "A279609Registry.criteria",
+    "A279609Registry.all_pairs",
+    "A279609Registry.shifted",
+    "A279609Registry.nonnegative",
+    "A279609Registry.robin_criterion",
+    "A279609Registry.excursions",
+    "A279609Registry.growth",
+    "A279609Registry.exception",
+    "A279609Registry.inputs",
+    "A279609Registry.values",
+    "A279609Registry.deficit",
+    "A279609Registry.first_scaled_drop",
+    "A279609Registry.scaled_failure"
   ],
   "definition_names": [],
   "permitted_axioms": [

@@ -48,6 +48,13 @@ roots = [
   "Details",
   "NumericalTable",
   "Paper",
+  "Indexed",
+  "HarmonicAudit",
+  "LogExpAudit",
+  "FloorsAudit",
+  "TableAudit",
+  "OEISAudit",
+  "Scaled",
 ]
 weakLeanArgs = ["-j1", "-D", "Elab.async=false"]
 

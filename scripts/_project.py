@@ -15,7 +15,21 @@ OUTPUT = ROOT / "output"
 ARCHIVE = OUTPUT / "A279609-source.zip"
 PDF = OUTPUT / "A279609.pdf"
 LEGACY_PDF = PAPER / "A279609.pdf"
-TARGET = "A279609Registry.criteria"
+TARGETS = (
+    'A279609Registry.criteria',
+    'A279609Registry.all_pairs',
+    'A279609Registry.shifted',
+    'A279609Registry.nonnegative',
+    'A279609Registry.robin_criterion',
+    'A279609Registry.excursions',
+    'A279609Registry.growth',
+    'A279609Registry.exception',
+    'A279609Registry.inputs',
+    'A279609Registry.values',
+    'A279609Registry.deficit',
+    'A279609Registry.first_scaled_drop',
+    'A279609Registry.scaled_failure',
+)
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 
@@ -135,4 +149,26 @@ def paper_declarations():
     require(
         len(names) == len(set(names)) == 83, "Unexpected Paper.lean declaration list"
     )
+    return names
+
+
+def declared(file):
+    names = re.findall(r"(?m)^#print axioms (\S+)$", read(LEAN / (file + ".lean")))
+    require(names and len(names) == len(set(names)), f"Unexpected audit list in {file}")
+    return names
+
+
+SUPPLEMENTS = (
+    "Indexed", "HarmonicAudit", "LogExpAudit", "FloorsAudit",
+    "TableAudit", "OEISAudit", "Scaled",
+)
+
+
+def audited_names():
+    names = paper_declarations()
+    for mod in SUPPLEMENTS:
+        names.extend(declared(mod))
+    require(declared("Solution") == list(TARGETS), "Solution target audit order changed")
+    names.extend(TARGETS)
+    require(len(names) == len(set(names)) == 147, "Expected 83 + 35 + 16 + 13 declarations")
     return names

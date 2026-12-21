@@ -8,6 +8,8 @@ Edit [main.tex](main.tex), [macros.tex](macros.tex) and the files in [sections](
 
 The 11-point `amsart` layout uses US Letter paper. The running heads, page numbers and figure count toward the minimum one-inch margin. Results and equations are numbered by section. The [theorem map](../docs/theorem-map.md) includes the preceding numbers for reference. See [NOTICE](../NOTICE.md) for manuscript and software rights.
 
+The 21 December 2026 manuscript has 16 pages. [Section 7](sections/07-intervals.tex) contains the full table for the scaled question. [Section 8](sections/08-formalization.tex) separates the historical Palomar check, the current thirteen local comparison targets and the scope of the Python programs. [Hexagon v6](https://hexagonmath.org/2612.01228v6) predates this extension.
+
 ## Build and check
 
 From the repository root, with Python 3.10 or later, pdfLaTeX and Poppler, run

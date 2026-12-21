@@ -1,4 +1,11 @@
 \section{An explicit bound for the supporting parameter}\label{exponent}
+For a supporting power \(P(x)=Cx^{1+\eps}\) the derivative is
+\((1+\eps)P(x)/x\). Robin's bound at a supporting point \(n\), with
+\(L=\log n\), controls \(P(n)/n\) by \(K\log L\). To bound the
+additional term \(K\eps\log L\) by \(3K/(2L)\), we must control
+\(\eps\) as well. We do so by deleting a single prime factor from
+\(n\).
+
 For a prime \(p\) and an integer \(a\ge1\), define
 \begin{equation}\label{rpa}
  r_{p,a}=\frac{\log(1+1/(p+\cdots+p^a))}{\log p}.
@@ -18,9 +25,12 @@ These choices form an initial segment for each prime. If
 \(2\), since the first contribution \(\log(1+1/p)-\eps\log p\) decreases
 strictly with \(p\), and every later contribution is negative.
 
-We need a numerical parameter bound valid at a specified threshold.
-The estimate below counts prime powers by exponent, as in the analysis of
-colossally abundant numbers in \cite[Lemma 3]{CNS}.
+To see which prime to delete, consider the last term at each \(p\)
+in \eqref{layers}. If \(n>2\) is a maximizer, this term must be
+nonnegative. It therefore gives
+\(\eps\le1/(p^{\nu_p(n)}\log p)\). We need one large denominator.
+We count the contributions to \(\log n\) by exponent, as in the proof
+of \cite[Lemma~3(i)]{CNS}, keeping explicit constants.
 
 \begin{lemma}\label{bigprime}
 If \(L=\log n\ge 65536\), some prime \(p\mid n\) satisfies
@@ -73,8 +83,10 @@ parameter \(\eps\) of \(n\) satisfies
 \end{corollary}
 \begin{proof}
 Choose \(p\) as in Lemma~\ref{bigprime}, and put \(a=\nu_p(n)\).
-Since \(n>2\), the last selected term at \(p\) in \eqref{layers} is
-nonnegative. Hence
-\(\eps\log p\le\log(1+1/(p+\cdots+p^a))\le1/p^a\).
-Now apply the lemma.
+By the last selected term at \(p\) in \eqref{layers},
+\[
+ \eps\log p\le\log\left(1+\frac{1}{p+\cdots+p^a}\right)
+ \le p^{-a}.
+\]
+Thus \(\eps L\log L\le L\log L/(p^a\log p)<3/2\).
 \end{proof}

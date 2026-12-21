@@ -1,5 +1,4 @@
-"""Compile the supplementary proofs for the first 22 terms and check the dated CSV."""
-
+"""Compare all 25 tabulated values with Lean and the dated 22-row OEIS snapshot."""
 import argparse
 import csv
 import os
@@ -14,20 +13,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _project import LEAN, ROOT, check_version, read, require, verify_axioms
 
 HERE = ROOT / "computations"
-SOURCES = HERE / "lean"
-MODULES = (
-    "HarmonicAudit",
-    "LogExpAudit",
-    "FloorsAudit",
-    "TableAudit",
-    "Indexed",
-    "OEISAudit",
-)
-CHECKS = ("csvInputs", "csvFloors", "displayed_bound")
+sys.path.insert(0, str(HERE))
+from scaled import positions
+
+CHECKS = ("csvInputs", "csvFloors", "displayed_bound", "lastInputs", "lastFloors")
 
 
 def comparison():
-    """Only natural number literals from the CSV may enter the temporary Lean file."""
+    """Only validated nonnegative integer literals enter the temporary Lean file."""
     with (HERE / "data/positions.csv").open(encoding="utf8", newline="") as f:
         rows = list(csv.DictReader(f))
     require([int(r["CA_rank"]) for r in rows] == list(range(1, 23)), "Unexpected ranks")
@@ -45,8 +38,22 @@ def comparison():
         digest and sha256(snapshot.encode("ascii")).hexdigest() == digest[1],
         "The table no longer matches the dated digest",
     )
+    scaled = list(positions(verbose=False))
+    require(len(scaled) == 25 and [r[0] for r in scaled] == list(range(1, 26)), "Ranks")
+    require(all(type(q) is int and q >= 0 for s in scaled for q in (s[1], s[5])), "Not a natural number")
+    require([s[1] for s in scaled[:22]] == inputs and [s[5] for s in scaled[:22]] == values,
+            "Independent computations disagree")
+    require([s[0] for s in scaled[1:] if s[6] < 0] == [25] and scaled[-1][6] == -718636135679194643,
+            "Unexpected first decrease")
+    paper = read(ROOT / "paper/sections/07-intervals.tex").split(r"\label{scaled}", 1)[1]
+    body = paper.split(r"\midrule", 1)[1].split(r"\bottomrule", 1)[0]
+    table = re.findall(r"(\d+) *& *(\d+)", body)
+    require(sorted((int(j), int(x)) for j, x in table) == [(s[0], s[5]) for s in scaled],
+            "Printed table differs from the computed floors")
+    ex_i = " ∧ ".join(f"c {j} = {s[1]}" for j, s in enumerate(scaled[22:], 22))
+    ex_v = " ∧ ".join(f"a {j} = {s[5]}" for j, s in enumerate(scaled[22:], 22))
     return f"""module
-public import OEISAudit
+public import Scaled
 @[expose] public section
 namespace IndexAudit
 noncomputable section
@@ -70,6 +77,10 @@ theorem displayed_bound (i : ℕ) (hi : i < 22) :
   have e := entries_get 0 22 i hi
   rw [Nat.zero_add] at e
   simpa only [e] using h
+
+theorem lastInputs : {ex_i} := nextThree
+
+theorem lastFloors : {ex_v} := extra_terms
 end
 end IndexAudit
 """ + "".join(f"#print axioms IndexAudit.{name}\n" for name in CHECKS)
@@ -78,85 +89,42 @@ end IndexAudit
 def run(direct=False):
     if not direct:
         subprocess.run(
-            [
-                "lake",
-                "env",
-                sys.executable,
-                "-I",
-                "-B",
-                "-X",
-                "utf8",
-                "-u",
-                Path(__file__).resolve(),
-                "--direct",
-            ],
-            cwd=LEAN,
-            check=True,
+            ["lake", "env", sys.executable, "-I", "-B", "-X", "utf8", "-u",
+             Path(__file__).resolve(), "--direct"], cwd=LEAN, check=True,
         )
         return
     print(check_version(True), flush=True)
-    modules = [*MODULES, "ComparePositions"]
     with tempfile.TemporaryDirectory(prefix="a279609-positions-") as name:
         tmp = Path(name)
         env = os.environ.copy()
-        original = [
-            str(Path(p).resolve()) for p in env["LEAN_PATH"].split(os.pathsep) if p
-        ]
+        original = [str(Path(p).resolve()) for p in env["LEAN_PATH"].split(os.pathsep) if p]
         env["LEAN_PATH"] = os.pathsep.join([str(tmp), *original])
 
         def lean(*args):
             r = subprocess.run(
-                ["lean", "-j1", *args],
-                env=env,
-                cwd=tmp,
-                capture_output=True,
-                text=True,
-                encoding="utf-8",
+                ["lean", "-j1", *args], env=env, cwd=tmp, capture_output=True,
+                text=True, encoding="utf-8",
             )
             if r.returncode:
                 raise RuntimeError(r.stdout + r.stderr)
             return r.stdout + r.stderr
 
-        audited = set()
-        for module in modules:
-            source = (
-                comparison()
-                if module == modules[-1]
-                else read(SOURCES / f"{module}.lean")
-            )
-            require(
-                not re.search(r"\b(sorry|admit|axiom|native_decide)\b", source), module
-            )
-            filename = f"{module}.lean"
-            (tmp / filename).write_text(source, encoding="utf8", newline="\n")
-            output = lean("-o", f"{module}.olean", filename)
-            names = re.findall(r"(?m)^#print axioms (\S+)$", source)
-            require(
-                names and not audited.intersection(names), "Check the declaration list"
-            )
-            rows = verify_axioms(output, names)
-            audited.update(names)
-            for decl in names:
-                print(
-                    f"{decl}\t{', '.join(sorted(rows[decl])) or '(none)'}", flush=True
-                )
-        require(len(audited) == 38, "Incomplete supplementary proof audit")
-        replay = lean("--run", str(ROOT / "scripts/GroupReplay.lean"), *modules)
-        require(
-            re.findall(r"(?m)^OK (.+)$", replay) == modules
-            and "No project overlap." in replay,
-            "Incomplete replay of the supplementary modules",
-        )
+        path = tmp / "ComparePositions.lean"
+        path.write_text(comparison(), encoding="utf8", newline="\n")
+        output = lean("-DElab.async=false", "-o", "ComparePositions.olean", path.name)
+        names = [f"IndexAudit.{q}" for q in CHECKS]
+        rows = verify_axioms(output, names)
+        for decl in names:
+            print(f"{decl}\t{', '.join(sorted(rows[decl])) or '(none)'}", flush=True)
+        replay = lean("--run", str(ROOT / "scripts/GroupReplay.lean"), "ComparePositions")
+        require(re.findall(r"(?m)^OK (.+)$", replay) == ["ComparePositions"]
+                and "No project overlap." in replay, "Incomplete replay of the data comparison")
         print(replay.strip())
-        print(
-            "38 supplementary declarations checked. The CSV agrees on all 22 inputs and floors."
-        )
+        print("All 25 ordered inputs and floors agree with the independent calculations.")
         print("The dated table is strictly smaller exactly at positions 14 through 22.")
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument(
-        "--direct", action="store_true", help="Use an already built LEAN_PATH."
-    )
+    p.add_argument("--direct", action="store_true", help="Use an already built LEAN_PATH.")
     run(p.parse_args().direct)

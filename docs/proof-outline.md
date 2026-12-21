@@ -33,3 +33,21 @@ A nondecreasing sequence is eventually nondecreasing. An eventually nondecreasin
 If RH fails, Robin's oscillation result gives arbitrarily large integers where the divisor sum exceeds a suitable bound. [Proposition 3.2](../paper/sections/03-converse.tex) shows that such excesses must also occur infinitely often among CA integers. Otherwise the concavity argument would extend an eventual upper bound from CA integers to all sufficiently large integers. Combining this with Lemma 3.1 forces $D$ to be unbounded below on the CA integers. This contradiction completes the cycle.
 
 See the [theorem map](theorem-map.md) for Lean declarations and [Section 8](../paper/sections/08-formalization.tex) for the alternative formal arguments. The equivalences leave the truth of RH open.
+
+## The two other criteria
+
+[Corollary 1.2](../paper/sections/01-introduction.tex) uses the fact that Lagarias's criterion gives $D(n)\gt 0$ under RH for every $n\gt 1$. In the other direction, nonnegativity of the integer terms already bounds $D$ below on the CA numbers. The [indexing proof](../lean/Indexed.lean) shows that the increasing enumeration reaches every maximizer. In particular, checking all pairs and checking monotonicity of the sequence give the same condition.
+
+[Corollary 3.3](../paper/sections/03-converse.tex) concerns the non-strict inequality $\sigma(k)/k\le e^\gamma\log\log k$ at every integer $k\gt5040$. It follows from Robin's bound under RH. Failure of RH gives infinitely many strict violations by (3.2). The [Lean equivalence](../lean/Scaled.lean) therefore identifies H3, the premise still needed in the catalogue reduction, without assuming it.
+
+## A separate comparison after scaling
+
+Write $a_j=F(c_j)$ starting with $c_1=2$. There are three different comparisons.
+
+| Sequence | Conclusion |
+|---|---|
+| $D(c_j)$ | It falls from input 6 to 12. Under RH this is its only non-increasing step. |
+| $a_j$ | The two floors at 6 and 12 are zero. Nondecrease everywhere is equivalent to RH. |
+| $a_j/2^j$ | Unconditionally, the first decrease is from position 24 to 25. |
+
+For the last row it suffices to compare $a_{j+1}$ with $2a_j$. The [order argument](../lean/OEISAudit.lean) and its [three-step extension](../lean/Scaled.lean) fix the inputs. Sharper bounds on the harmonic remainder, logarithm and exponential determine each floor. The first two comparisons give equality, the next 21 give strict increases after scaling, and the last falls short of doubling by 718636135679194643. See [Theorem 7.1](../paper/sections/07-intervals.tex) for the calculation.

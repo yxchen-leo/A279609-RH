@@ -1,4 +1,4 @@
-"""Read the actual axiom dependencies of all manuscript declarations and the registry theorem."""
+"""Read the actual axiom dependencies of all manuscript declarations and the comparison targets."""
 
 import argparse
 import sys
@@ -8,10 +8,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _project import (
     LEAN,
-    TARGET,
+    TARGETS,
     axiom_map,
     check_version,
-    paper_declarations,
+    audited_names,
     read,
     require,
     run_lean_text,
@@ -21,7 +21,7 @@ from _project import (
 
 def run(direct=False):
     print(check_version(direct))
-    names = [*paper_declarations(), TARGET]
+    names = audited_names()
     source = "import Solution\n" + "".join(f"#print axioms {n}\n" for n in names)
     rows = verify_axioms(run_lean_text(source, direct), names)
     baseline = axiom_map(read(LEAN / "Verification.txt"))
@@ -31,11 +31,11 @@ def run(direct=False):
     )
     for name in names:
         print(f"{name}\t{', '.join(sorted(rows[name])) or '(none)'}")
-    counts = Counter(len(rows[n]) for n in names[:-1])
+    counts = Counter(len(rows[n]) for n in names)
     print(
-        f"Paper: {len(names) - 1} declarations. Axioms per declaration: {dict(sorted(counts.items()))}"
+        f"{len(names)} declarations including {len(TARGETS)} targets. Axioms per declaration: {dict(sorted(counts.items()))}"
     )
-    print("All recorded axiom sets match, including the separate registry theorem.")
+    print("All recorded axiom sets match, including the comparison targets.")
 
 
 if __name__ == "__main__":

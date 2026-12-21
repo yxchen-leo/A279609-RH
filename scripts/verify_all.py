@@ -27,7 +27,7 @@ def main():
     mode.add_argument(
         "--lean-only",
         action="store_true",
-        help="Build, replay, inspect axioms, compare the statement and prove the 22 terms.",
+        help="Build, replay, inspect axioms, compare all 13 statements and prove the 25 terms.",
     )
     mode.add_argument(
         "--paper-only",

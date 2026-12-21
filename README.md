@@ -2,20 +2,22 @@
 
 **Chen Yanxi** · [Read the paper](output/A279609.pdf) · [Lean proof](lean/Paper.lean) · [Hexagon](https://hexagonmath.org/2612.01228) · [Palomar](https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000023&version=1) · [Releases](https://github.com/yxchen-leo/A279609-RH/releases) · [中文说明](README.zh-CN.md)
 
-[GitHub v1.0.2](https://github.com/yxchen-leo/A279609-RH/releases/tag/v1.0.2) pairs the [18 December 2026 manuscript](paper/) with its Lean 4.35.0 proof. The [13-page PDF](output/A279609.pdf) and [standalone TeX archive](output/A279609-source.zip) correspond to [Hexagon v6](https://hexagonmath.org/2612.01228v6). The two archives contain identical `main.tex` files. Hexagon adds its identifier to the first page of the PDF.
+Does the sequence in [OEIS A279609](https://oeis.org/A279609) ever decrease? It never decreases if and only if the Riemann hypothesis holds. Gene Ward Smith also asked about the sequence obtained by dividing the term at position $j$ by $2^j$. **That sequence first decreases from position 24 to 25.** The unscaled term increases across this step. The ordinary conjecture and the Riemann hypothesis remain open.
+
+[GitHub v1.1.0](https://github.com/yxchen-leo/A279609-RH/releases/tag/v1.1.0) pairs the [21 December 2026 manuscript](paper/) with its Lean 4.35.0 proofs. The [16-page PDF](output/A279609.pdf) and [standalone TeX archive](output/A279609-source.zip) include the new results. [Hexagon v6](https://hexagonmath.org/2612.01228v6) corresponds to the earlier manuscript issued with [v1.0.2](https://github.com/yxchen-leo/A279609-RH/releases/tag/v1.0.2).
 
 | Goal | Start here |
 | --- | --- |
 | Understand the argument | [Proof outline](docs/proof-outline.md) · [Numbered results and Lean proofs](docs/theorem-map.md) |
-| Inspect the formalization | [Lean project](lean/README.md) · [Machine-readable index](formalization.yaml) · [Independent statement](lean/Challenge.lean) |
+| Inspect the formalization | [Lean project](lean/README.md) · [Declaration index](docs/statement-index.yaml) · [Registry metadata](formalization.yaml) · [Independent statement](lean/Challenge.lean) |
 | Reproduce the checks | [Instructions](docs/reproducibility.md) · [Computations](computations/) · [Verification records](verification/) |
 | Cite or reuse the work | [BibTeX](citation.bib) · [Citation metadata](CITATION.cff) · [Revision history](HISTORY.md) · [Credits and AI use](docs/contributions.md) |
 
-Use [Paper.lean](lean/Paper.lean) to follow the proof of Theorem 1.1. The [Palomar specification](lean/Challenge.lean) states its three equivalences. The [first 22 terms](computations/README.md) have a separate Lean check.
+Use [Paper.lean](lean/Paper.lean) for Theorem 1.1 and [Scaled.lean](lean/Scaled.lean) for the counterexample and the two new corollaries. Each of the [thirteen comparison targets](lean/Challenge.lean) has a [proof](lean/Solution.lean).
 
-Is the floor of the Lagarias difference nondecreasing along the colossally abundant numbers? Gene Ward Smith posed this question in [OEIS A279609](https://oeis.org/A279609). The first six terms are `0, 0, 0, 2, 6, 34`. The difference drops from about 0.83 at 6 to about 0.32 at 12, while both floors are zero.
+The first six terms are `0, 0, 0, 2, 6, 34`. The real difference drops from about 0.83 at 6 to about 0.32 at 12, while both floors are zero. This happens before scaling and concerns a different pair.
 
-Position 1 corresponds to the input 2. The [OEIS table](https://oeis.org/A279609/b279609.txt) consulted on 15 December 2026 labels that term 2. Its values at positions 14–22 are smaller than the floors defined by the formula. At position 14 the input is 367,567,200 and the floor is 81,053,642, compared with 81,053,635 in the table. See the [22 calculations](computations/data/positions.csv) and the [Lean proof of the first 22 terms](computations/lean/OEISAudit.lean).
+Position 1 corresponds to the input 2. The [OEIS table](https://oeis.org/A279609/b279609.txt) rechecked on 21 December 2026 labels that term 2. Its values at positions 14–22 are smaller than the floors defined by the formula. At position 14 the input is 367,567,200 and the floor is 81,053,642, compared with 81,053,635 in the table. See the [22 calculations](computations/data/positions.csv) and the [Lean proof of the first 22 terms](lean/OEISAudit.lean).
 
 ## The result
 
@@ -41,6 +43,22 @@ theorem rh_iff_monotonicity :
     RiemannHypothesis ↔ OMA.S_oeis_a279609.Monotonicity
 ```
 
+**Corollaries 1.2 and 3.3.** Two more conditions are each equivalent to RH. One is nonnegativity of every term. The other is the non-strict Robin inequality $\sigma(k)/k\le e^\gamma\log\log k$ for **every** integer $k\gt5040$. This second condition is H3 in the [Left to Solve reduction](https://github.com/lefttosolve2/open-math-agents/pull/227278). The equivalence explains why the reduction still leaves an open problem.
+
+## The first scaled decrease
+
+Write $c_1=2,c_2=6,\ldots$ for the increasing list and $a_j=F(c_j)$. The sequence $a_j/2^j$ is nondecreasing at a step exactly when $a_{j+1}\ge 2a_j$. [Theorem 7.1](paper/sections/07-intervals.tex) proves this for $1\le j\le 23$ and finds the first failure.
+
+| Position | Input | Floor |
+|---:|---:|---:|
+| 23 | 9200527969062830400 | 1712740195139495761 |
+| 24 | 395622702669701707200 | 70751447496390094448 |
+| 25 | 791245405339403414400 | 140784258857100994253 |
+
+We have $a_{25}\gt a_{24}$ and $2a_{24}-a_{25}=718636135679194643$. The [Lean argument](lean/Scaled.lean) proves the positions, exact values and minimality. [Independent integer arithmetic](computations/scaled.py) reproduces the 25 floors. Lean index 23 is position 24. Starting the denominator at a different power of two preserves all comparisons. With the b-file’s numbering this pair would carry labels 25 and 26, beyond the 22 rows in the dated file.
+
+## Proof guide
+
 | Proof component | Where to look |
 | --- | --- |
 | Full proof in manuscript order and statement checks | [`A279609Paper.main`](lean/Paper.lean) |
@@ -55,7 +73,8 @@ theorem rh_iff_monotonicity :
 | Monotonicity implies RH | [`rh_of_monotonicity`](lean/Reverse.lean), [transfer from CA numbers](lean/ReverseCore.lean), [shifted logarithm](lean/ReverseBound.lean), [endpoint bounds](lean/ReverseEndpoints.lean) |
 | RH implies monotonicity | [Analytic and finite ranges](lean/ForwardCore.lean), [extended certificate](lean/Extended.lean) |
 | Proposition 3.2, negative excursions if RH fails | [`A279609Converse.proposition5`](lean/Oscillation.lean) |
-| Equation (5.3), strict growth under Robin's bound | [`A279609Growth.equation12`](lean/Growth.lean) |
+| Proposition 5.2 and (5.3), growth from two endpoint bounds | [`growth_of_endpoints`](lean/Growth.lean) |
+| Corollaries 1.2 and 3.3 and Theorem 7.1 | [Indexing](lean/Indexed.lean), [earlier values](lean/OEISAudit.lean), [scaled comparison and criteria](lean/Scaled.lean) |
 | Original definitions, finite prefix, support and derivative estimates | [`A279609.lean`](lean/A279609.lean) |
 
 ## The finite lemma
@@ -90,7 +109,7 @@ From the repository root, use Python 3.10 or later with the standard library.
 python -I scripts/verify_all.py --quick
 ```
 
-This checks file digests, compares the program in Appendix A with [verify.py](verification/verify.py), and checks all 6,663 prime multipliers against the Lean data. It also regenerates [Extended.lean](lean/Extended.lean) in a temporary directory. The extension adds 857 transitions, making 7,520 in total from 2, to reach the analytic threshold $\log n \ge 74500$. The quick check reads the saved Lean logs without invoking Lean. Use `--lean-only` to rebuild and replay the proofs.
+This checks file digests, the 25 printed floors and the dated 22-row comparison, compares the program in Appendix A with [verify.py](verification/verify.py), and checks all 6,663 prime multipliers against the Lean data. It also regenerates [Extended.lean](lean/Extended.lean) in a temporary directory. The extension adds 857 transitions, making 7,520 in total from 2, to reach the analytic threshold $\log n \ge 74500$. The quick check reads the saved Lean logs without invoking Lean. Use `--lean-only` to rebuild and replay the proofs.
 
 For a full build, install Elan and a TeX distribution. Add Poppler for margin checks. From the repository root run
 
@@ -106,16 +125,16 @@ The main project contains the analytic sources adapted from Robin1984 and PrimeN
 
 [Palomar v1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000023&version=1) records one declaration, `A279609Registry.criteria`, at [commit `0d578ed`](https://github.com/yxchen-leo/A279609-RH/tree/0d578ed0f8abbd0e4b092d33cd9597bcd878ac56/lean). It combines all three equivalences of Theorem 1.1 (formerly Theorem 1). The Lean proof sources, comparison target and locked dependencies match those in GitHub v1.0.2. The supplementary checks of the first 22 values are separate.
 
-The [Palomar specification](lean/Challenge.lean) states the three equivalences using Mathlib alone. Its single placeholder belongs to the independent statement. The [proof](lean/Solution.lean) imports the manuscript development and identifies the two formulas for the integer term. See the [porting notes](lean/PORTING.md) for the scope of the comparison and the origins of the analytic libraries.
+For v1.1.0, [Challenge.lean](lean/Challenge.lean) uses Mathlib alone to specify 13 targets. It contains one deliberate placeholder per statement. The [proof](lean/Solution.lean) imports the manuscript and numerical proofs without importing the specification. The comparison of the scaled sequence goes beyond the original catalogue problem. These additions fall outside the scope of Palomar v1. See the [porting notes](lean/PORTING.md).
 
-Run `python -I scripts/verify_all.py --lean-only` from the repository root with [Elan](https://github.com/leanprover/elan). This builds the two targets, replays all 190 local modules in the proof, audits 83 paper declarations plus the registry theorem, and checks the statement locally. A separate computation verifies the first 22 ordered inputs and their floors in Lean. See the [Lean instructions](lean/README.md) for manual commands. The independent Python checks cover the computations and file hashes. The Python runtime, heap implementation and SHA-256 are outside the formal proof.
+Run `python -I scripts/verify_all.py --lean-only` with [Elan](https://github.com/leanprover/elan) from the repository root. It builds the two Lake targets, replays the 197 modules needed by the proof, checks the axiom dependencies of 147 declarations and compares all thirteen statements against fresh copies. A temporary Lean module checks the [computed data](computations/README.md). See the [Lean instructions](lean/README.md). The Python runtime, heap implementation and SHA-256 are outside the formal proof.
 
 ## Manuscript and citation
 
 [main.tex](paper/main.tex) includes the sections, vector diagram and bibliography. See [paper/README.md](paper/README.md) for clean builds and source packaging.
 
-> Chen Yanxi. *The Riemann hypothesis and the Lagarias difference on colossally abundant numbers*. Preprint, revised 18 December 2026. [Hexagon 2612.01228v6](https://hexagonmath.org/2612.01228v6).
+> Chen Yanxi. *The Riemann hypothesis and the Lagarias difference on colossally abundant numbers*. Preprint, revised 21 December 2026. [Earlier Hexagon version 2612.01228v6](https://hexagonmath.org/2612.01228v6).
 
 Copyright 2026 Chen Yanxi. All rights reserved for this edition of the manuscript, including its TeX sources and PDF. Earlier [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) grants remain in force. The Lean development, computation programs, verification and build scripts and workflows use [Apache-2.0](LICENSE). See [NOTICE](NOTICE.md) for scope and third-party credits.
 
-OpenAI Codex helped develop the arguments, generate and test the code, and write most of the manuscript. Chen Yanxi has checked and understood part of the manuscript. [Section 8](paper/sections/08-formalization.tex) describes the scope of human and automated checks.
+OpenAI Codex (including `gpt-6.3-astra` for this revision) helped develop the arguments, generate and test the code, and write most of the manuscript. Chen Yanxi has checked and understood part of the manuscript. [Section 8](paper/sections/08-formalization.tex) describes the scope of human and automated checks.

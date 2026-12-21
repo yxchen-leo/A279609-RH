@@ -1,27 +1,30 @@
 # From the paper to Lean
 
-The [paper](../output/A279609.pdf) has ten numbered results and seventeen numbered equations. Each link below points to one representative declaration. Some statements share the same argument. The [complete index](../formalization.yaml) locates all 83 declarations printed by [Paper.lean](../lean/Paper.lean) in their checking order.
+The [paper](../output/A279609.pdf) contains 13 numbered results and 17 numbered equations. The [index](statement-index.yaml) gives the file and line for each of 147 audited declarations. A row below points to the declaration closest to the printed statement. The proof may use additional lemmas.
 
-This edition numbers results and equations within each section. The second column uses the earlier numbering in [Hexagon v5](https://hexagonmath.org/2612.01228v5). Lean identifiers, source comments and the archived Palomar statement keep their original numbering. For example, `A279609Growth.equation12` proves (5.3).
+This edition counts the first colossally abundant integer, 2, as position 1. Lean starts at index 0. In particular, `a 23` is the 24th term. The second column below gives the numbering through [Hexagon v5](https://hexagonmath.org/2612.01228v5). A dash marks a new result. Existing Lean identifiers retain the earlier numbering.
 
 ## Numbered results
 
 | This edition | Through v5 | Content | Lean |
 |---|---|---|---|
 | [Theorem 1.1](../paper/sections/01-introduction.tex) | Theorem 1 | The three equivalences | [`A279609Paper.main`](../lean/Paper.lean#L95) |
+| [Corollary 1.2](../paper/sections/01-introduction.tex) | — | Nonnegativity on the colossally abundant numbers | [`A279609Registry.nonnegative`](../lean/Solution.lean#L83) |
 | [Lemma 2.1](../paper/sections/02-support.tex) | Lemma 2 | A common supporting line | [`A279609PaperReview.lemma2`](../lean/PaperLemmas.lean#L20) |
 | [Lemma 2.2](../paper/sections/02-support.tex) | Lemma 3 | Transfer from the endpoints | [`A279609PaperReview.lemma3`](../lean/PaperLemmas.lean#L40) |
 | [Lemma 3.1](../paper/sections/03-converse.tex) | Lemma 4 | Upper bound for the harmonic expression | [`A279609PaperReview.lemma4`](../lean/PaperLemmas.lean#L71) |
 | [Proposition 3.2](../paper/sections/03-converse.tex) | Proposition 5 | Negative excursions if RH fails | [`A279609Converse.proposition5`](../lean/Oscillation.lean#L107) |
+| [Corollary 3.3](../paper/sections/03-converse.tex) | — | The non-strict Robin condition H3 is equivalent to RH | [`A279609Registry.robin_criterion`](../lean/Solution.lean#L87) |
 | [Lemma 4.1](../paper/sections/04-exponent.tex) | Lemma 6 | A large prime power dividing the endpoint | [`CA279609.large_prime_power`](../lean/A279609.lean#L432) |
 | [Corollary 4.2](../paper/sections/04-exponent.tex) | Corollary 7 | Bound for a supporting parameter | [`A279609PaperReview.corollary7`](../lean/PaperLemmas.lean#L124) |
 | [Lemma 5.1](../paper/sections/05-derivatives.tex) | Lemma 8 | A strict derivative bound | [`A279609PaperReview.lemma8`](../lean/PaperLemmas.lean#L137) |
-| [Proposition 5.2](../paper/sections/05-derivatives.tex) | Proposition 9 | Growth on a high consecutive pair | [`A279609Growth.equation12`](../lean/Growth.lean#L91) |
+| [Proposition 5.2](../paper/sections/05-derivatives.tex) | Proposition 9 | Growth on a high consecutive pair | [`A279609Registry.growth`](../lean/Solution.lean#L101) |
 | [Lemma 6.1](../paper/sections/06-finite.tex) | Lemma 10 | Finite enumeration and the unique decrease | [`A279609Finite.lemma10`](../lean/Finite.lean#L85) |
+| [Theorem 7.1](../paper/sections/07-intervals.tex) | — | First scaled decrease, at positions 24 and 25 | [`A279609Registry.first_scaled_drop`](../lean/Solution.lean#L151) |
 
-Theorem 1.1 has a second assembly in [`A279609Equivalence.main`](../lean/Equivalence.lean#L48). The independent [Palomar statement](../lean/Challenge.lean) and the [registry proof](../lean/Solution.lean) compare the entire conjunction. The other results are checked in the development.
+Theorem 1.1 has a second assembly in [`A279609Equivalence.main`](../lean/Equivalence.lean#L48). The [independent specification](../lean/Challenge.lean) and the [proof](../lean/Solution.lean) compare thirteen targets. The [original Palomar entry](https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000023&version=1) compares the conjunction in Theorem 1.1 at its original commit.
 
-For Lemma 2.2, [`A279609PaperReview.lemma3_integer`](../lean/PaperLemmas.lean#L56) gives the integer version. The converse uses [`A279609Analytic.transfer_oscillation`](../lean/Analytic.lean#L138) and [`A279609Paper.unbounded_of_excursions`](../lean/Paper.lean#L60). For Proposition 5.2, the [endpoint lemma](../lean/Growth.lean) requires the two endpoint bounds. The public theorem for (5.3) takes a uniform Robin hypothesis and applies it at those endpoints. See [`A279609Finite.unique_drop`](../lean/Finite.lean#L110) for the statement about the only drop in the real difference under RH.
+For Lemma 2.2, [`A279609PaperReview.lemma3_integer`](../lean/PaperLemmas.lean#L56) gives the integer version. The converse uses [`A279609Analytic.transfer_oscillation`](../lean/Analytic.lean#L138) and [`A279609Paper.unbounded_of_excursions`](../lean/Paper.lean#L60). Proposition 5.2 assumes Robin’s inequality at the two endpoints. The earlier [`A279609Growth.equation12`](../lean/Growth.lean#L91) specializes the uniform bound to obtain these hypotheses. See [`A279609Registry.exception`](../lean/Solution.lean#L110) for the exceptional step under RH.
 
 ## Equations
 
@@ -38,17 +41,38 @@ For Lemma 2.2, [`A279609PaperReview.lemma3_integer`](../lean/PaperLemmas.lean#L5
 | [(4.3)](../paper/sections/04-exponent.tex) | (9) | Exponent estimate | [`A279609PaperReview.corollary7`](../lean/PaperLemmas.lean#L124) |
 | [(5.1)](../paper/sections/05-derivatives.tex) | (10) | Derivative of the harmonic interpolation | [`A279609Details.hprime`](../lean/Details.lean#L62) |
 | [(5.2)](../paper/sections/05-derivatives.tex) | (11) | Strict lower bound for the derivative | [`A279609PaperReview.lemma8`](../lean/PaperLemmas.lean#L137) |
-| [(5.3)](../paper/sections/05-derivatives.tex) | (12) | Growth estimate | [`A279609Growth.equation12`](../lean/Growth.lean#L91) |
+| [(5.3)](../paper/sections/05-derivatives.tex) | (12) | Growth estimate | [`A279609Registry.growth`](../lean/Solution.lean#L101) |
 | [(6.1)](../paper/sections/06-finite.tex) | (13) | Terminal logarithms | [`A279609Numbers.endpoint_log`](../lean/Numbers.lean#L56) |
 | [(6.2)](../paper/sections/06-finite.tex) | (14) | Next growth rate | [`A279609Certificate.rate_formula`](../lean/A279609.lean#L869) |
 | [(6.3)](../paper/sections/06-finite.tex) | (15) | Separation test | [`A279609Path.interval_test`](../lean/SupportPath.lean#L34) |
 | [(7.1)](../paper/sections/07-intervals.tex) | (16) | Logarithmic series remainder | [`A279609Intervals.equation16`](../lean/Intervals.lean#L43) |
 | [(7.2)](../paper/sections/07-intervals.tex) | (17) | Normalized difference | [`A279609Certificate.normalized_formula`](../lean/A279609.lean#L1279) |
 
-## Numerical checks and their scope
 
-Figure 1 uses [`A279609Layers.figure_slope`](../lean/Layers.lean#L207) for the slope. The [figure script](../computations/figure.py) regenerates the drawing. The finite proof uses [`A279609Table.initial`](../lean/NumericalTable.lean#L120), [`A279609Table.terminal`](../lean/NumericalTable.lean#L134) and [`A279609Table.all_rows`](../lean/NumericalTable.lean#L172). The [appendix program](../verification/verify.py) is checked independently against the multipliers. The [first-page data note](../computations/data/positions.csv) compares the first 22 positions to the December 2026 OEIS table. The proof treats the external data as a dated observation.
+## What the comparison checks
 
-## Section 1 and the first 22 values
+The declarations below have separate specifications and proofs. The dates and versions of external records belong to those records. The comparison does not verify a website, certify the Python implementation or resolve RH.
 
-The supplementary [indexing argument](../computations/lean/Indexed.lean) starts at index 0, the first position in the paper. [OEISAudit.lean](../computations/lean/OEISAudit.lean) proves `IndexAudit.actualInputs`, `IndexAudit.rank14`, `IndexAudit.termAt14` and `IndexAudit.first22`. Its proof uses [rational enclosures](../computations/lean/TableAudit.lean). The [comparison script](../scripts/check_positions.py) asks Lean to check those formulas against the CSV and the values reconstructed from its last column. The [supplementary log](../verification/positions.log) is separate from the 83 declarations selected by `Paper.lean`.
+| Declaration | Mathematical content |
+|---|---|
+| [`A279609Registry.criteria`](../lean/Solution.lean#L62) | Theorem 1.1, all three equivalences as one conjunction. |
+| [`A279609Registry.all_pairs`](../lean/Solution.lean#L72) | Section 1, the all-pairs statement and the sequence indexed in increasing order. |
+| [`A279609Registry.shifted`](../lean/Solution.lean#L79) | Section 1, the criterion after deleting an arbitrary finite prefix. |
+| [`A279609Registry.nonnegative`](../lean/Solution.lean#L83) | Corollary 1.2, nonnegativity at every colossally abundant argument. |
+| [`A279609Registry.robin_criterion`](../lean/Solution.lean#L87) | Corollary 3.3, equivalence of the non-strict Robin bound (H3) and RH. |
+| [`A279609Registry.excursions`](../lean/Solution.lean#L94) | Proposition 3.2, negative excursions on colossally abundant integers if RH fails. |
+| [`A279609Registry.growth`](../lean/Solution.lean#L101) | Proposition 5.2 and (5.3), quantitative growth from bounds at just two endpoints. |
+| [`A279609Registry.exception`](../lean/Solution.lean#L110) | Sections 1 and 6, the unique failure of strict growth of the real gap under RH. |
+| [`A279609Registry.inputs`](../lean/Solution.lean#L132) | Theorem 7.1, the inputs at positions 23, 24 and 25. |
+| [`A279609Registry.values`](../lean/Solution.lean#L139) | Theorem 7.1, the exact integer parts at those three positions. |
+| [`A279609Registry.deficit`](../lean/Solution.lean#L146) | Theorem 7.1, the unscaled increase and the exact shortfall from doubling. |
+| [`A279609Registry.first_scaled_drop`](../lean/Solution.lean#L151) | Theorem 7.1, minimality of the first scaled decrease with an arbitrary exponent offset. |
+| [`A279609Registry.scaled_failure`](../lean/Solution.lean#L161) | Theorem 7.1, failure of monotonicity of the scaled sequence for every allowed starting index. |
+
+## Calculations and indexing
+
+Figure 1 uses [`A279609Layers.figure_slope`](../lean/Layers.lean#L207) for its slope. The [figure script](../computations/figure.py) checks the data in the drawing. The finite argument uses [`A279609Table.initial`](../lean/NumericalTable.lean#L120), [`A279609Table.terminal`](../lean/NumericalTable.lean#L134) and [`A279609Table.all_rows`](../lean/NumericalTable.lean#L172). A separate [program](../verification/verify.py) reconstructs the list of multipliers in Appendix A.
+
+[Indexed.lean](../lean/Indexed.lean) relates positions to the increasing enumeration of all maximizers, including ties. [OEISAudit.lean](../lean/OEISAudit.lean) proves the 22 inputs and their exact floors. The [dated comparison](../computations/data/positions.csv) concerns the values displayed in the OEIS table. It records a discrepancy at positions 14 through 22.
+
+[Scaled.lean](../lean/Scaled.lean) gives the next three arguments and their exact floors. The proof of [`IndexAudit.doubles_before`](../lean/Scaled.lean#L94) checks all 23 earlier comparisons, including two equalities. The [data check](../scripts/check_positions.py) compares the paper’s 25 integers with an [independent calculation](../computations/scaled.py) and the Lean proofs. The [five generated checks](../verification/positions.log) supplement the 147 audited declarations.

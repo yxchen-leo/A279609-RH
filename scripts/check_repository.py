@@ -17,17 +17,17 @@ from _project import (
     PDF,
     RESULTS,
     ROOT,
-    TARGET,
+    TARGETS,
+    audited_names,
     axiom_map,
     check_list,
     digest,
-    paper_declarations,
     proof_graph,
     read,
     require,
 )
 from check_comparator import independent_target
-from check_positions import CHECKS, MODULES, SOURCES, comparison
+from check_positions import CHECKS, comparison
 from package_arxiv import expand
 from package_arxiv import run as check_package
 
@@ -64,7 +64,7 @@ def release_files():
         (".github/workflows", "*.yml"),
         ("computations", "*.py"),
         ("computations/data", "*.csv"),
-        ("computations/lean", "*.lean"),
+        ("docs", "*.yaml"),
         ("docs", "*.md"),
         ("scripts", "*.py"),
         ("scripts", "*.lean"),
@@ -91,7 +91,7 @@ def check_navigation(files):
         formula = r"\$\$.*?\$\$|\$[^\n$]+\$"
         math = re.findall(formula, prose, flags=re.S)
         require(
-            all(not re.search("[<>]", item) for item in math),
+            all(not re.search(r"[<>]|\\operatorname\b", item) for item in math),
             rf"Use \lt and \gt in GitHub math in {file.name}",
         )
         rest = re.sub(formula, "", prose, flags=re.S)
@@ -121,8 +121,8 @@ def check_navigation(files):
 
 
 def check_map():
-    text = read(ROOT / "formalization.yaml")
-    names = paper_declarations()
+    text = read(ROOT / "docs/statement-index.yaml")
+    names = audited_names()
     rows = re.findall(
         r"(?m)^  - name: (\S+)\n    file: (lean/[\w./]+\.lean)\n    line: (\d+)$", text
     )
@@ -153,10 +153,13 @@ def check_map():
         else:
             result += 1
             expected_results.append((kind.title(), f"{section}.{result}"))
-    require([t[:2] for t in thms] == expected_results, "Check result numbers and types")
+    require(len(thms) == 13 and [t[:2] for t in thms] == expected_results, "Check result numbers and types")
     require([t[0] for t in eqs] == expected_equations, "Check equation numbers")
     require(all(t[-1] in names for t in thms + eqs), "Unknown declaration in the map")
-    require(f"target: {TARGET}\n" in text, "Unexpected top-level target")
+    targets = re.findall(r"(?m)^  - (A279609Registry\.\w+)$", text)
+    require(targets == list(TARGETS), "Unexpected top-level targets")
+    metadata = read(ROOT / "formalization.yaml")
+    require(all(name in metadata for name in TARGETS), "Missing registry target")
     links = {k: f"../{f}#L{n}" for k, f, n in rows}
     markdown = read(ROOT / "docs/theorem-map.md")
     for entry in thms + eqs:
@@ -166,7 +169,7 @@ def check_map():
             (s for s in markdown.splitlines() if s.startswith(f"| [{key}](")), ""
         )
         require(f"({links[name]})" in line, f"Outdated theorem map link for {key}")
-    print("Theorem map: 10 numbered results, 17 equations and 83 checked declarations.")
+    print("Theorem map: 13 numbered results, 17 equations and 147 checked declarations.")
 
 
 def check_records():
@@ -178,7 +181,7 @@ def check_records():
             name, seq = line.split("\t")
             reports[name] = set() if seq == "(none)" else set(seq.split(", "))
     require(
-        set(reports) == set(paper_declarations()) | {TARGET}, "Incomplete axiom log"
+        set(reports) == set(audited_names()), "Incomplete axiom log"
     )
     require(
         all(
@@ -196,7 +199,8 @@ def check_records():
         "No project overlap." in log, "Replay did not exclude the project from its base"
     )
     require(
-        f"Lean accepted {TARGET}" in read(RESULTS / "comparator.log"),
+        re.findall(r"(?m)^Lean accepted (\S+) with", read(RESULTS / "comparator.log"))
+        == list(TARGETS),
         "Missing statement comparison",
     )
     require(
@@ -212,20 +216,14 @@ def check_records():
     comparison()
     records = read(RESULTS / "positions.log")
     require(
-        re.findall(r"(?m)^OK (.+)$", records) == [*MODULES, "ComparePositions"]
+        re.findall(r"(?m)^OK (.+)$", records) == ["ComparePositions"]
         and "No project overlap." in records,
-        "Missing replay of the first 22 terms",
+        "Missing replay of the first 25 terms",
     )
-    names = [
-        decl
-        for mod in MODULES
-        for decl in re.findall(
-            r"(?m)^#print axioms (\S+)$", read(SOURCES / f"{mod}.lean")
-        )
-    ] + [f"IndexAudit.{k}" for k in CHECKS]
+    names = [f"IndexAudit.{k}" for k in CHECKS]
     reported = [line.split("\t") for line in records.splitlines() if "\t" in line]
     require(
-        len(names) == 38 and [n for n, _ in reported] == names, "Incomplete table audit"
+        len(names) == 5 and [n for n, _ in reported] == names, "Incomplete table audit"
     )
     require(
         all(
@@ -235,7 +233,7 @@ def check_records():
         "Unexpected axiom in the supplementary checks",
     )
     print(
-        "Table proof: 22 terms, 38 supplementary declarations and seven replayed modules."
+        "Table proof: 25 values, five data checks and a separate replay."
     )
 
 
@@ -248,7 +246,7 @@ def check_manuscript():
     tex = expand()
     results = re.findall(r"\\begin\{(theorem|lemma|proposition|corollary)\}", tex)
     require(
-        len(results) == 10 and tex.count(r"\begin{proof}") == 10,
+        len(results) == 13 and tex.count(r"\begin{proof}") == 13,
         "Unexpected theorem or proof count",
     )
     require(tex.count(r"\begin{equation}") == 17, "Unexpected equation count")
@@ -282,9 +280,9 @@ def inventory(files):
         "toolchain": read(LEAN / "lean-toolchain").strip(),
         "mathlib": next(p["rev"] for p in packages if p["name"] == "mathlib"),
         "replay_modules": len(proof_graph()),
-        "paper_declarations": len(paper_declarations()),
-        "position_checks": 38,
-        "compared_theorem": TARGET,
+        "audited_declarations": len(audited_names()),
+        "position_checks": len(CHECKS),
+        "compared_theorems": list(TARGETS),
         "files": {p.relative_to(ROOT).as_posix(): digest(p) for p in files},
     }
 

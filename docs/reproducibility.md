@@ -4,13 +4,17 @@ To reproduce [v1.1.1](https://github.com/yxchen-leo/A279609-RH/tree/v1.1.1), che
 
 ## Quick check
 
-With Python 3.10 or newer and the standard library, run
+Use Python 3.10 or newer with the standard library. In a checkout, the source scan also uses Git. Run
 
 ```sh
 python -I scripts/verify_all.py --quick
 ```
 
 This checks the release hashes, local documentation links, manuscript references, theorem index, recorded checks and expanded source archive. It also reruns the [integer and rational calculations](../computations/). It reads the stored Lean logs without invoking Lean.
+
+The source checks added after v1.1.1 cover tracked Lean files across the repository, including standalone drivers in `scripts/`. In a source archive the checker walks the directory tree. It skips `.git` and `.lake`. Files named `lakefile.lean` are exempt from the module header check but still have a line limit.
+
+Run `python -I scripts/check_sources.py` to check headers and size limits, or `python -I scripts/test_sources.py` for the regression cases. Full Lean verification also asks the pinned compiler to parse the headers with `--deps-json` and runs the queue driver. These checks run locally.
 
 ## Full check
 

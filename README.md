@@ -108,13 +108,15 @@ Here $\gamma$ is Euler's constant. The [axiom audit](lean/Verification.txt) repo
 
 ## Reproduce the results
 
-From the repository root, use Python 3.10 or later with the standard library.
+From the repository root, use Python 3.10 or later with the standard library. The checker uses Git to list tracked Lean files in a checkout. An unpacked source archive needs no Git installation.
 
 ```sh
 python -I scripts/verify_all.py --quick
 ```
 
-This checks file digests, the 25 printed floors and the dated 22-row comparison, compares the program in Appendix A with [verify.py](verification/verify.py), and checks all 6,663 prime multipliers against the Lean data. It also regenerates [Extended.lean](lean/Extended.lean) in a temporary directory. The extension adds 857 transitions, making 7,520 in total from 2, to reach the analytic threshold $\log n \ge 74500$. The quick check reads the saved Lean logs without invoking Lean. The [heap-free check](computations/order.py) reconstructs the order by direct sorting at scale $2^{192}$ and scans every rival. Use `--lean-only` to rebuild and replay the proofs.
+In revisions after v1.1.1, this command also checks module headers and line counts across the repository, including standalone Lean drivers under `scripts/`. The full Lean check also parses the headers with the pinned compiler. Run `python -I scripts/test_sources.py` for the regression tests.
+
+The quick check verifies file digests, the 25 printed floors and the dated 22-row comparison, compares the program in Appendix A with [verify.py](verification/verify.py), and checks all 6,663 prime multipliers against the Lean data. It also regenerates [Extended.lean](lean/Extended.lean) in a temporary directory. The extension adds 857 transitions, making 7,520 in total from 2, to reach the analytic threshold $\log n \ge 74500$. The quick check reads the saved Lean logs without invoking Lean. The [heap-free check](computations/order.py) reconstructs the order by direct sorting at scale $2^{192}$ and scans every rival. Use `--lean-only` to rebuild and replay the proofs.
 
 For a full build, install Elan and a TeX distribution. Add Poppler for margin checks. From the repository root run
 

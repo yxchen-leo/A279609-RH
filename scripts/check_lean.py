@@ -7,12 +7,14 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _project import LEAN, check_list, check_version, lean_command, proof_graph, require
+from check_sources import run as check_sources
 
 
 def run(direct=False):
     check_list(LEAN)
     modules = list(proof_graph())
     print(check_version(direct), flush=True)
+    check_sources(lean=lean_command(direct))
     if not direct:
         subprocess.run(
             ["lake", "build", "+Challenge:olean", "+Solution:olean"],

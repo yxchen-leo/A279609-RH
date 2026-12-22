@@ -101,13 +101,15 @@ $$
 
 ## 如何核验
 
-在仓库根目录运行以下命令。快速核验只需要 Python 3.10 或更高版本的标准库。
+在仓库根目录运行以下命令。快速核验使用 Python 3.10 或更高版本的标准库。在 Git 工作区内，脚本通过 Git 列出受版本控制的 Lean 文件。下载源码压缩包后解压运行则无需 Git。
 
 ```sh
 python -I scripts/verify_all.py --quick
 ```
 
-快速核验只读取已保存的 Lean 记录，不调用 Lean 编译器。它会比对文件哈希、论文与 Lean 对照表及已保存的核验记录，并重新计算 6,663 步整数比较、前 25 项的取整值、22 行历史数表和图 1。[另一种复算](computations/order.py) 以 $2^{192}$ 为尺度，直接排序所有合格的素数幂层，再逐步扫描其余候选项，无需调用堆。脚本还会在临时目录中重新生成后续 857 步的证明数据，使有限计算与另一条证明所用的解析估计衔接。
+v1.1.1 之后的版本还会检查全仓库 Lean 文件的模块头和行数，包括 `scripts/` 中的独立脚本。新增脚本时，可用 `python -I scripts/test_sources.py` 运行回归测试。
+
+快速核验会读取已保存的 Lean 记录，无需调用 Lean 编译器。它会比对文件哈希、论文与 Lean 对照表及已保存的核验记录，并重新计算 6,663 步整数比较、前 25 项的取整值、22 行历史数表和图 1。[另一种复算](computations/order.py) 以 $2^{192}$ 为尺度，直接排序所有合格的素数幂层，再逐步扫描其余候选项，无需调用堆。脚本还会在临时目录中重新生成后续 857 步的证明数据，使有限计算与另一条证明所用的解析估计衔接。
 
 完整核验需要 [Elan](https://github.com/leanprover/elan) 和 pdfLaTeX 或 Tectonic。下列命令还会使用 Poppler 测量页边距。若未安装 Poppler，可以去掉 `--measure`。
 
@@ -115,7 +117,7 @@ python -I scripts/verify_all.py --quick
 python -I scripts/verify_all.py --measure
 ```
 
-如只核查 Lean，可运行 `python -I scripts/verify_all.py --lean-only`。该命令先用 Lake 构建工程，再用 Lean 内核重放证明所需的 205 个本地模块，检查 176 条声明的公理依赖，逐项核对 13 条题面，用临时模块的 7 条证明对照 25 项数据，再运行 Lean 和 Python 两个队列并逐项比对。具体步骤见 [Lean 工程说明](lean/README.md) 和[完整复现指南](docs/reproducibility.md)。
+如只核查 Lean，可运行 `python -I scripts/verify_all.py --lean-only`。该命令先让 Lean 解析文件头，然后用 Lake 构建工程，再用 Lean 内核重放证明所需的 205 个本地模块，检查 176 条声明的公理依赖，逐项核对 13 条题面，用临时模块的 7 条证明对照 25 项数据，再运行 Lean 和 Python 两个队列并逐项比对。具体步骤见 [Lean 工程说明](lean/README.md) 和[完整复现指南](docs/reproducibility.md)。
 
 如果 Windows 在核对数据时提示无法写入 `ComparePositions.olean`，可按[临时目录说明](docs/reproducibility.md)指定可写目录。主工程已经构建完成时，可以单独重跑 `python -I scripts/check_positions.py`。
 

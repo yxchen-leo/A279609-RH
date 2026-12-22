@@ -55,6 +55,14 @@ roots = [
   "TableAudit",
   "OEISAudit",
   "Scaled",
+  "FigureSupport",
+  "HistoricalRows",
+  "QueueHeap",
+  "QueueRun",
+  "QueueInvariant",
+  "QueueRates",
+  "QueueOrder",
+  "QueueCorrect",
 ]
 weakLeanArgs = ["-j1", "-D", "Elab.async=false"]
 

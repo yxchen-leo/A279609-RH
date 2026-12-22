@@ -16,6 +16,7 @@ __pycache__/
 !verification/computations.log
 !verification/pdf.log
 !verification/positions.log
+!verification/queue.log
 *.fls
 *.fdb_latexmk
 *.toc

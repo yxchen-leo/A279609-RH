@@ -3,10 +3,10 @@ Chen Yanxi, December 2026
 
 Scope
 The original labels (1 to 10) in this manual refer to Hexagon v5.
-See ../docs/theorem-map.md for the current 13 numbered results and
+See ../docs/theorem-map.md for the current 14 numbered results and
 17 equations. In particular, the former Theorem 1 is Theorem 1.1.
-The current paper and proofs are archived with GitHub release v1.1.0.
-https://github.com/yxchen-leo/A279609-RH/tree/v1.1.0/paper
+The current paper and proofs are archived with GitHub release v1.1.1.
+https://github.com/yxchen-leo/A279609-RH/tree/v1.1.1/paper
 A279609Paper.main in Paper.lean follows the order of the manuscript. The
 file prints the types and axiom dependencies of 83 declarations, including
 the earlier results, the numbered formulas and supporting estimates.
@@ -20,6 +20,17 @@ and A279609Growth.equation12 in Growth.lean. The first assumes failure of
 RH. The second assumes the weak Robin inequality (4), named H3 in Lean.
 A279609Robin.equation4 proves this implication under RH for all n > 5040.
 The equivalences leave the truth of RH open.
+
+Additions in v1.1.1
+QueueRun.lean implements the priority queue of Proposition 6.2.
+A279609Queue.enumerate_sound holds for every successful run from 1.
+A279609Queue.execution gives the exact outcome for every fuel limit.
+A279609Queue.correctness includes every heap update, the divisor sum
+at each prefix, all 6664 ranks, the minimum gap and the final cutoff.
+See ../docs/priority-queue.md for the proof and comparison with Python.
+HistoricalRows.lean proves all signed differences for 22 explicit values.
+FigureSupport.lean identifies both contacts for all integers at least 2.
+The 176 declaration reports cover these proofs and the thirteen targets.
 
 Additions in v1.1.0
 Indexed.lean identifies the sequence with its all-pairs statement.
@@ -57,10 +68,10 @@ an independent implementation of the kernel. The dependency audit of each
 final theorem includes its transitive dependencies. See Verification.txt
 for the Lean 4.35.0 build and axiom reports and SHA256SUMS for file digests. Replay can also
 be run in batches with the corresponding subsets of module names.
-For the full 197-module replay, run python -I scripts/verify_all.py
+For the full 205-module replay, run python -I scripts/verify_all.py
 --lean-only as a single command from the repository root.
-NumericalTable.lean checks the full table using kernel reduction and may
-take several minutes. Run one compiler at a time on memory-limited systems.
+NumericalTable.lean and QueueOrder.lean use kernel reduction and may
+take several minutes each. Run one compiler at a time on memory-limited systems.
 
 Manuscript guide
   1    A279609Paper.main and A279609Equivalence.main
@@ -142,7 +153,7 @@ arbitrary constant and an eventual upper bound. The original is licensed
 under Apache 2.0. Replay.lean adapts Lean 4.33.1's LeanChecker.lean by
 Kim Morrison and Sebastian Ullrich, under Apache 2.0. The Apache license
 is included. Consult the paper for the mathematical sources and AI
-disclosure. Chen Yanxi reserves all rights to the 21 December manuscript. Earlier
+disclosure. Chen Yanxi reserves all rights to the 22 December manuscript. Earlier
 CC BY 4.0 grants remain in force for the material from those editions.
 See ../NOTICE.md for the scope of each license. Third-party software
 retains its own licenses.

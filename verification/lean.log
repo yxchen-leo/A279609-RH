@@ -1,6 +1,6 @@
 Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 Using the caller's existing LEAN_PATH and previously built objects.
-Read 197 modules with 146 direct imports outside this group
+Read 205 modules with 147 direct imports outside this group
 10976 imported modules. No project overlap.
 Replaying A279609 (467 entries)
 OK A279609
@@ -394,6 +394,22 @@ Replaying OEISAudit (39 entries)
 OK OEISAudit
 Replaying Scaled (31 entries)
 OK Scaled
+Replaying FigureSupport (8 entries)
+OK FigureSupport
+Replaying HistoricalRows (7 entries)
+OK HistoricalRows
+Replaying QueueHeap (111 entries)
+OK QueueHeap
+Replaying QueueRun (62 entries)
+OK QueueRun
+Replaying QueueInvariant (82 entries)
+OK QueueInvariant
+Replaying QueueOrder (118 entries)
+OK QueueOrder
+Replaying QueueRates (81 entries)
+OK QueueRates
+Replaying QueueCorrect (26 entries)
+OK QueueCorrect
 Replaying Solution (28 entries)
 OK Solution
-Replayed 197 modules ending at Solution. Challenge is separate.
+Replayed 205 modules ending at Solution. Challenge is separate.

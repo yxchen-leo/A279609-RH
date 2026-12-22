@@ -1,6 +1,9 @@
 module
 
 public import Scaled
+public import FigureSupport
+public import HistoricalRows
+public import QueueCorrect
 
 /-!
 # OEIS A279609, Robin’s inequality and the first decrease after scaling

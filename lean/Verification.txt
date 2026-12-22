@@ -1,18 +1,18 @@
-OEIS A279609 · v1.1.0 · full local proof build
+OEIS A279609 · v1.1.1 · full local proof build
 
 Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
 
-Solution imports the manuscript, arithmetic and indexing proofs.
-The independent Challenge is checked separately and is outside this
-proof graph. Its specification holes do not occur in this audit.
+All 205 modules leading to Solution were built from source into an
+empty project directory using the pinned dependencies. The independent
+Challenge specification was compiled separately. Its statement holes
+are outside the proof graph.
 
-The list below is the output of #print axioms after importing Solution.
-The first 83 names occur in Paper.lean. The next 35 cover the indexing
-and the 22-row comparison, then 16 in Scaled.lean include the first
-decrease after rescaling and the H3 equivalence. The final 13 are
-the separate comparison targets. See scripts/check_axioms.py for
-reproduction. These are local checks of mathematical declarations.
+Below is the output of #print axioms after importing Solution. There
+are 83 declarations from Paper.lean, 35 on indexing and the first 22
+positions, 16 from Scaled.lean, 3 on Figure 1, 1 on the dated table,
+25 on the executable priority queue and 13 comparison targets.
+See scripts/check_axioms.py and docs/statement-index.yaml.
 
 Original Lean 4.33.1 report
 https://github.com/yxchen-leo/A279609-RH/blob/684a7afcbaf3cdcb6c90878c0b9fcc74439cb873/lean/Verification.txt
@@ -151,6 +151,35 @@ https://github.com/yxchen-leo/A279609-RH/blob/684a7afcbaf3cdcb6c90878c0b9fcc7443
 'IndexAudit.robin_h3' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IndexAudit.all_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IndexAudit.nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A279609Figure.contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A279609Figure.intercept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A279609Figure.strict_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A279609History.exact_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A279609Queue.Heap.root_max' depends on axioms: [propext, Quot.sound]
+'A279609Queue.Heap.valid_link' depends on axioms: [propext, Quot.sound]
+'A279609Queue.Heap.items_link' depends on axioms: [propext, Quot.sound]
+'A279609Queue.Heap.valid_pairs' depends on axioms: [propext, Quot.sound]
+'A279609Queue.Heap.items_pairs' depends on axioms: [propext, Quot.sound]
+'A279609Queue.initial_represents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A279609Queue.Represents.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A279609Queue.slot_divides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A279609Queue.pop_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A279609Queue.push_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A279609Queue.halt_of_stops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A279609Queue.emit_of_wins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A279609Queue.Rates.rate_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A279609Queue.Rates.cutoff_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A279609Queue.Rates.slot_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A279609Queue.choose_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A279609Queue.run_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A279609Queue.enumerate_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A279609Queue.Audit.selected_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A279609Queue.Audit.terminal_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A279609Queue.upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A279609Queue.wins_of_ladder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A279609Queue.run_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A279609Queue.execution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A279609Queue.correctness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A279609Registry.criteria' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A279609Registry.all_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A279609Registry.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]

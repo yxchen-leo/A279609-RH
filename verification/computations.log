@@ -6,6 +6,12 @@ log(v) numerators: 5196401592132500701907068125194283 51964015921325007019070681
 SHA256: fb0a6bbe4e119ce4751a633152baf87ac442bc6d6f9bec6deb2b84a611cd9060
 Appendix matches verify.py. All 6663 multipliers match the Lean data.
 The regenerated Extended.lean agrees after normalizing line endings.
+Verified all 22 fixed integers and all 22 signed differences against the CSV and the printed differences.
+Positions 14 through 22, formula minus data [7, 45, 6760, 14283, 438193, 4204347, 8624429, 379280156, 3409908346]
+Reconstructed 288 bytes with labels 2 through 23. SHA-256 54d402fa9d632b7d03544a74259719e5495ea05dd1d96858a0d37788e5924541
+Offline comparison only. No claim about a later website revision.
+Direct sorting at scale 2^192 agrees on all 6664 selections.
+Checked 13206 rate intervals and the cutoff. Scanning all rivals gives minimum separation 987584540354195445.
 Certified 22 floors from the Lean multiplier sequence.
 The displayed values on 2026-12-15 are smaller at positions 14 through 22.
 Position 14 (OEIS index 15): F(367567200) = 81053642, displayed 81053635.

@@ -12,7 +12,7 @@ Under RH the proof obtains Robin’s inequality at both endpoints of each suffic
 
 The scaled comparison uses rational numbers and quantifies over every exponent offset. For the sequence starting at position 1, its first decrease has Lean index 23. More generally, dropping `start` initial terms with `start ≤ 23` makes it index `23 - start`. This range keeps both terms of the counterexample. The ordinary unscaled criterion allows deletion of *any* finite prefix.
 
-See the [numbering table](../docs/theorem-map.md), the [manuscript](../output/A279609.pdf) and the [scope metadata](../formalization.yaml). The 197 proof modules include the arithmetic and indexing proofs. The external table, the PDF, the Python programs and the novelty of the results lie outside the kernel check. The [Lean 4.33.1 archive](https://github.com/yxchen-leo/A279609-RH/tree/684a7afcbaf3cdcb6c90878c0b9fcc74439cb873/lean) concerns the earlier equivalences. Keep separate toolchains and build directories.
+See the [numbering table](../docs/theorem-map.md), the [manuscript](../output/A279609.pdf) and the [scope metadata](../formalization.yaml). The 205 proof modules include the arithmetic, indexing and [priority queue](../docs/priority-queue.md) proofs. The kernel checks all 22 signed differences for explicit data and both contacts in the figure. File provenance, rendering, Python execution and novelty lie outside the kernel check. The [Lean 4.33.1 archive](https://github.com/yxchen-leo/A279609-RH/tree/684a7afcbaf3cdcb6c90878c0b9fcc74439cb873/lean) concerns the earlier equivalences. Keep separate toolchains and build directories.
 
 ## Toolchain and sources
 

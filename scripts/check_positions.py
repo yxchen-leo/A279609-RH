@@ -1,43 +1,29 @@
 """Compare all 25 tabulated values with Lean and the dated 22-row OEIS snapshot."""
 import argparse
-import csv
 import os
 import re
 import subprocess
 import sys
 import tempfile
-from hashlib import sha256
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from check_snapshot import rows_and_data
 from _project import LEAN, ROOT, check_version, read, require, verify_axioms
 
-HERE = ROOT / "computations"
-sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(ROOT / "computations"))
 from scaled import positions
 
-CHECKS = ("csvInputs", "csvFloors", "displayed_bound", "lastInputs", "lastFloors")
+CHECKS = ("csvInputs", "csvFloors", "csvObserved", "csvDifferences",
+          "displayed_bound", "lastInputs", "lastFloors")
 
 
 def comparison():
     """Only validated nonnegative integer literals enter the temporary Lean file."""
-    with (HERE / "data/positions.csv").open(encoding="utf8", newline="") as f:
-        rows = list(csv.DictReader(f))
-    require([int(r["CA_rank"]) for r in rows] == list(range(1, 23)), "Unexpected ranks")
+    rows, shown, differences, _ = rows_and_data()
     inputs = [int(r["CA_integer"]) for r in rows]
     values = [int(r["F_exact"]) for r in rows]
-    shown = [v - int(r["exact_minus_table"]) for v, r in zip(values, rows)]
-    require(min(inputs + values + shown) >= 0, "Negative table entry")
-    digest = re.search(
-        r'(?m)^HISTORICAL_SHA256 = "([0-9a-f]{64})"$', read(HERE / "oeis.py")
-    )
-    snapshot = "# A279609 (b-file synthesized from sequence entry)\n" + "".join(
-        f"{label} {v}\n" for label, v in enumerate(shown, 2)
-    )
-    require(
-        digest and sha256(snapshot.encode("ascii")).hexdigest() == digest[1],
-        "The table no longer matches the dated digest",
-    )
+    require(min(inputs + values + shown + differences) >= 0, "Negative table entry")
     scaled = list(positions(verbose=False))
     require(len(scaled) == 25 and [r[0] for r in scaled] == list(range(1, 26)), "Ranks")
     require(all(type(q) is int and q >= 0 for s in scaled for q in (s[1], s[5])), "Not a natural number")
@@ -54,6 +40,7 @@ def comparison():
     ex_v = " ∧ ".join(f"a {j} = {s[5]}" for j, s in enumerate(scaled[22:], 22))
     return f"""module
 public import Scaled
+public import HistoricalRows
 @[expose] public section
 namespace IndexAudit
 noncomputable section
@@ -63,6 +50,10 @@ set_option maxRecDepth 10000
 theorem csvInputs : reads 0 {inputs} := actualInputs
 
 theorem csvFloors : entries 0 22 = {values} := first22
+
+theorem csvObserved : A279609History.observed = {shown} := rfl
+
+theorem csvDifferences : A279609History.differences = {differences} := rfl
 
 def displayed (i : ℕ) : ℤ := (({shown} : List ℤ)[i]?).getD 0
 
@@ -121,6 +112,7 @@ def run(direct=False):
                 and "No project overlap." in replay, "Incomplete replay of the data comparison")
         print(replay.strip())
         print("All 25 ordered inputs and floors agree with the independent calculations.")
+        print("The 22 observed integers and the signed differences match HistoricalRows.")
         print("The dated table is strictly smaller exactly at positions 14 through 22.")
 
 

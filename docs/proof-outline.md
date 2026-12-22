@@ -26,6 +26,12 @@ $$
 
 4. [Lemma 6.1](../paper/sections/06-finite.tex) exhausts the 6,664 CA integers through an endpoint $v$ with $\log v\gt 65587$. Every later CA integer is a multiple of $v$, so Proposition 5.2 applies starting with the pair whose first member is $v$. In the finite range, $D$ increases at every step except from 6 to 12. Both floors there equal zero. Taking floors therefore gives monotonicity everywhere.
 
+## Why the finite enumeration is complete
+
+[Proposition 6.2](priority-queue.md) validates the priority queue used in Lemma 6.1. Each stored prime contributes one possible next prime-power layer. At a selection the lower bound for the winner exceeds every competing upper bound and the upper cutoff. Larger primes lie below the cutoff by the analytic bound. Backward induction from the terminal product proves that all 6,664 proposed choices pass this strict test. The [executable Lean queue](../lean/QueueRun.lean) computes those choices from scratch. At every prefix the product has the stated rank and the stored divisor sum is exact.
+
+For the slope in Figure 1, the third crossing after 2 exchanges 12 and 60. [The exact contact theorem](../lean/FigureSupport.lean#L25) excludes every other integer at least 2. The finite enumeration and the formula for the floors use no historical data. [The comparison with the old table](../lean/HistoricalRows.lean#L36) uses the proved floors as inputs.
+
 ## From a lower bound to RH
 
 A nondecreasing sequence is eventually nondecreasing. An eventually nondecreasing sequence of integers is bounded below because the omitted initial segment is finite. Since $D\ge F$, this implies a lower bound on $D$.

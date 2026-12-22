@@ -12,6 +12,7 @@ import check_axioms
 import check_comparator
 import check_lean
 import check_positions
+import check_queue
 import check_repository
 from _project import PDF, ROOT, require
 
@@ -27,7 +28,7 @@ def main():
     mode.add_argument(
         "--lean-only",
         action="store_true",
-        help="Build, replay, inspect axioms, compare all 13 statements and prove the 25 terms.",
+        help="Build, replay, inspect axioms, compare the 13 statements, verify the 25 terms and run the queue.",
     )
     mode.add_argument(
         "--paper-only",
@@ -85,6 +86,7 @@ def main():
         check_axioms.run(opts.direct)
         check_comparator.run(opts.direct)
         check_positions.run(opts.direct)
+        check_queue.run(opts.direct)
     print("Selected checks passed.")
 
 

@@ -41,15 +41,19 @@ Take \(C=\exp(y_m-\eps s_m)\).
 For example, \(\sigma(12)/12=7/3\) and \(\sigma(60)/60=14/5\).
 Dividing the second value by the first gives
 \((14/5)/(7/3)=6/5\), and \(60/12=5\). Thus the supporting line in
-Figure~\ref{fig:support} has slope \(\log(6/5)/\log 5\).
+Figure~\ref{fig:support} has slope \(\eps=\log(6/5)/\log 5\).
+These are its only two points of contact among \emph{all} integers
+\(k\ge2\). Indeed, the first four layers selected in
+Section~\ref{finite} have primes \(2,3,2,5\). At the fourth rate the
+layer at \(5\) is optional and every other exponent is fixed. Thus
+\(y_k-\eps s_k=y_{12}-\eps s_{12}\) holds only for \(k=12,60\).
 
 \begin{figure}[htbp]
 \centering
-\makebox[\linewidth][c]{%
 \input{figures/support.tex}
-}
-\caption{The line through the points for \(12\) and \(60\) lies above
-all the other points \((s_k,y_k)\) shown for \(2\le k\le120\).}
+\par
+\caption{The support at \(12\) and \(60\). The plot shows \(2\le k\le120\).
+Every other integer \(k\ge2\) gives a point strictly below the line.}
 \label{fig:support}
 \end{figure}
 

@@ -1,6 +1,6 @@
 # Reproducing the results
 
-To reproduce [v1.1.0](https://github.com/yxchen-leo/A279609-RH/tree/v1.1.0), check out that tag and run the commands below from the repository root. On systems where Python 3 is installed as `python3`, replace `python` with `python3`. The [archived Lean 4.33.1 project](https://github.com/yxchen-leo/A279609-RH/tree/684a7afcbaf3cdcb6c90878c0b9fcc74439cb873) has its own instructions and dependencies.
+To reproduce [v1.1.1](https://github.com/yxchen-leo/A279609-RH/tree/v1.1.1), check out that tag and run the commands below from the repository root. On systems where Python 3 is installed as `python3`, replace `python` with `python3`. The [archived Lean 4.33.1 project](https://github.com/yxchen-leo/A279609-RH/tree/684a7afcbaf3cdcb6c90878c0b9fcc74439cb873) has its own instructions and dependencies.
 
 ## Quick check
 
@@ -20,12 +20,14 @@ Install [Elan](https://github.com/leanprover/elan) and either pdfLaTeX with the 
 python -I scripts/verify_all.py --measure
 ```
 
-This adds two clean paper builds, three PDF inspections, a Lake build, group replay, axiom inspection and a local comparison of the thirteen targets with independent statements. The final step relates the 25 printed floors and the saved 22-row comparison to Lean proofs. It replays the generated data check separately. Omit `--measure` if Poppler is unavailable. Use `--engine pdflatex` or `--engine tectonic` to choose a compiler. The build and kernel replay can take considerable time. Each step stops on failure. A successful run ends with `Selected checks passed.`
+This adds two clean paper builds, three PDF inspections, a Lake build, group replay, axiom inspection and a local comparison of the thirteen targets with independent statements. Seven additional proofs relate the 25 printed floors and the 22-row comparison to the Lean data. The generated module is replayed separately. Finally, both executable queues run and their selections, minimum separation, product and divisor sum are checked. A [dependency check](../scripts/CheckDependencies.lean) then follows compiled references to the trace and the historical lists. Omit `--measure` if Poppler is unavailable. Use `--engine pdflatex` or `--engine tectonic` to choose a compiler. The build and kernel replay can take considerable time. Each step stops on failure. A successful run ends with `Selected checks passed.`
 
 | Selected task | Command from the repository root |
 | --- | --- |
 | Check release files and records | `python -I scripts/check_repository.py` |
 | Recompute the tables, appendix and figure | `python -I scripts/check_computations.py` |
+| Sort the layers independently and scan all rivals | `python -I computations/order.py` |
+| Reconstruct the 22 historical rows offline | `python -I scripts/check_snapshot.py` |
 | Compile both forms of the manuscript and inspect PDFs | `python -I scripts/verify_all.py --paper-only --measure` |
 | Check the source ZIP against the modular source | `python -I scripts/package_arxiv.py --check` |
 | Run all Lean checks | `python -I scripts/verify_all.py --lean-only` |
@@ -33,12 +35,15 @@ This adds two clean paper builds, three PDF inspections, a Lake build, group rep
 | Inspect the compiled axiom dependencies | `python -I scripts/check_axioms.py` |
 | Compare the 13 independent statements with the Lean proofs | `python -I scripts/check_comparator.py` |
 | Check the first 25 inputs and floors, the printed table and the 22-row CSV | `python -I scripts/check_positions.py` |
+| Compare the Lean and Appendix A queues and inspect dependencies | `python -I scripts/check_queue.py` |
 
-The last three commands require the completed build. Use `--direct` only when the matching compiler is on `PATH` and `LEAN_PATH` already points to objects built from the same sources and locked dependencies. This option skips the Lake build. The normal command resolves the environment through Lake.
+The last four commands require the completed build. Use `--direct` only when the matching compiler is on `PATH` and `LEAN_PATH` already points to objects built from the same sources and locked dependencies. This option skips the Lake build. The normal command resolves the environment through Lake.
 
 ## What to compare
 
-- The [theorem map](theorem-map.md) identifies the thirteen numbered results, seventeen equations and 147 selected declarations. The [machine-readable index](statement-index.yaml) lists the source lines. The [registry metadata](../formalization.yaml) describes the project, scope and thirteen targets.
+- The [theorem map](theorem-map.md) identifies the fourteen numbered results, seventeen equations and 176 selected declarations. The [machine-readable index](statement-index.yaml) lists the source lines. The [registry metadata](../formalization.yaml) describes the project, scope and thirteen targets.
+- [Proposition 6.2](priority-queue.md) gives the fuel requirement and the exact order. [The recorded comparison](../verification/queue.log) covers all 6,664 choices, including 2. Its digest covers the remaining 6,663 two-byte multipliers.
+- The [dated comparison](../computations/README.md) gives an immutable source, both digests and optional checks against original bytes. The proof of the 22 signed differences applies to explicit integers.
 - Read the [Lean instructions](../lean/README.md) for the specification, proof and replay. Check the [recorded results](../verification/) for expected counts and axiom sets.
 - The [expanded source](../output/A279609-source.zip) must contain exactly one `main.tex` equal to the expanded modular source. Different TeX versions can produce different PDF bytes. Compare the content and layout of local builds separately from the hashes of the distributed files.
 - The local type comparison imports `Solution` and asks Lean to apply each of its thirteen proofs to the independently restated type in a fresh namespace. The [Palomar registry](https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000023&version=1) reports the external comparison for its own registered version.
@@ -57,7 +62,7 @@ For a completed main build, `python -I scripts/check_positions.py` reruns the da
 ## Preparing a release
 
 1. Review source changes and update [HISTORY.md](../HISTORY.md). Maintain the paper on `main` only. Preserve existing direct links to the appendix and PDF.
-2. For manuscript changes, run `python -I scripts/package_arxiv.py` and `python -I scripts/build_paper.py --engine pdflatex --archive --publish`. See the [paper guide](../paper/README.md). Recheck both builds and inspect every page.
+2. For manuscript changes, run `python -I scripts/package_arxiv.py` and `python -I scripts/build_paper.py --engine pdflatex --archive --publish`. For the PDF in this release we used `--engine tectonic` with `SOURCE_DATE_EPOCH=1797897600` (22 December 2026, 00:00 UTC). See the [paper guide](../paper/README.md). Recheck both builds and inspect every page.
 3. For changed proofs, review the target, update [Lean checksums](../lean/SHA256SUMS) and the declaration index and registry metadata, then rerun the Lean checks. Refresh each affected record from actual command output, excluding local account information.
 4. After reviewing the changes, run `python -I scripts/check_repository.py --write` to update the inventory. Inspect the diff and rerun the full check. Writing hashes records the reviewed bytes. It does not prove a theorem.
 

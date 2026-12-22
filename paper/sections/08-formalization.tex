@@ -1,9 +1,9 @@
 \section{Reproducibility and formal verification}\label{rep}
-There are two checks of the initial segment. A short Python
-calculation reconstructs it from the prime rates. A Lean proof starts
-from the list of multipliers and verifies its completeness, the
-inequalities and the analytic argument. The digest below is a way of
-comparing the two lists.
+The Python program in Appendix~\ref{code} and the executable Lean
+queue both generate the prime factors from scratch. The list in
+\texttt{A279609.lean}, allows the kernel to check the finite
+inequalities in blocks. We compare the two outputs with this list and
+describe which comparisons the kernel checks.
 
 \block{Integer calculation}
 Join the three code blocks of Appendix~\ref{code} in order and save
@@ -22,16 +22,48 @@ bytes have SHA-256 digest
 \end{center}
 
 \noindent
-The repository script \texttt{computations/finite.py} compares the
-appendix program with the distributed file and the multiplier bytes
-with the decoded Lean list. A separate check in
-\texttt{computations/oeis.py} recomputes the first 22 floors by
-rational bounds. Subtracting the listed discrepancies recovers every
-row of the dated OEIS table, whose digest is checked separately.
-For Theorem~\ref{scaled}, \texttt{computations/scaled.py} checks all
-25 positions independently. The file \texttt{Scaled.lean} uses
-rational bounds from \texttt{HarmonicAudit.lean} and the verified
-prime ordering, with no external table as a hypothesis.
+The script \texttt{computations/finite.py} checks the appendix
+against the distributed program and compares the multiplier bytes
+with the list decoded from Lean. For a direct comparison, run
+\texttt{scripts/check\_queue.py}. It executes both queues, compares
+every choice and the minimum separation, and uses the prime powers
+to check the final product and divisor sum.
+
+The program \texttt{computations/order.py} checks the ordering without
+a heap. It finds the primes by trial division and sorts the layers
+above the cutoff using rational bounds at scale \(2^{192}\).
+For the series in \eqref{logseries}, it forms each power exactly
+and rounds each summand once. Starting at odd exponent \(r\), the
+remaining sum is at most \((9/8)\,2z^r/r\) since \(0\le z\le1/3\).
+The resulting intervals for the \(6\,664\) selected layers, the
+\(6\,542\) terminal candidates and the cutoff lie inside those of
+Appendix~\ref{code}. Scanning all rivals at each selection gives
+the same minimum \(\eta\) at the original scale \(Q\).
+
+\block{The dated table}
+For the entries \(a_j^{\mathrm{tab}}\) at positions \(j=1,\ldots,22\) of the file
+in Section~\ref{intro}, put \(\Delta_j=F(c_j)-a_j^{\mathrm{tab}}\). The first thirteen
+differences vanish. The remaining nine are
+\begin{center}
+\small
+\begin{tabular}{@{}rr@{\qquad}rr@{\qquad}rr@{}}
+\toprule
+\(j\)&\(\Delta_j\)&\(j\)&\(\Delta_j\)&\(j\)&\(\Delta_j\)\\
+\midrule
+14 & 7    & 17 & 14283   & 20 & 8624429\\
+15 & 45   & 18 & 438193  & 21 & 379280156\\
+16 & 6760 & 19 & 4204347 & 22 & 3409908346\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+\texttt{HistoricalRows.lean} proves all 22 equalities for the fixed
+integers in that file. A reader can recover those integers from the
+table in Theorem~\ref{scaled} and the differences above. The program
+\texttt{computations/oeis.py} recomputes the 22 floors by rational
+bounds. The file \texttt{Scaled.lean} proves the first scaled decrease
+without using the historical data. An independent program,
+\texttt{computations/scaled.py}, recomputes all 25 positions.
 
 \block{Lean verification}
 The \href{https://github.com/yxchen-leo/A279609-RH}{repository} uses
@@ -66,25 +98,49 @@ Hence a member of \(\CA\) greater than \(u\) must be divisible by
 instance of the invariant. Induction counts \(\CA\cap[2,v]\).
 The proof of the comparisons of \(D\) uses separate inequalities.
 
+\block{The priority queue}
+The program in \texttt{QueueRun.lean} uses a pairing heap. To link
+two trees, keep the root with greater upper numerator and attach the
+other tree as its first child. Break ties by the smaller prime.
+After a removal, link the children in pairs from left to right and
+combine the resulting trees from right to left.
+\texttt{QueueHeap.lean} proves preservation of the entries, with
+multiplicities, and of the maximum at the root.
+\texttt{QueueInvariant.lean} proves that the heap represents all
+\(6\,542\) required primes throughout the updates.
+
+For any positive starting product with the prescribed entries,
+\texttt{QueueRates.lean} proves the interval bounds on the rates
+from \eqref{logseries}, including every directed rounding operation.
+It follows that a successful run always selects true maxima and
+stops below the true cutoff. This implication uses no recorded list.
+
+To prove success, \texttt{QueueOrder.lean} prepends \(2\) to the
+list of multipliers and checks the inequalities of
+Proposition~\ref{queue} in fourteen blocks of at most 512 entries.
+For each proposed valuation \(a\) it checks \(p^a\mid u\) and
+\(p^{a+1}\nmid u\). At the terminal product it repeats these
+divisibility tests and the upper endpoint test for \emph{every}
+prime at most \(T\). The proof in \texttt{QueueCorrect.lean} then
+gives the output for any bound on the number of selections.
+With a limit below \(6\,664\) the run exhausts its budget and returns
+no result. Every sufficient limit gives the same list, terminal product,
+divisor sum and minimum separation. The predicate \texttt{Tracks}
+follows the actual choices, the integer divisions and the heap updates.
+After each of the \(6\,664\) selections the current product is \(c_i\)
+and the stored divisor sum is \(\sigma(c_i)\), where \(i\) counts
+the selections made so far.
+
 \block{The integer table}
-\texttt{NumericalTable.lean} checks the first three products
-separately and splits the remaining \(6\,661\) selections into
-fourteen blocks of at most 512. Each step checks that the two
-successive selected primes differ. Thus, after the current winner is
-removed, the next winner already has its next rate in the heap.
-By strict separation it has the largest upper endpoint among the
-other primes. This is why the comparison of consecutive rate
-intervals suffices for that part of \(\eta\). The cutoff enters
-\(\eta\) alone. At the final selection the remaining upper endpoints
-are below the cutoff, \(p=2\) and \(b_2=524287\). In particular the
-two minima in Section~\ref{intervals} are attained there as
-\[
- Q(L_2-\overline\tau),\qquad
- Q\underline d(v)-\left\lceil Q\overline d(v/2)/2\right\rceil .
-\]
-Lean also recomputes both numerators for \(\log v\).
-The proof of Lemma~\ref{prefix} does not rely on file hashes or on
-running Python.
+The last selection has \(p=2\) and \(b_2=524287\).
+Since the competing upper endpoints are then below the cutoff,
+\(\eta\) attains its minimum at this step.
+\texttt{NumericalTable.lean} separately checks the first three
+products, the remaining \(6\,661\) selections in fourteen blocks,
+the minimum positive \(\delta\) and both numerators for \(\log v\).
+The minimum positive \(\delta\) is also attained at the last step.
+The proof of Lemma~\ref{prefix} uses neither a file hash nor a run
+of the Python interpreter.
 
 \block{Robin's bound and growth}
 To prove \eqref{robin} under RH, \texttt{A279609Robin.equation4}
@@ -174,6 +230,11 @@ The present comparison has thirteen targets, including
 Corollaries~\ref{sign} and~\ref{hthree}, and the first failure of
 doubling in Theorem~\ref{scaled}. The formal enumeration starts
 at index zero. Its index 23 refers to position 24 in the paper.
+The additional proofs include the two exact contacts of
+Figure~\ref{fig:support} in \texttt{FigureSupport.lean}.
+The queue proof concerns the Lean implementation. Checks of
+the archived bytes, the Python execution and the plotted coordinates
+are separate reproducibility tests.
 
 \block{Provenance and use of AI}
 The \href{https://github.com/lefttosolve2/open-math-agents/pull/124977}{Lean statement}
@@ -189,7 +250,7 @@ The remaining hypothesis in that reduction is \eqref{robin}.
 Corollary~\ref{hthree} identifies its strength. The scaled sequence
 in Theorem~\ref{scaled} lies outside the catalogue statement.
 OpenAI Codex helped develop the arguments, generate and test the Lean
-and Python code, and write most of the English text. The present
-revision used \texttt{gpt-6.3-astra}. Chen Yanxi has checked and
+and Python code, and write most of the English text. The revisions of
+21 and 22 December used \texttt{gpt-6.3-astra}. Chen Yanxi has checked and
 understood part of the manuscript. The remaining parts have not
 undergone human mathematical verification.

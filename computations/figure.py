@@ -103,7 +103,7 @@ def fig():
             + str(n)
             + "}}"
         )
-    a.extend([r"\end{picture}", r"\endgroup"])
+    a.extend([r"\end{picture}%", r"\endgroup"])
     return "\n".join(a)
 
 

@@ -74,7 +74,7 @@ def release_files():
         result.update((ROOT / folder).glob(pattern))
     for folder in ["computations", "paper", "verification"]:
         result.add(ROOT / folder / "README.md")
-    for stem in ["axioms", "comparator", "computations", "lean", "pdf", "positions"]:
+    for stem in ["axioms", "comparator", "computations", "lean", "pdf", "positions", "queue"]:
         result.add(RESULTS / (stem + ".log"))
     result.update([PDF, OUTPUT / "A279609-source.zip"])
     return sorted(result, key=lambda p: p.relative_to(ROOT).as_posix())
@@ -153,13 +153,25 @@ def check_map():
         else:
             result += 1
             expected_results.append((kind.title(), f"{section}.{result}"))
-    require(len(thms) == 13 and [t[:2] for t in thms] == expected_results, "Check result numbers and types")
+    require(len(thms) == 14 and [t[:2] for t in thms] == expected_results, "Check result numbers and types")
     require([t[0] for t in eqs] == expected_equations, "Check equation numbers")
     require(all(t[-1] in names for t in thms + eqs), "Unknown declaration in the map")
     targets = re.findall(r"(?m)^  - (A279609Registry\.\w+)$", text)
     require(targets == list(TARGETS), "Unexpected top-level targets")
     metadata = read(ROOT / "formalization.yaml")
-    require(all(name in metadata for name in TARGETS), "Missing registry target")
+    # Check the project's fixed YAML layout with only the Python standard library.
+    aligned = re.findall(
+        r"(?m)^    lean: (\S+)\n    module: (\S+)\n    status: proved$", metadata
+    )
+    require(
+        len(aligned) == len(rows)
+        and set(aligned) == {(name, file) for name, file, _ in rows},
+        "The proved statements in formalization.yaml differ from the index",
+    )
+    require(
+        re.findall(r"(?m)^  - declaration: (\S+)$", metadata) == list(TARGETS),
+        "Missing or reordered registry target",
+    )
     links = {k: f"../{f}#L{n}" for k, f, n in rows}
     markdown = read(ROOT / "docs/theorem-map.md")
     for entry in thms + eqs:
@@ -169,7 +181,7 @@ def check_map():
             (s for s in markdown.splitlines() if s.startswith(f"| [{key}](")), ""
         )
         require(f"({links[name]})" in line, f"Outdated theorem map link for {key}")
-    print("Theorem map: 13 numbered results, 17 equations and 147 checked declarations.")
+    print(f"Theorem map: 14 numbered results, 17 equations and {len(names)} checked declarations.")
 
 
 def check_records():
@@ -208,6 +220,13 @@ def check_records():
         in read(RESULTS / "computations.log"),
         "Data log mismatch",
     )
+    computations = read(RESULTS / "computations.log")
+    require(
+        "Direct sorting at scale 2^192 agrees on all 6664 selections." in computations
+        and "Checked 13206 rate intervals and the cutoff." in computations
+        and "Scanning all rivals gives minimum separation 987584540354195445." in computations,
+        "Missing direct order and separation check",
+    )
     require(
         "All page margins passed" in read(RESULTS / "pdf.log"),
         "Missing PDF layout check",
@@ -223,7 +242,7 @@ def check_records():
     names = [f"IndexAudit.{k}" for k in CHECKS]
     reported = [line.split("\t") for line in records.splitlines() if "\t" in line]
     require(
-        len(names) == 5 and [n for n, _ in reported] == names, "Incomplete table audit"
+        len(names) == 7 and [n for n, _ in reported] == names, "Incomplete table audit"
     )
     require(
         all(
@@ -232,8 +251,17 @@ def check_records():
         ),
         "Unexpected axiom in the supplementary checks",
     )
-    print(
-        "Table proof: 25 values, five data checks and a separate replay."
+    print("Table proof: 25 values, seven data checks and a separate replay.")
+    queue = read(RESULTS / "queue.log")
+    require(
+        "agree on 6664 selections from 6542 primes" in queue
+        and "Minimum separation 987584540354195445." in queue
+        and "Verified the 94624-bit product and its divisor sum" in queue
+        and "All 13326 bytes" in queue
+        and "Queue code and general soundness exclude the recorded trace. The concrete proof uses it." in queue
+        and "The historical comparison uses the fixed values. The floor proof and 13 targets exclude them." in queue
+        and "fb0a6bbe4e119ce4751a633152baf87ac442bc6d6f9bec6deb2b84a611cd9060" in queue,
+        "Incomplete queue cross-check",
     )
 
 
@@ -246,7 +274,7 @@ def check_manuscript():
     tex = expand()
     results = re.findall(r"\\begin\{(theorem|lemma|proposition|corollary)\}", tex)
     require(
-        len(results) == 13 and tex.count(r"\begin{proof}") == 13,
+        len(results) == 14 and tex.count(r"\begin{proof}") == 14,
         "Unexpected theorem or proof count",
     )
     require(tex.count(r"\begin{equation}") == 17, "Unexpected equation count")
@@ -282,6 +310,7 @@ def inventory(files):
         "replay_modules": len(proof_graph()),
         "audited_declarations": len(audited_names()),
         "position_checks": len(CHECKS),
+        "queue_declarations": sum(n.startswith("A279609Queue.") for n in audited_names()),
         "compared_theorems": list(TARGETS),
         "files": {p.relative_to(ROOT).as_posix(): digest(p) for p in files},
     }

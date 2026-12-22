@@ -2,6 +2,14 @@
 
 The [manuscript](paper/main.tex) on `main` is the source for the [PDF](output/A279609.pdf) and [submission archive](output/A279609-source.zip). GitHub dates refer to releases. Hexagon dates refer to manuscript revisions. [Hexagon](https://hexagonmath.org/2612.01228) lists the public versions.
 
+## GitHub release v1.1.1 · 22 December 2026
+
+[Proposition 6.2](paper/sections/06-finite.tex) proves correctness of an [executable priority queue](lean/QueueRun.lean). The [Lean proof](docs/priority-queue.md) covers all 6,664 selections, the exact product and divisor sum at every step, and the final cutoff. A separate [execution check](verification/queue.log) compares the Lean and Python programs with the recorded multipliers.
+
+For Figure 1, [only 12 and 60 lie on the line](lean/FigureSupport.lean) among integers at least 2. [All 22 signed differences](lean/HistoricalRows.lean) from a dated OEIS table are proved for fixed integers. The [source and digest checks](computations/README.md) separate provenance from the mathematics.
+
+The [17-page paper](output/A279609.pdf) and [expanded source](output/A279609-source.zip) include these changes. The [proof index](docs/statement-index.yaml) maps 14 numbered results and 17 equations, with 176 declarations audited across a proof graph of 205 modules. The 13 independent targets are unchanged. The earlier Palomar and Hexagon records still refer to their original revisions. RH and the unscaled monotonicity question remain open.
+
 ## GitHub release v1.1.0 · 21 December 2026
 
 [Theorem 7.1](paper/sections/07-intervals.tex) answers Smith’s second question. The first decrease after division by powers of two occurs between positions 24 and 25. The paper gives 25 exact floors. [Scaled.lean](lean/Scaled.lean) proves the first failure and every earlier comparison. The [independent calculation](computations/scaled.py) uses integer and rational arithmetic.

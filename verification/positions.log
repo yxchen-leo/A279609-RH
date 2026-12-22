@@ -1,12 +1,15 @@
 Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 IndexAudit.csvInputs	Classical.choice, Quot.sound, propext
 IndexAudit.csvFloors	Classical.choice, Quot.sound, propext
+IndexAudit.csvObserved	(none)
+IndexAudit.csvDifferences	(none)
 IndexAudit.displayed_bound	Classical.choice, Quot.sound, propext
 IndexAudit.lastInputs	Classical.choice, Quot.sound, propext
 IndexAudit.lastFloors	Classical.choice, Quot.sound, propext
-Read 1 modules with 2 direct imports outside this group
-11172 imported modules. No project overlap.
-Replaying ComparePositions (7 entries)
+Read 1 modules with 3 direct imports outside this group
+11173 imported modules. No project overlap.
+Replaying ComparePositions (9 entries)
 OK ComparePositions
 All 25 ordered inputs and floors agree with the independent calculations.
+The 22 observed integers and the signed differences match HistoricalRows.
 The dated table is strictly smaller exactly at positions 14 through 22.

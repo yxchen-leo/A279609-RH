@@ -48,7 +48,8 @@ small even when \(k\) has tens of thousands of digits.
 \begin{proof}[Proof of Lemma~\ref{prefix}]
 The program in Appendix~\ref{code} implements the preceding operations.
 The sieve removes every composite at the iteration for its least prime
-factor. In each comparison \(u\mapsto pu\) after reaching \(2\), write
+factor. By Proposition~\ref{queue}, the queue visits the first
+\(6\,664\) members of \(\CA\) in order. In each comparison \(u\mapsto pu\) after reaching \(2\), write
 \([a/Q,b/Q]\) for the enclosure of \(d(u)\) and \([c/Q,e/Q]\) for
 that of \(d(pu)\). Set \(\delta=c-\lceil b/p\rceil\). Then
 \[

@@ -8,7 +8,7 @@ Edit [main.tex](main.tex), [macros.tex](macros.tex) and the files in [sections](
 
 The 11-point `amsart` layout uses US Letter paper. The running heads, page numbers and figure count toward the minimum one-inch margin. Results and equations are numbered by section. The [theorem map](../docs/theorem-map.md) includes the preceding numbers for reference. See [NOTICE](../NOTICE.md) for manuscript and software rights.
 
-The 21 December 2026 manuscript has 16 pages. [Section 7](sections/07-intervals.tex) contains the full table for the scaled question. [Section 8](sections/08-formalization.tex) separates the historical Palomar check, the current thirteen local comparison targets and the scope of the Python programs. [Hexagon v6](https://hexagonmath.org/2612.01228v6) predates this extension.
+The 22 December 2026 manuscript has 17 pages. [Section 6](sections/06-finite.tex) proves correctness of the [priority queue](../docs/priority-queue.md) in Proposition 6.2. [Section 7](sections/07-intervals.tex) contains the full table for the scaled question. [Section 8](sections/08-formalization.tex) reports all nine discrepancies with the fixed historical data, describes the Lean verification of the queue and distinguishes the thirteen current targets from the earlier Palomar comparison. [Hexagon v6](https://hexagonmath.org/2612.01228v6) predates this extension.
 
 ## Build and check
 
@@ -18,7 +18,7 @@ From the repository root, with Python 3.10 or later, pdfLaTeX and Poppler, run
 python -I scripts/verify_all.py --paper-only --engine pdflatex --measure
 ```
 
-The check compiles the modular and expanded sources in separate temporary directories. It tests the references, page counts and margins. With Tectonic, use `--engine tectonic`. Without Poppler, omit `--measure`. To keep a trial PDF, use `python -I scripts/build_paper.py --output trial.pdf`.
+The check compiles the modular and expanded sources in separate temporary directories. It tests the references, page counts and margins. With Tectonic, use `--engine tectonic`. This release uses the archive built with Tectonic. The modular and expanded builds agree on all 17 pages when rendered at 144 dpi. Without Poppler, omit `--measure`. To keep a trial PDF, use `python -I scripts/build_paper.py --output trial.pdf`.
 
 ## Distribution
 

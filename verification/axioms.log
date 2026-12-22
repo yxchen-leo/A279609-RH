@@ -133,6 +133,35 @@ IndexAudit.scaled_not_monotone	Classical.choice, Quot.sound, propext
 IndexAudit.robin_h3	Classical.choice, Quot.sound, propext
 IndexAudit.all_pairs	Classical.choice, Quot.sound, propext
 IndexAudit.nonnegative	Classical.choice, Quot.sound, propext
+A279609Figure.contacts	Classical.choice, Quot.sound, propext
+A279609Figure.intercept	Classical.choice, Quot.sound, propext
+A279609Figure.strict_below	Classical.choice, Quot.sound, propext
+A279609History.exact_rows	Classical.choice, Quot.sound, propext
+A279609Queue.Heap.root_max	Quot.sound, propext
+A279609Queue.Heap.valid_link	Quot.sound, propext
+A279609Queue.Heap.items_link	Quot.sound, propext
+A279609Queue.Heap.valid_pairs	Quot.sound, propext
+A279609Queue.Heap.items_pairs	Quot.sound, propext
+A279609Queue.initial_represents	Classical.choice, Quot.sound, propext
+A279609Queue.Represents.size	Classical.choice, Quot.sound, propext
+A279609Queue.slot_divides	Classical.choice, Quot.sound, propext
+A279609Queue.pop_spec	Classical.choice, Quot.sound, propext
+A279609Queue.push_spec	Classical.choice, Quot.sound, propext
+A279609Queue.halt_of_stops	Classical.choice, Quot.sound, propext
+A279609Queue.emit_of_wins	Classical.choice, Quot.sound, propext
+A279609Queue.Rates.rate_bounds	Classical.choice, Quot.sound, propext
+A279609Queue.Rates.cutoff_bounds	Classical.choice, Quot.sound, propext
+A279609Queue.Rates.slot_bounds	Classical.choice, Quot.sound, propext
+A279609Queue.choose_sound	Classical.choice, Quot.sound, propext
+A279609Queue.run_sound	Classical.choice, Quot.sound, propext
+A279609Queue.enumerate_sound	Classical.choice, Quot.sound, propext
+A279609Queue.Audit.selected_order	Classical.choice, Quot.sound, propext
+A279609Queue.Audit.terminal_stop	Classical.choice, Quot.sound, propext
+A279609Queue.upper_bound	Classical.choice, Quot.sound, propext
+A279609Queue.wins_of_ladder	Classical.choice, Quot.sound, propext
+A279609Queue.run_spec	Classical.choice, Quot.sound, propext
+A279609Queue.execution	Classical.choice, Quot.sound, propext
+A279609Queue.correctness	Classical.choice, Quot.sound, propext
 A279609Registry.criteria	Classical.choice, Quot.sound, propext
 A279609Registry.all_pairs	Classical.choice, Quot.sound, propext
 A279609Registry.shifted	Classical.choice, Quot.sound, propext
@@ -146,5 +175,5 @@ A279609Registry.values	Classical.choice, Quot.sound, propext
 A279609Registry.deficit	Classical.choice, Quot.sound, propext
 A279609Registry.first_scaled_drop	Classical.choice, Quot.sound, propext
 A279609Registry.scaled_failure	Classical.choice, Quot.sound, propext
-147 declarations including 13 targets. Axioms per declaration: {0: 3, 1: 1, 3: 143}
+176 declarations including 13 targets. Axioms per declaration: {0: 3, 1: 1, 2: 5, 3: 167}
 All recorded axiom sets match, including the comparison targets.

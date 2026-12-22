@@ -4,20 +4,21 @@
 
 Does the sequence in [OEIS A279609](https://oeis.org/A279609) ever decrease? It never decreases if and only if the Riemann hypothesis holds. Gene Ward Smith also asked about the sequence obtained by dividing the term at position $j$ by $2^j$. **That sequence first decreases from position 24 to 25.** The unscaled term increases across this step. The ordinary conjecture and the Riemann hypothesis remain open.
 
-[GitHub v1.1.0](https://github.com/yxchen-leo/A279609-RH/releases/tag/v1.1.0) pairs the [21 December 2026 manuscript](paper/) with its Lean 4.35.0 proofs. The [16-page PDF](output/A279609.pdf) and [standalone TeX archive](output/A279609-source.zip) include the new results. [Hexagon v6](https://hexagonmath.org/2612.01228v6) corresponds to the earlier manuscript issued with [v1.0.2](https://github.com/yxchen-leo/A279609-RH/releases/tag/v1.0.2).
+[GitHub v1.1.1](https://github.com/yxchen-leo/A279609-RH/releases/tag/v1.1.1) includes the [22 December 2026 manuscript](paper/), [17-page PDF](output/A279609.pdf), [standalone TeX archive](output/A279609-source.zip) and Lean 4.35.0 proofs. [Proposition 6.2](docs/priority-queue.md) verifies the executable priority queue that generates the first 6,664 colossally abundant numbers. [Hexagon v6](https://hexagonmath.org/2612.01228v6) corresponds to the earlier manuscript issued with [v1.0.2](https://github.com/yxchen-leo/A279609-RH/releases/tag/v1.0.2).
 
 | Goal | Start here |
 | --- | --- |
 | Understand the argument | [Proof outline](docs/proof-outline.md) · [Numbered results and Lean proofs](docs/theorem-map.md) |
+| Follow the verified enumeration | [Queue algorithm](lean/QueueRun.lean) · [Correctness proof](lean/QueueCorrect.lean#L158) · [Comparison with Python](verification/queue.log) |
 | Inspect the formalization | [Lean project](lean/README.md) · [Declaration index](docs/statement-index.yaml) · [Registry metadata](formalization.yaml) · [Independent statement](lean/Challenge.lean) |
 | Reproduce the checks | [Instructions](docs/reproducibility.md) · [Computations](computations/) · [Verification records](verification/) |
 | Cite or reuse the work | [BibTeX](citation.bib) · [Citation metadata](CITATION.cff) · [Revision history](HISTORY.md) · [Credits and AI use](docs/contributions.md) |
 
-Use [Paper.lean](lean/Paper.lean) for Theorem 1.1 and [Scaled.lean](lean/Scaled.lean) for the counterexample and the two new corollaries. Each of the [thirteen comparison targets](lean/Challenge.lean) has a [proof](lean/Solution.lean).
+Use [Paper.lean](lean/Paper.lean) for Theorem 1.1 and [Scaled.lean](lean/Scaled.lean) for the counterexample and the two further criteria for RH. Each of the [thirteen comparison targets](lean/Challenge.lean) has a [proof](lean/Solution.lean).
 
 The first six terms are `0, 0, 0, 2, 6, 34`. The real difference drops from about 0.83 at 6 to about 0.32 at 12, while both floors are zero. This happens before scaling and concerns a different pair.
 
-Position 1 corresponds to the input 2. The [OEIS table](https://oeis.org/A279609/b279609.txt) rechecked on 21 December 2026 labels that term 2. Its values at positions 14–22 are smaller than the floors defined by the formula. At position 14 the input is 367,567,200 and the floor is 81,053,642, compared with 81,053,635 in the table. See the [22 calculations](computations/data/positions.csv) and the [Lean proof of the first 22 terms](lean/OEISAudit.lean).
+Position 1 corresponds to the input 2. The [OEIS table](https://oeis.org/A279609/b279609.txt) rechecked on 21 December 2026 labels that term 2. Its values at positions 14–22 are smaller than the floors defined by the formula. At position 14 the input is 367,567,200 and the floor is 81,053,642, compared with 81,053,635 in the table. [Lean derives the floors](lean/OEISAudit.lean) from the formula and [proves all 22 signed differences](lean/HistoricalRows.lean#L36) for the fixed data. The [reproduction guide](computations/README.md) links the [22 calculations](computations/data/positions.csv) to a versioned source.
 
 ## The result
 
@@ -67,6 +68,8 @@ We have $a_{25}\gt a_{24}$ and $2a_{24}-a_{25}=718636135679194643$. The [Lean ar
 | Equations (3.1) and (3.2) | [Robin and oscillation](lean/RobinProof.lean), [initial range](lean/Startup.lean), [finite CA comparisons](lean/RobinRows.lean) |
 | Power layers, ties and Lemma 4.1 | [Layer decomposition](lean/Layers.lean), [large prime power](lean/A279609.lean) |
 | Lemma 6.1 and the unique drop in the real difference | [`lemma10` and `unique_drop`](lean/Finite.lean), [exhaustion](lean/Enumeration.lean), [endpoint and first terms](lean/Numbers.lean) |
+| Figure 1 and its two points of contact | [Only 12 and 60 attain the maximum, among all integers at least 2](lean/FigureSupport.lean#L25) |
+| Proposition 6.2 | [Queue invariant](lean/QueueInvariant.lean), [bounds and soundness](lean/QueueRates.lean), [finite tests](lean/QueueOrder.lean), [execution and correctness](lean/QueueCorrect.lean) |
 | Ordering, cutoff and all maximizers at each crossing | [Cutoff](lean/Cutoff.lean), [supporting parameters](lean/SupportPath.lean) |
 | Series, rounding and numerical table | [Remainders](lean/Intervals.lean), [directed rounding](lean/Rounding.lean), [prime count](lean/PrimeCount.lean), [integer table](lean/NumericalTable.lean) |
 | All three equivalences | [`A279609Equivalence.main`](lean/Equivalence.lean) |
@@ -80,6 +83,8 @@ We have $a_{25}\gt a_{24}$ and $2a_{24}-a_{25}=718636135679194643$. The [Lean ar
 ## The finite lemma
 
 [Lemma 6.1](lean/Finite.lean) counts the CA numbers themselves. There are 6,664 in the closed interval from 2 through the certified endpoint $v$. Every later CA number is a multiple of $v$. Of the 6,663 consecutive comparisons, 6,662 give strict growth before taking floors. The one decrease from 6 to 12 leaves the floor unchanged. Under RH the same pair is the only decrease on the entire sequence.
+
+[Proposition 6.2](paper/sections/06-finite.tex) explains why the queue reaches exactly this endpoint. A successful run always takes the unique greatest next rate among **all** primes. The proof also shows success for the stated precision and cutoff. With a limit below 6,664 selections the program runs out of steps. At any sufficient limit it returns the same factors, terminal product, divisor sum and minimum separation. Every prefix has its correct rank and divisor sum. See the [proof guide](docs/priority-queue.md).
 
 The [interval calculation](lean/NumericalTable.lean) checks the reported integer margins in fourteen blocks after the first three products. Both minima occur at the last selection. The proof of Lemma 6.1 uses a separate certificate of strict growth. Neither mathematical proof depends on running Python.
 
@@ -109,7 +114,7 @@ From the repository root, use Python 3.10 or later with the standard library.
 python -I scripts/verify_all.py --quick
 ```
 
-This checks file digests, the 25 printed floors and the dated 22-row comparison, compares the program in Appendix A with [verify.py](verification/verify.py), and checks all 6,663 prime multipliers against the Lean data. It also regenerates [Extended.lean](lean/Extended.lean) in a temporary directory. The extension adds 857 transitions, making 7,520 in total from 2, to reach the analytic threshold $\log n \ge 74500$. The quick check reads the saved Lean logs without invoking Lean. Use `--lean-only` to rebuild and replay the proofs.
+This checks file digests, the 25 printed floors and the dated 22-row comparison, compares the program in Appendix A with [verify.py](verification/verify.py), and checks all 6,663 prime multipliers against the Lean data. It also regenerates [Extended.lean](lean/Extended.lean) in a temporary directory. The extension adds 857 transitions, making 7,520 in total from 2, to reach the analytic threshold $\log n \ge 74500$. The quick check reads the saved Lean logs without invoking Lean. The [heap-free check](computations/order.py) reconstructs the order by direct sorting at scale $2^{192}$ and scans every rival. Use `--lean-only` to rebuild and replay the proofs.
 
 For a full build, install Elan and a TeX distribution. Add Poppler for margin checks. From the repository root run
 
@@ -125,15 +130,15 @@ The main project contains the analytic sources adapted from Robin1984 and PrimeN
 
 [Palomar v1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000023&version=1) records one declaration, `A279609Registry.criteria`, at [commit `0d578ed`](https://github.com/yxchen-leo/A279609-RH/tree/0d578ed0f8abbd0e4b092d33cd9597bcd878ac56/lean). It combines all three equivalences of Theorem 1.1 (formerly Theorem 1). The Lean proof sources, comparison target and locked dependencies match those in GitHub v1.0.2. The supplementary checks of the first 22 values are separate.
 
-For v1.1.0, [Challenge.lean](lean/Challenge.lean) uses Mathlib alone to specify 13 targets. It contains one deliberate placeholder per statement. The [proof](lean/Solution.lean) imports the manuscript and numerical proofs without importing the specification. The comparison of the scaled sequence goes beyond the original catalogue problem. These additions fall outside the scope of Palomar v1. See the [porting notes](lean/PORTING.md).
+Since v1.1.0, [Challenge.lean](lean/Challenge.lean) uses Mathlib alone to specify 13 targets. It contains one deliberate placeholder per statement. The [proof](lean/Solution.lean) imports the manuscript and numerical proofs without importing the specification. The comparison of the scaled sequence goes beyond the original catalogue problem. These additions fall outside the scope of Palomar v1. See the [porting notes](lean/PORTING.md).
 
-Run `python -I scripts/verify_all.py --lean-only` with [Elan](https://github.com/leanprover/elan) from the repository root. It builds the two Lake targets, replays the 197 modules needed by the proof, checks the axiom dependencies of 147 declarations and compares all thirteen statements against fresh copies. A temporary Lean module checks the [computed data](computations/README.md). See the [Lean instructions](lean/README.md). The Python runtime, heap implementation and SHA-256 are outside the formal proof.
+Run `python -I scripts/verify_all.py --lean-only` with [Elan](https://github.com/leanprover/elan) from the repository root. It builds the two Lake targets, replays the 205 modules needed by the proof, checks the axiom dependencies of 176 declarations and compares all thirteen statements against fresh copies. A temporary Lean module checks the [computed data](computations/README.md) with seven further proofs. The command also compares every factor from the Lean pairing heap and Python’s binary heap. The [Lean proof](lean/README.md) covers the pairing heap. The Python run, file hashes and drawing coordinates have separate reproducibility checks.
 
 ## Manuscript and citation
 
 [main.tex](paper/main.tex) includes the sections, vector diagram and bibliography. See [paper/README.md](paper/README.md) for clean builds and source packaging.
 
-> Chen Yanxi. *The Riemann hypothesis and the Lagarias difference on colossally abundant numbers*. Preprint, revised 21 December 2026. [Earlier Hexagon version 2612.01228v6](https://hexagonmath.org/2612.01228v6).
+> Chen Yanxi. *The Riemann hypothesis and the Lagarias difference on colossally abundant numbers*. Preprint, revised 22 December 2026. [Earlier Hexagon version 2612.01228v6](https://hexagonmath.org/2612.01228v6).
 
 Copyright 2026 Chen Yanxi. All rights reserved for this edition of the manuscript, including its TeX sources and PDF. Earlier [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) grants remain in force. The Lean development, computation programs, verification and build scripts and workflows use [Apache-2.0](LICENSE). See [NOTICE](NOTICE.md) for scope and third-party credits.
 

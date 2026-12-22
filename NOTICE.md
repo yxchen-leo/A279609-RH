@@ -2,13 +2,17 @@
 
 ## Manuscript
 
-*The Riemann hypothesis and the Lagarias difference on colossally abundant numbers* was first issued on 11 December 2026. Copyright 2026 Chen Yanxi. All rights reserved for the edition dated 21 December 2026, including its text, figure, appendix, TeX sources and PDF. The software license below covers the Python program reproduced in Appendix A.
+*The Riemann hypothesis and the Lagarias difference on colossally abundant numbers* was first issued on 11 December 2026. Copyright 2026 Chen Yanxi. All rights reserved for the edition dated 22 December 2026, including its text, figure, appendix, TeX sources and PDF. The software license below covers the Python program reproduced in Appendix A.
 
 Earlier versions, including [Hexagon v5](https://hexagonmath.org/2612.01228v5) and the [corresponding GitHub revision](https://github.com/yxchen-leo/A279609-RH/tree/cb9a2d32f6ccfd371a2b6f5df8189b8ac381e0b6), were distributed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). All rights previously granted under that license continue to apply to material from those versions.
 
 ## Software
 
 Copyright 2026 Chen Yanxi for the new material. The Lean development, computation programs, verification and build scripts and workflows are licensed under the [Apache License, Version 2.0](LICENSE). The manuscript, TeX sources and PDF are excluded from the software license. The [Lean directory](lean/LICENSE-Apache-2.0.txt) includes a second copy of the license. Third-party materials retain their original notices, credits and licenses.
+
+## Historical sequence data
+
+The 22 observed integers come from Gene Ward Smith’s [OEIS A279609](https://oeis.org/A279609), [entry revision 14](https://github.com/oeis/oeisdata/blob/5d3c6f683f5e0f2876df39773b7e49710c4f5f80/seq/A279/A279609.seq), published by [The OEIS Foundation Inc.](https://github.com/oeis/oeisdata) under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The historical data retain those terms. [HistoricalRows.lean](lean/HistoricalRows.lean) transcribes the values in order as integer literals. [The CSV](computations/data/positions.csv) uses one-based ranks and records the formula minus the displayed value. The [comparison](computations/README.md) distinguishes these data from the independently computed floors.
 
 ## Formalization
 

@@ -7,6 +7,7 @@ from subprocess import run
 from tempfile import TemporaryDirectory
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from check_snapshot import run as check_snapshot
 from _project import LEGACY_PDF, PDF, check_list, digest
 
 HERE = Path(__file__).resolve().parent
@@ -74,7 +75,8 @@ if __name__ == "__main__":
     check_files()
     check_appendix()
     check_extension()
-    for name in ("oeis.py", "figure.py", "scaled.py"):
+    check_snapshot()
+    for name in ("order.py", "oeis.py", "figure.py", "scaled.py"):
         run(
             [
                 sys.executable,

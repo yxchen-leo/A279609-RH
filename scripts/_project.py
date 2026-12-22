@@ -161,6 +161,8 @@ def declared(file):
 SUPPLEMENTS = (
     "Indexed", "HarmonicAudit", "LogExpAudit", "FloorsAudit",
     "TableAudit", "OEISAudit", "Scaled",
+    "FigureSupport", "HistoricalRows", "QueueHeap", "QueueInvariant",
+    "QueueRates", "QueueOrder", "QueueCorrect",
 )
 
 
@@ -170,5 +172,5 @@ def audited_names():
         names.extend(declared(mod))
     require(declared("Solution") == list(TARGETS), "Solution target audit order changed")
     names.extend(TARGETS)
-    require(len(names) == len(set(names)) == 147, "Expected 83 + 35 + 16 + 13 declarations")
+    require(len(names) == len(set(names)) == 176, "Expected 83 + 35 + 16 + 4 + 25 + 13 declarations")
     return names

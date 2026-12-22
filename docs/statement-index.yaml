@@ -28,6 +28,24 @@ first_22_positions:
   data_check: scripts/check_positions.py
   data: computations/data/positions.csv
   log: verification/positions.log
+  observed: A279609History.observed
+  differences: A279609History.differences
+  comparison: A279609History.exact_rows
+  source_revision: https://github.com/oeis/oeisdata/blob/5d3c6f683f5e0f2876df39773b7e49710c4f5f80/seq/A279/A279609.seq
+  snapshot_check: scripts/check_snapshot.py
+figure_1:
+  contacts: A279609Figure.contacts
+  strict_inequality: A279609Figure.strict_below
+  coordinates: computations/figure.py
+priority_queue:
+  program: A279609Queue.enumerate
+  soundness: A279609Queue.enumerate_sound
+  fuel_and_output: A279609Queue.execution
+  result: A279609Queue.correctness
+  source: lean/QueueRun.lean
+  comparison: scripts/check_queue.py
+  direct_order: computations/order.py
+  log: verification/queue.log
 first_25_positions:
   additional_inputs: IndexAudit.nextThree
   additional_floors: IndexAudit.extra_terms
@@ -50,6 +68,7 @@ numbered_results:
   Lemma 5.1: A279609PaperReview.lemma8
   Proposition 5.2: A279609Registry.growth
   Lemma 6.1: A279609Finite.lemma10
+  Proposition 6.2: A279609Queue.correctness
   Theorem 7.1: A279609Registry.first_scaled_drop
 equations:
   "(1.1)": A279609Certificate.floor_realGap
@@ -472,42 +491,129 @@ declarations:
   - name: IndexAudit.nonnegative
     file: lean/Scaled.lean
     line: 146
+  - name: A279609Figure.contacts
+    file: lean/FigureSupport.lean
+    line: 25
+  - name: A279609Figure.intercept
+    file: lean/FigureSupport.lean
+    line: 30
+  - name: A279609Figure.strict_below
+    file: lean/FigureSupport.lean
+    line: 38
+  - name: A279609History.exact_rows
+    file: lean/HistoricalRows.lean
+    line: 36
+  - name: A279609Queue.Heap.root_max
+    file: lean/QueueHeap.lean
+    line: 48
+  - name: A279609Queue.Heap.valid_link
+    file: lean/QueueHeap.lean
+    line: 63
+  - name: A279609Queue.Heap.items_link
+    file: lean/QueueHeap.lean
+    line: 71
+  - name: A279609Queue.Heap.valid_pairs
+    file: lean/QueueHeap.lean
+    line: 85
+  - name: A279609Queue.Heap.items_pairs
+    file: lean/QueueHeap.lean
+    line: 92
+  - name: A279609Queue.initial_represents
+    file: lean/QueueInvariant.lean
+    line: 63
+  - name: A279609Queue.Represents.size
+    file: lean/QueueInvariant.lean
+    line: 66
+  - name: A279609Queue.slot_divides
+    file: lean/QueueInvariant.lean
+    line: 87
+  - name: A279609Queue.pop_spec
+    file: lean/QueueInvariant.lean
+    line: 104
+  - name: A279609Queue.push_spec
+    file: lean/QueueInvariant.lean
+    line: 111
+  - name: A279609Queue.halt_of_stops
+    file: lean/QueueInvariant.lean
+    line: 151
+  - name: A279609Queue.emit_of_wins
+    file: lean/QueueInvariant.lean
+    line: 197
+  - name: A279609Queue.Rates.rate_bounds
+    file: lean/QueueRates.lean
+    line: 157
+  - name: A279609Queue.Rates.cutoff_bounds
+    file: lean/QueueRates.lean
+    line: 163
+  - name: A279609Queue.Rates.slot_bounds
+    file: lean/QueueRates.lean
+    line: 167
+  - name: A279609Queue.choose_sound
+    file: lean/QueueRates.lean
+    line: 223
+  - name: A279609Queue.run_sound
+    file: lean/QueueRates.lean
+    line: 252
+  - name: A279609Queue.enumerate_sound
+    file: lean/QueueRates.lean
+    line: 270
+  - name: A279609Queue.Audit.selected_order
+    file: lean/QueueOrder.lean
+    line: 154
+  - name: A279609Queue.Audit.terminal_stop
+    file: lean/QueueOrder.lean
+    line: 162
+  - name: A279609Queue.upper_bound
+    file: lean/QueueCorrect.lean
+    line: 15
+  - name: A279609Queue.wins_of_ladder
+    file: lean/QueueCorrect.lean
+    line: 34
+  - name: A279609Queue.run_spec
+    file: lean/QueueCorrect.lean
+    line: 70
+  - name: A279609Queue.execution
+    file: lean/QueueCorrect.lean
+    line: 93
+  - name: A279609Queue.correctness
+    file: lean/QueueCorrect.lean
+    line: 158
   - name: A279609Registry.criteria
     file: lean/Solution.lean
-    line: 62
+    line: 65
   - name: A279609Registry.all_pairs
     file: lean/Solution.lean
-    line: 72
+    line: 75
   - name: A279609Registry.shifted
     file: lean/Solution.lean
-    line: 79
+    line: 82
   - name: A279609Registry.nonnegative
     file: lean/Solution.lean
-    line: 83
+    line: 86
   - name: A279609Registry.robin_criterion
     file: lean/Solution.lean
-    line: 87
+    line: 90
   - name: A279609Registry.excursions
     file: lean/Solution.lean
-    line: 94
+    line: 97
   - name: A279609Registry.growth
     file: lean/Solution.lean
-    line: 101
+    line: 104
   - name: A279609Registry.exception
     file: lean/Solution.lean
-    line: 110
+    line: 113
   - name: A279609Registry.inputs
     file: lean/Solution.lean
-    line: 132
+    line: 135
   - name: A279609Registry.values
     file: lean/Solution.lean
-    line: 139
+    line: 142
   - name: A279609Registry.deficit
     file: lean/Solution.lean
-    line: 146
+    line: 149
   - name: A279609Registry.first_scaled_drop
     file: lean/Solution.lean
-    line: 151
+    line: 154
   - name: A279609Registry.scaled_failure
     file: lean/Solution.lean
-    line: 161
+    line: 164

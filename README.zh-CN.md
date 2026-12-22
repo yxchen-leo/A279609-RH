@@ -4,11 +4,12 @@
 
 [OEIS A279609](https://oeis.org/A279609) 是否单调不减？论文证明，这个命题与黎曼猜想等价，两者的真值仍然未知。Gene Ward Smith 还提出一个更强的问题，将第 $j$ 项除以 $2^j$ 后，数列是否仍然单调不减？**这个加强版有反例，第一次下降发生在第 24 项到第 25 项。** 原数列在这里仍然增长。
 
-[GitHub v1.1.0](https://github.com/yxchen-leo/A279609-RH/releases/tag/v1.1.0) 收录了 2026 年 12 月 21 日的[论文](paper/)及其 Lean 4.35.0 证明。[16 页 PDF](output/A279609.pdf) 和[可独立编译的 TeX 源码](output/A279609-source.zip) 均含新结论。[Hexagon v6](https://hexagonmath.org/2612.01228v6) 对应的是 [v1.0.2](https://github.com/yxchen-leo/A279609-RH/releases/tag/v1.0.2) 所用的早期论文。
+[GitHub v1.1.1](https://github.com/yxchen-leo/A279609-RH/releases/tag/v1.1.1) 收录了 2026 年 12 月 22 日的[论文](paper/)、[17 页 PDF](output/A279609.pdf)、[可独立编译的 TeX 源码](output/A279609-source.zip) 和 Lean 4.35.0 证明。新增的[命题 6.2](docs/priority-queue.md) 证明了枚举前 6,664 个 CA 数的优先队列算法正确。[Hexagon v6](https://hexagonmath.org/2612.01228v6) 对应的是 [v1.0.2](https://github.com/yxchen-leo/A279609-RH/releases/tag/v1.0.2) 所用的早期论文。
 
 | 阅读目的 | 相关材料 |
 | --- | --- |
 | 理解数学论证 | [证明思路](docs/proof-outline.md) · [论文结论与 Lean 定理对照表](docs/theorem-map.md) |
+| 核查优先队列 | [可执行算法](lean/QueueRun.lean) · [正确性定理](lean/QueueCorrect.lean#L158) · [与 Python 逐项比对](verification/queue.log) |
 | 查看形式化 | [Lean 工程](lean/README.md) · [声明索引](docs/statement-index.yaml) · [登记元数据](formalization.yaml) · [独立题面](lean/Challenge.lean) |
 | 复查结果 | [复现指南](docs/reproducibility.md) · [独立计算](computations/) · [核验记录](verification/) |
 | 引用和了解贡献 | [BibTeX](citation.bib) · [引用信息](CITATION.cff) · [修订历史](HISTORY.md) · [贡献与 AI 使用说明](docs/contributions.md) |
@@ -17,7 +18,7 @@
 
 [OEIS A279609](https://oeis.org/A279609) 按从小到大的顺序取所有 colossally abundant numbers（下称 CA 数），计算调和数表达式与约数和的差，再向下取整。前六项是 0、0、0、2、6、34。整数 $n\gt 1$ 是 CA 数，当且仅当存在 $\varepsilon\gt 0$ 使得函数 $k\mapsto \sigma(k)/k^{1+\varepsilon}$ 在所有整数 $k\gt 1$ 中于 $k=n$ 处取得最大值。若有并列，全部计入。
 
-论文按公式和 CA 数的出现次序计算，输入 2 对应第 1 项。[OEIS 数表](https://oeis.org/A279609/b279609.txt) 从下标 2 开始编号。2026 年 12 月 21 日复查时，第 14 至 22 项的展示值均偏小。第 14 项（OEIS 下标 15）的输入为 367,567,200，公式给出 81,053,642，表中为 81,053,635。详见[前 22 项复算结果](computations/data/positions.csv)和[相应的 Lean 证明](lean/OEISAudit.lean)。
+论文按公式和 CA 数的出现次序计算，输入 2 对应第 1 项。[OEIS 数表](https://oeis.org/A279609/b279609.txt) 从下标 2 开始编号。2026 年 12 月 21 日复查时，第 14 至 22 项的展示值均偏小。第 14 项（OEIS 下标 15）的输入为 367,567,200，公式给出 81,053,642，表中为 81,053,635。Lean 先[按公式证明前 22 项](lean/OEISAudit.lean)，再[逐行证明与固定数据的差值](lean/HistoricalRows.lean#L36)。[复算说明](computations/README.md) 给出了[对照表](computations/data/positions.csv)的来源和原文件核对方法。
 
 用 $H_n$ 表示第 $n$ 个调和数，用 $\sigma(n)$ 表示 $n$ 的所有正约数之和。定义
 
@@ -52,6 +53,12 @@ $$
 
 [引理 6.1](lean/Finite.lean) 证明从 2 到终点 $v$ 恰有 6,664 个 CA 数，之后的每个 CA 数都是 $v$ 的倍数。[枚举证明](lean/Enumeration.lean) 排除了相邻两项之间还有其他 CA 数的可能。6,663 次相邻比较中，取整前有 6,662 次严格增长。唯一的下降发生在 6 到 12 之间，两者取整都为 0。假设黎曼猜想成立，这也是整个序列唯一的下降步。
 
+## 命题 6.2 和优先队列
+
+[可执行程序](lean/QueueRun.lean) 从 1 出发，为不超过 65,536 的 6,542 个素数各保留一个候选项。每次取出上界最大的候选项后，用其下界与其余候选项的最大上界及截断值的上界比较。只有严格胜出时才更新。Lean 还证明了所有更大素数都达不到截断值。
+
+[正确性定理](lean/QueueCorrect.lean#L158) 覆盖全部 6,664 步。每次更新后的乘积恰好是相应项次的 CA 数，保存的约数和正确。允许的选取次数少于 6,664 时，程序用尽步数并返回空结果。上限足够时，它总会返回相同的素因子列表、终点、约数和及最小间隔分子 987584540354195445。详见[证明说明](docs/priority-queue.md)。
+
 [Paper.lean](lean/Paper.lean) 按论文顺序列出首批 83 条声明的陈述和公理依赖。下表列出各部分的源文件。
 
 | 论文内容 | Lean 证明 |
@@ -60,6 +67,8 @@ $$
 | 引理 2.1、2.2、3.1、推论 4.2 和引理 5.1 | [支撑线、上界转移和导数估计](lean/PaperLemmas.lean)、[计算细节](lean/Details.lean) |
 | 式（3.1）和（3.2） | [Robin 上界与振荡估计](lean/RobinProof.lean)、[初始区间](lean/Startup.lean)、[有限 CA 数的上界](lean/RobinRows.lean) |
 | 素数幂分层和引理 4.1 | [分层公式及并列规则](lean/Layers.lean)、[大素数幂估计](lean/A279609.lean) |
+| 图 1 的支撑线 | [在所有不小于 2 的整数中，只有 12 和 60 是接触点](lean/FigureSupport.lean#L25) |
+| 命题 6.2 | [堆不变量](lean/QueueInvariant.lean)、[区间界及选择的正确性](lean/QueueRates.lean)、[分块核验](lean/QueueOrder.lean)、[执行结果](lean/QueueCorrect.lean) |
 | 式（6.1）至（6.3） | [终点与前六项](lean/Numbers.lean)、[截断参数](lean/Cutoff.lean)、[各参数下的极大元](lean/SupportPath.lean) |
 | 级数余项、区间运算和数值表 | [余项](lean/Intervals.lean)、[定向舍入](lean/Rounding.lean)、[素数个数](lean/PrimeCount.lean)、[整数表](lean/NumericalTable.lean) |
 | 推论 1.2、推论 3.3 和定理 7.1 | [下标与次序](lean/Indexed.lean)、[前 22 项](lean/OEISAudit.lean)、[加强版的反例与等价判据](lean/Scaled.lean) |
@@ -88,7 +97,7 @@ $$
 
 [独立题面](lean/Challenge.lean) 只导入 Mathlib，每项声明留一处待证位置供 Comparator 核对。[证明入口](lean/Solution.lean) 导入论文和数值计算的 Lean 证明，不导入题面。加强版的反例超出了原平台题面的范围。
 
-[Palomar v1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000023&version=1) 登记了[提交 `0d578ed`](https://github.com/yxchen-leo/A279609-RH/tree/0d578ed0f8abbd0e4b092d33cd9597bcd878ac56/lean) 中的 `A279609Registry.criteria`。这一条声明包含定理 1.1（原定理 1）的全部三个等价式。GitHub v1.0.2 沿用了相同的 Lean 证明源码、对照目标和固定依赖。v1.1.0 的 13 项对照目标包括加强版的反例。Palomar v1 的记录仍只对应原声明。详见[迁移说明](lean/PORTING.md)。
+[Palomar v1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000023&version=1) 登记了[提交 `0d578ed`](https://github.com/yxchen-leo/A279609-RH/tree/0d578ed0f8abbd0e4b092d33cd9597bcd878ac56/lean) 中的 `A279609Registry.criteria`。这一条声明包含定理 1.1（原定理 1）的全部三个等价式。GitHub v1.0.2 沿用了相同的 Lean 证明源码、对照目标和固定依赖。自 v1.1.0 起，13 项对照目标包括加强版的反例。Palomar v1 的记录仍只对应原声明。详见[迁移说明](lean/PORTING.md)。
 
 ## 如何核验
 
@@ -98,7 +107,7 @@ $$
 python -I scripts/verify_all.py --quick
 ```
 
-快速核验只读取已保存的 Lean 记录，不调用 Lean 编译器。它会比对文件哈希、论文与 Lean 对照表及已保存的核验记录，并重新计算 6,663 步整数比较、前 25 项的取整值、22 行历史数表和图 1。脚本还会在临时目录中重新生成后续 857 步的证明数据，使有限计算与另一条证明所用的解析估计衔接。
+快速核验只读取已保存的 Lean 记录，不调用 Lean 编译器。它会比对文件哈希、论文与 Lean 对照表及已保存的核验记录，并重新计算 6,663 步整数比较、前 25 项的取整值、22 行历史数表和图 1。[另一种复算](computations/order.py) 以 $2^{192}$ 为尺度，直接排序所有合格的素数幂层，再逐步扫描其余候选项，无需调用堆。脚本还会在临时目录中重新生成后续 857 步的证明数据，使有限计算与另一条证明所用的解析估计衔接。
 
 完整核验需要 [Elan](https://github.com/leanprover/elan) 和 pdfLaTeX 或 Tectonic。下列命令还会使用 Poppler 测量页边距。若未安装 Poppler，可以去掉 `--measure`。
 
@@ -106,17 +115,17 @@ python -I scripts/verify_all.py --quick
 python -I scripts/verify_all.py --measure
 ```
 
-如只核查 Lean，可运行 `python -I scripts/verify_all.py --lean-only`。该命令先用 Lake 构建工程，再用 Lean 内核重放证明所需的 197 个本地模块，检查 147 条声明的公理依赖，逐项核对 13 条题面，并用临时模块对照 25 项数据。具体步骤见 [Lean 工程说明](lean/README.md) 和[完整复现指南](docs/reproducibility.md)。
+如只核查 Lean，可运行 `python -I scripts/verify_all.py --lean-only`。该命令先用 Lake 构建工程，再用 Lean 内核重放证明所需的 205 个本地模块，检查 176 条声明的公理依赖，逐项核对 13 条题面，用临时模块的 7 条证明对照 25 项数据，再运行 Lean 和 Python 两个队列并逐项比对。具体步骤见 [Lean 工程说明](lean/README.md) 和[完整复现指南](docs/reproducibility.md)。
 
 如果 Windows 在核对数据时提示无法写入 `ComparePositions.olean`，可按[临时目录说明](docs/reproducibility.md)指定可写目录。主工程已经构建完成时，可以单独重跑 `python -I scripts/check_positions.py`。
 
-[核验记录](lean/Verification.txt) 列出了 147 条声明的公理依赖。[定理对照表](docs/theorem-map.md) 将论文的 13 个编号结论和 17 个编号公式逐一对应到 Lean 源码。两份主定理证明都只依赖 `propext`、`Classical.choice` 和 `Quot.sound`。
+[核验记录](lean/Verification.txt) 列出了 176 条声明的公理依赖。[定理对照表](docs/theorem-map.md) 将论文的 14 个编号结论和 17 个编号公式逐一对应到 Lean 源码。两份主定理证明都只依赖 `propext`、`Classical.choice` 和 `Quot.sound`。
 
-Lean 分 14 块核算前三个乘积之后的数值表，两项最小裕量均出现在最后一步。引理 6.1 另有一组用于证明严格增长的整数数据。Python 程序、堆实现和 SHA-256 哈希由复现脚本另行核对，程序本身未作形式化验证。
+Lean 分 14 块核算前三个乘积之后的数值表，两项最小裕量均出现在最后一步。引理 6.1 另有一组用于证明严格增长的整数数据。Lean 内核验证了配对堆及其枚举算法。Python 的二叉堆实现、历史文件的来源、图中坐标和 SHA-256 摘要通过复现脚本另行核对。
 
 ## 论文与许可
 
-论文修订于 2026 年 12 月 21 日。[LaTeX 主文件](paper/main.tex) 按章节载入正文、矢量图和参考文献。[编译与打包说明](paper/README.md) 介绍了如何从同一份源码生成 PDF 和投稿包。
+论文修订于 2026 年 12 月 22 日。[LaTeX 主文件](paper/main.tex) 按章节载入正文、矢量图和参考文献。[编译与打包说明](paper/README.md) 介绍了如何从同一份源码生成 PDF 和投稿包。
 
 本版论文正文、TeX 源文件和 PDF 的版权归 Chen Yanxi（陈彦熹）所有，保留所有权利。旧版已授予的 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 权利继续有效。Lean 形式化证明、计算程序、核验与构建脚本及工作流采用 [Apache-2.0](LICENSE) 许可。第三方材料保留各自的许可与署名，详见 [NOTICE](NOTICE.md)。
 

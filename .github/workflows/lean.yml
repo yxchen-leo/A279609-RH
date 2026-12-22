@@ -14,9 +14,17 @@ on:
       - 'scripts/check_axioms.py'
       - 'scripts/check_comparator.py'
       - 'scripts/check_positions.py'
+      - 'scripts/check_snapshot.py'
+      - 'scripts/check_queue.py'
+      - 'scripts/RunQueue.lean'
+      - 'scripts/CheckDependencies.lean'
+      - 'computations/finite.py'
+      - 'verification/verify.py'
+      - 'verification/integer-check.txt'
       - 'computations/scaled.py'
       - 'computations/oeis.py'
       - 'paper/sections/07-intervals.tex'
+      - 'paper/sections/08-formalization.tex'
       - 'computations/data/positions.csv'
       - 'scripts/verify_all.py'
       - '.github/workflows/lean.yml'
@@ -33,9 +41,17 @@ on:
       - 'scripts/check_axioms.py'
       - 'scripts/check_comparator.py'
       - 'scripts/check_positions.py'
+      - 'scripts/check_snapshot.py'
+      - 'scripts/check_queue.py'
+      - 'scripts/RunQueue.lean'
+      - 'scripts/CheckDependencies.lean'
+      - 'computations/finite.py'
+      - 'verification/verify.py'
+      - 'verification/integer-check.txt'
       - 'computations/scaled.py'
       - 'computations/oeis.py'
       - 'paper/sections/07-intervals.tex'
+      - 'paper/sections/08-formalization.tex'
       - 'computations/data/positions.csv'
       - 'scripts/verify_all.py'
       - '.github/workflows/lean.yml'
@@ -64,5 +80,5 @@ jobs:
           lint: "false"
           use-mathlib-cache: "true"
           use-github-cache: "false"
-      - name: Build, replay, inspect axioms and compare thirteen statements
+      - name: Build, replay, inspect axioms, compare statements and run the queue
         run: python3 -I -B -u scripts/verify_all.py --lean-only

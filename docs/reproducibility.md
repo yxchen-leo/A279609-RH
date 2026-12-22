@@ -12,6 +12,8 @@ python -I scripts/verify_all.py --quick
 
 This checks the release hashes, local documentation links, manuscript references, theorem index, recorded checks and expanded source archive. It also reruns the [integer and rational calculations](../computations/). It reads the stored Lean logs without invoking Lean.
 
+After v1.1.1, the quick check also scans Lean sources throughout the repository, including standalone drivers under `scripts/`. It checks module headers, line limits and the size of the Challenge file. Run `python -I scripts/check_sources.py` for this check alone and `python -I scripts/test_sources.py` for the regression cases. The scan uses Git in a checkout and walks the files in a source archive. It skips `.lake` and `.git`. The full build runs the queue driver. The [Palomar preflight](https://submit.palomar-registry.org/llms.txt) checks the repository against the registry requirements.
+
 ## Full check
 
 Install [Elan](https://github.com/leanprover/elan) and either pdfLaTeX with the [required packages](../paper/macros.tex) or [Tectonic](https://tectonic-typesetting.github.io/). Install Poppler's `pdfinfo` and `pdftoppm` for margin measurements. The initial Lake build needs network access to fetch the pinned dependencies. Optionally run `lake exe cache get` inside `lean` before returning to the repository root. Use separate Lake build directories for Lean 4.35.0 and the archived Lean 4.33.1 project.

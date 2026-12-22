@@ -28,6 +28,7 @@ from _project import (
 )
 from check_comparator import independent_target
 from check_positions import CHECKS, comparison
+from check_sources import run as check_lean_sources
 from package_arxiv import expand
 from package_arxiv import run as check_package
 
@@ -321,6 +322,7 @@ def run(write=False):
     check_map()
     check_records()
     files = release_files()
+    check_lean_sources(inventory=files)
     check_navigation(files)
     current = inventory(files)
     if write:

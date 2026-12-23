@@ -17,11 +17,11 @@ sources:
 - title: The Riemann hypothesis and the Lagarias difference on colossally abundant numbers
   authors:
   - Chen Yanxi
-  id: https://github.com/yxchen-leo/A279609-RH/blob/v1.1.1/output/A279609.pdf
+  id: https://github.com/yxchen-leo/A279609-RH/blob/main/output/A279609.pdf
   type: paper
   relationship: formalizes
   location: Sections 1 through 8, in particular Theorems 1.1 and 7.1 and Corollaries 1.2 and 3.3
-  note: 22 December 2026 manuscript. The preprint and its Lean development were prepared together. The
+  note: 24 December 2026 manuscript. The preprint and its Lean development were prepared together. The
     paper, PDF and TeX have separate copyright.
 - title: OEIS A279609
   authors:
@@ -108,16 +108,16 @@ automation:
     framework: OpenAI Codex
     models:
     - gpt-6.3-astra
-    tool_setup: 21 and 22 December revisions. Lean 4.35.0, pinned Mathlib, Lean kernel replay, Python and TeX.
+    tool_setup: 21, 22 and 24 December revisions. Lean 4.35.0, pinned Mathlib, Lean kernel replay, Python and TeX.
   notes: Chen Yanxi directed the project. OpenAI Codex helped develop the arguments, write and test the
     Lean and Python code, port the project and draft most of the text. The model identifier refers to
-    the revisions of 21 and 22 December. Earlier editions credit OpenAI Codex without a verified variant here.
+    the revisions of 21, 22 and 24 December. Earlier editions credit OpenAI Codex without a verified variant here.
 status:
   scope: Thirteen independent targets covering Theorem 1.1, its indexing and sign consequences, the Robin
     condition, the negative excursions, the quantitative growth estimate, the unique exceptional pair
     under RH, and the exact scaled counterexample in Theorem 7.1. The statement holes reside in Challenge
     alone. Solution and its entire proof closure exclude Challenge. Further theorems cover Proposition
-    6.2, the two contacts in Figure 1 and all differences from the fixed 22 integers in Section 8.
+    6.2, the two contacts in Figure 1 and all differences from the fixed 22 integers in Section 8. The thirteen targets do not depend on that historical table.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:

@@ -1,10 +1,10 @@
 # OEIS A279609 的单调不减性与黎曼猜想
 
-**Chen Yanxi** · [英文论文](output/A279609.pdf) · [Lean 证明](lean/Paper.lean) · [Hexagon](https://hexagonmath.org/2612.01228) · [Palomar](https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000023&version=1) · [发行版](https://github.com/yxchen-leo/A279609-RH/releases) · [English](README.md)
+**Chen Yanxi** · [英文论文](output/A279609.pdf) · [Lean 证明](lean/Paper.lean) · [Hexagon v7](https://hexagonmath.org/2612.01228v7) · [Palomar v1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000023&version=1) · [发行版](https://github.com/yxchen-leo/A279609-RH/releases) · [English](README.md)
 
 [OEIS A279609](https://oeis.org/A279609) 是否单调不减？论文证明，这个命题与黎曼猜想等价，两者的真值仍然未知。Gene Ward Smith 还提出一个更强的问题，将第 $j$ 项除以 $2^j$ 后，数列是否仍然单调不减？**这个加强版有反例，第一次下降发生在第 24 项到第 25 项。** 原数列在这里仍然增长。
 
-[GitHub v1.1.1](https://github.com/yxchen-leo/A279609-RH/releases/tag/v1.1.1) 收录了 2026 年 12 月 22 日的[论文](paper/)、[17 页 PDF](output/A279609.pdf)、[可独立编译的 TeX 源码](output/A279609-source.zip) 和 Lean 4.35.0 证明。新增的[命题 6.2](docs/priority-queue.md) 证明了枚举前 6,664 个 CA 数的优先队列算法正确。[Hexagon v6](https://hexagonmath.org/2612.01228v6) 对应的是 [v1.0.2](https://github.com/yxchen-leo/A279609-RH/releases/tag/v1.0.2) 所用的早期论文。
+仓库修订版 v1.1.2（2026 年 12 月 24 日）包含[17 页论文](output/A279609.pdf)、[分章源码](paper/)、[可独立编译的 TeX 源码](output/A279609-source.zip) 和 Lean 4.35.0 证明。[GitHub v1.1.1](https://github.com/yxchen-leo/A279609-RH/releases/tag/v1.1.1) 和 [Hexagon v7](https://hexagonmath.org/2612.01228v7) 收录 12 月 22 日稿，其中[命题 6.2](docs/priority-queue.md) 证明了枚举前 6,664 个 CA 数的优先队列算法正确。
 
 | 阅读目的 | 相关材料 |
 | --- | --- |
@@ -99,6 +99,8 @@ $$
 
 [Palomar v1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000023&version=1) 登记了[提交 `0d578ed`](https://github.com/yxchen-leo/A279609-RH/tree/0d578ed0f8abbd0e4b092d33cd9597bcd878ac56/lean) 中的 `A279609Registry.criteria`。这一条声明包含定理 1.1（原定理 1）的全部三个等价式。GitHub v1.0.2 沿用了相同的 Lean 证明源码、对照目标和固定依赖。自 v1.1.0 起，13 项对照目标包括加强版的反例。Palomar v1 的记录仍只对应原声明。详见[迁移说明](lean/PORTING.md)。
 
+单独送审的 Lean 版本保留这 13 项声明和证明，也保留队列正确性与图中两个精确接触点的证明。第 8 节说明了为什么这 13 项都不依赖[历史表格的逐行核对](lean/HistoricalRows.lean)。论文、历史数据和外部复算程序留在完整仓库，分别遵循[各自的许可与署名说明](NOTICE.md)。
+
 ## 如何核验
 
 在仓库根目录运行以下命令。快速核验使用 Python 3.10 或更高版本的标准库。在 Git 工作区内，脚本通过 Git 列出受版本控制的 Lean 文件。下载源码压缩包后解压运行则无需 Git。
@@ -127,7 +129,7 @@ Lean 分 14 块核算前三个乘积之后的数值表，两项最小裕量均�
 
 ## 论文与许可
 
-论文修订于 2026 年 12 月 22 日。[LaTeX 主文件](paper/main.tex) 按章节载入正文、矢量图和参考文献。[编译与打包说明](paper/README.md) 介绍了如何从同一份源码生成 PDF 和投稿包。
+论文修订于 2026 年 12 月 24 日。[LaTeX 主文件](paper/main.tex) 按章节载入正文、矢量图和参考文献。[编译与打包说明](paper/README.md) 介绍了如何从同一份源码生成 PDF 和投稿包。
 
 本版论文正文、TeX 源文件和 PDF 的版权归 Chen Yanxi（陈彦熹）所有，保留所有权利。旧版已授予的 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 权利继续有效。Lean 形式化证明、计算程序、核验与构建脚本及工作流采用 [Apache-2.0](LICENSE) 许可。第三方材料保留各自的许可与署名，详见 [NOTICE](NOTICE.md)。
 

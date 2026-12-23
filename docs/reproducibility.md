@@ -1,6 +1,6 @@
 # Reproducing the results
 
-To reproduce [v1.1.1](https://github.com/yxchen-leo/A279609-RH/tree/v1.1.1), check out that tag and run the commands below from the repository root. On systems where Python 3 is installed as `python3`, replace `python` with `python3`. The [archived Lean 4.33.1 project](https://github.com/yxchen-leo/A279609-RH/tree/684a7afcbaf3cdcb6c90878c0b9fcc74439cb873) has its own instructions and dependencies.
+To reproduce this working revision (v1.1.2), run the commands below from the repository root. On systems where Python 3 is installed as `python3`, replace `python` with `python3`. The [archived Lean 4.33.1 project](https://github.com/yxchen-leo/A279609-RH/tree/684a7afcbaf3cdcb6c90878c0b9fcc74439cb873) has its own instructions and dependencies.
 
 ## Quick check
 
@@ -50,7 +50,7 @@ The last four commands require the completed build. Use `--direct` only when the
 - The [dated comparison](../computations/README.md) gives an immutable source, both digests and optional checks against original bytes. The proof of the 22 signed differences applies to explicit integers.
 - Read the [Lean instructions](../lean/README.md) for the specification, proof and replay. Check the [recorded results](../verification/) for expected counts and axiom sets.
 - The [expanded source](../output/A279609-source.zip) must contain exactly one `main.tex` equal to the expanded modular source. Different TeX versions can produce different PDF bytes. Compare the content and layout of local builds separately from the hashes of the distributed files.
-- The local type comparison imports `Solution` and asks Lean to apply each of its thirteen proofs to the independently restated type in a fresh namespace. The [Palomar registry](https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000023&version=1) reports the external comparison for its own registered version.
+- The local type comparison imports `Solution` and asks Lean to apply each of its thirteen proofs to the independently restated type in a fresh namespace. The [Palomar registry](https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000023&version=1) reports the external comparison for its own registered version. For a Lean-only comparison, remove the import of `HistoricalRows` in `lean/Solution.lean`, the associated Lake root and that file alone from the Lean sources. This leaves the independent specification, all thirteen proofs and the queue implementation intact. Use the full tree here for the record checks below.
 
 ## Temporary build files on Windows
 
@@ -66,7 +66,7 @@ For a completed main build, `python -I scripts/check_positions.py` reruns the da
 ## Preparing a release
 
 1. Review source changes and update [HISTORY.md](../HISTORY.md). Maintain the paper on `main` only. Preserve existing direct links to the appendix and PDF.
-2. For manuscript changes, run `python -I scripts/package_arxiv.py` and `python -I scripts/build_paper.py --engine pdflatex --archive --publish`. For the PDF in this release we used `--engine tectonic` with `SOURCE_DATE_EPOCH=1797897600` (22 December 2026, 00:00 UTC). See the [paper guide](../paper/README.md). Recheck both builds and inspect every page.
+2. For manuscript changes, run `python -I scripts/package_arxiv.py` and `python -I scripts/build_paper.py --engine pdflatex --archive --publish`. For the PDF of this revision we used `--engine tectonic` with `SOURCE_DATE_EPOCH=1798070400` (24 December 2026, 00:00 UTC). See the [paper guide](../paper/README.md). Recheck both builds and inspect every page.
 3. For changed proofs, review the target, update [Lean checksums](../lean/SHA256SUMS) and the declaration index and registry metadata, then rerun the Lean checks. Refresh each affected record from actual command output, excluding local account information.
 4. After reviewing the changes, run `python -I scripts/check_repository.py --write` to update the inventory. Inspect the diff and rerun the full check. Writing hashes records the reviewed bytes. It does not prove a theorem.
 

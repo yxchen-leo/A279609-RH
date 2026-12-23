@@ -1,4 +1,6 @@
 Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Checked module headers and source limits for 210 Lean files.
+Lean confirmed 210 module headers.
 Using the caller's existing LEAN_PATH and previously built objects.
 Read 205 modules with 147 direct imports outside this group
 10976 imported modules. No project overlap.

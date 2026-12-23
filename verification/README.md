@@ -1,6 +1,6 @@
 # Verification records
 
-The v1.1.1 release includes the [manuscript](../output/A279609.pdf) and a copy of [A279609-source.zip](../output/A279609-source.zip) named `paper-source.zip`. The [manifest](manifest.json) records the hashes, Lean toolchain, Mathlib revision and thirteen comparison targets. It excludes itself. See the [reproduction guide](../docs/reproducibility.md) to repeat the checks.
+Repository revision v1.1.2 contains the [manuscript](../output/A279609.pdf) and its [standalone TeX source archive](../output/A279609-source.zip). The [manifest](manifest.json) records the hashes, Lean toolchain, Mathlib revision and thirteen comparison targets. It excludes itself. See the [reproduction guide](../docs/reproducibility.md) to repeat the checks.
 
 | Record | Scope |
 | --- | --- |

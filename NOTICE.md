@@ -2,7 +2,7 @@
 
 ## Manuscript
 
-*The Riemann hypothesis and the Lagarias difference on colossally abundant numbers* was first issued on 11 December 2026. Copyright 2026 Chen Yanxi. All rights reserved for the edition dated 22 December 2026, including its text, figure, appendix, TeX sources and PDF. The software license below covers the Python program reproduced in Appendix A.
+*The Riemann hypothesis and the Lagarias difference on colossally abundant numbers* was first issued on 11 December 2026. Copyright 2026 Chen Yanxi. All rights reserved for the editions dated 22 and 24 December 2026, including their text, figure, appendix, TeX sources and PDF. The software license below covers the Python program reproduced in Appendix A.
 
 Earlier versions, including [Hexagon v5](https://hexagonmath.org/2612.01228v5) and the [corresponding GitHub revision](https://github.com/yxchen-leo/A279609-RH/tree/cb9a2d32f6ccfd371a2b6f5df8189b8ac381e0b6), were distributed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). All rights previously granted under that license continue to apply to material from those versions.
 

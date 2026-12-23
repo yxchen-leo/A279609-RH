@@ -1,6 +1,6 @@
 # Scope and provenance of the Lean project
 
-The [original Palomar entry](https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000023&version=1) records the [conjunction](https://github.com/yxchen-leo/A279609-RH/blob/0d578ed0f8abbd0e4b092d33cd9597bcd878ac56/lean/Challenge.lean) of the three equivalences in Theorem 1.1. The comparison described below is for the current GitHub release. Its twelve further targets are outside the original entry.
+The [original Palomar entry](https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000023&version=1) records the [conjunction](https://github.com/yxchen-leo/A279609-RH/blob/0d578ed0f8abbd0e4b092d33cd9597bcd878ac56/lean/Challenge.lean) of the three equivalences in Theorem 1.1. The comparison described below is for the 24 December repository revision. Its twelve further targets are outside the original entry.
 
 [Challenge.lean](Challenge.lean) uses Mathlib alone. Each of the thirteen statements has a deliberate `sorry` in the specification. [Solution.lean](Solution.lean) never imports the specification. It uses the integer translation law for the floor to identify the two formulas for each term. The [comparison configuration](comparator.json) lists the thirteen target names in order and the three permitted axioms.
 

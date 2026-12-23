@@ -5,7 +5,8 @@ Scope
 The original labels (1 to 10) in this manual refer to Hexagon v5.
 See ../docs/theorem-map.md for the current 14 numbered results and
 17 equations. In particular, the former Theorem 1 is Theorem 1.1.
-The current paper and proofs are archived with GitHub release v1.1.1.
+The current paper and proofs are in repository revision v1.1.2. The
+22 December manuscript remains archived with GitHub release v1.1.1.
 https://github.com/yxchen-leo/A279609-RH/tree/v1.1.1/paper
 A279609Paper.main in Paper.lean follows the order of the manuscript. The
 file prints the types and axiom dependencies of 83 declarations, including
@@ -153,7 +154,8 @@ arbitrary constant and an eventual upper bound. The original is licensed
 under Apache 2.0. Replay.lean adapts Lean 4.33.1's LeanChecker.lean by
 Kim Morrison and Sebastian Ullrich, under Apache 2.0. The Apache license
 is included. Consult the paper for the mathematical sources and AI
-disclosure. Chen Yanxi reserves all rights to the 22 December manuscript. Earlier
+disclosure. Chen Yanxi reserves all rights to the 22 and 24 December manuscripts.
+Earlier
 CC BY 4.0 grants remain in force for the material from those editions.
 See ../NOTICE.md for the scope of each license. Third-party software
 retains its own licenses.

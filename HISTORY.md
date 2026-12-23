@@ -2,6 +2,12 @@
 
 The [manuscript](paper/main.tex) on `main` is the source for the [PDF](output/A279609.pdf) and [submission archive](output/A279609-source.zip). GitHub dates refer to releases. Hexagon dates refer to manuscript revisions. [Hexagon](https://hexagonmath.org/2612.01228) lists the public versions.
 
+## Repository revision v1.1.2 · 24 December 2026
+
+[Section 8](paper/sections/08-formalization.tex) specifies the quantifiers in the first equivalence and explains why the thirteen comparison targets need no historical observations. The Lean-only archive retains the queue proof and the figure contact proofs. The manuscript, independent arithmetic checks and dated table remain available here with their separate [reuse terms](NOTICE.md). The proof sources and the thirteen statements are unchanged from the preceding main revision.
+
+The [22 December manuscript on Hexagon](https://hexagonmath.org/2612.01228v7) remains available as v7. The published [Palomar v1 entry](https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000023&version=1) records one declaration.
+
 ## GitHub release v1.1.1 · 22 December 2026
 
 [Proposition 6.2](paper/sections/06-finite.tex) proves correctness of an [executable priority queue](lean/QueueRun.lean). The [Lean proof](docs/priority-queue.md) covers all 6,664 selections, the exact product and divisor sum at every step, and the final cutoff. A separate [execution check](verification/queue.log) compares the Lean and Python programs with the recorded multipliers.

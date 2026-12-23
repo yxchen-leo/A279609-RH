@@ -1,10 +1,10 @@
 # OEIS A279609 and the Riemann hypothesis
 
-**Chen Yanxi** · [Read the paper](output/A279609.pdf) · [Lean proof](lean/Paper.lean) · [Hexagon](https://hexagonmath.org/2612.01228) · [Palomar](https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000023&version=1) · [Releases](https://github.com/yxchen-leo/A279609-RH/releases) · [中文说明](README.zh-CN.md)
+**Chen Yanxi** · [Read the paper](output/A279609.pdf) · [Lean proof](lean/Paper.lean) · [Hexagon v7](https://hexagonmath.org/2612.01228v7) · [Palomar v1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000023&version=1) · [Releases](https://github.com/yxchen-leo/A279609-RH/releases) · [中文说明](README.zh-CN.md)
 
 Does the sequence in [OEIS A279609](https://oeis.org/A279609) ever decrease? It never decreases if and only if the Riemann hypothesis holds. Gene Ward Smith also asked about the sequence obtained by dividing the term at position $j$ by $2^j$. **That sequence first decreases from position 24 to 25.** The unscaled term increases across this step. The ordinary conjecture and the Riemann hypothesis remain open.
 
-[GitHub v1.1.1](https://github.com/yxchen-leo/A279609-RH/releases/tag/v1.1.1) includes the [22 December 2026 manuscript](paper/), [17-page PDF](output/A279609.pdf), [standalone TeX archive](output/A279609-source.zip) and Lean 4.35.0 proofs. [Proposition 6.2](docs/priority-queue.md) verifies the executable priority queue that generates the first 6,664 colossally abundant numbers. [Hexagon v6](https://hexagonmath.org/2612.01228v6) corresponds to the earlier manuscript issued with [v1.0.2](https://github.com/yxchen-leo/A279609-RH/releases/tag/v1.0.2).
+This repository revision (v1.1.2, 24 December 2026) includes the [17-page manuscript](output/A279609.pdf), [modular source](paper/), [standalone TeX archive](output/A279609-source.zip) and Lean 4.35.0 proofs. [GitHub v1.1.1](https://github.com/yxchen-leo/A279609-RH/releases/tag/v1.1.1) and [Hexagon v7](https://hexagonmath.org/2612.01228v7) contain the 22 December manuscript, including the [proof of priority queue correctness](docs/priority-queue.md) for the first 6,664 colossally abundant numbers.
 
 | Goal | Start here |
 | --- | --- |
@@ -134,13 +134,15 @@ The main project contains the analytic sources adapted from Robin1984 and PrimeN
 
 Since v1.1.0, [Challenge.lean](lean/Challenge.lean) uses Mathlib alone to specify 13 targets. It contains one deliberate placeholder per statement. The [proof](lean/Solution.lean) imports the manuscript and numerical proofs without importing the specification. The comparison of the scaled sequence goes beyond the original catalogue problem. These additions fall outside the scope of Palomar v1. See the [porting notes](lean/PORTING.md).
 
+A Lean-only submission contains the same 13 statements and proofs. Section 8 explains why the statement comparison can omit [HistoricalRows.lean](lean/HistoricalRows.lean). The archive retains the queue proof and both figure contacts. The manuscript, historical data and external tests stay in the full repository under the [terms for each component](NOTICE.md).
+
 Run `python -I scripts/verify_all.py --lean-only` with [Elan](https://github.com/leanprover/elan) from the repository root. It builds the two Lake targets, replays the 205 modules needed by the proof, checks the axiom dependencies of 176 declarations and compares all thirteen statements against fresh copies. A temporary Lean module checks the [computed data](computations/README.md) with seven further proofs. The command also compares every factor from the Lean pairing heap and Python’s binary heap. The [Lean proof](lean/README.md) covers the pairing heap. The Python run, file hashes and drawing coordinates have separate reproducibility checks.
 
 ## Manuscript and citation
 
 [main.tex](paper/main.tex) includes the sections, vector diagram and bibliography. See [paper/README.md](paper/README.md) for clean builds and source packaging.
 
-> Chen Yanxi. *The Riemann hypothesis and the Lagarias difference on colossally abundant numbers*. Preprint, revised 22 December 2026. [Earlier Hexagon version 2612.01228v6](https://hexagonmath.org/2612.01228v6).
+> Chen Yanxi. *The Riemann hypothesis and the Lagarias difference on colossally abundant numbers*. Preprint, revised 24 December 2026. [Earlier Hexagon version 2612.01228v7](https://hexagonmath.org/2612.01228v7).
 
 Copyright 2026 Chen Yanxi. All rights reserved for this edition of the manuscript, including its TeX sources and PDF. Earlier [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) grants remain in force. The Lean development, computation programs, verification and build scripts and workflows use [Apache-2.0](LICENSE). See [NOTICE](NOTICE.md) for scope and third-party credits.
 

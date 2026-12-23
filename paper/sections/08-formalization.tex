@@ -1,7 +1,7 @@
 \section{Reproducibility and formal verification}\label{rep}
 The Python program in Appendix~\ref{code} and the executable Lean
 queue both generate the prime factors from scratch. The list in
-\texttt{A279609.lean}, allows the kernel to check the finite
+\texttt{A279609.lean} allows the kernel to check the finite
 inequalities in blocks. We compare the two outputs with this list and
 describe which comparisons the kernel checks.
 
@@ -226,15 +226,17 @@ their axioms. The
 \href{https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/48951771758}{archived Palomar check}
 compared \texttt{A279609Registry.criteria} with an independent
 statement of Theorem~\ref{main} at the registered revision.
-The present comparison has thirteen targets, including
-Corollaries~\ref{sign} and~\ref{hthree}, and the first failure of
-doubling in Theorem~\ref{scaled}. The formal enumeration starts
-at index zero. Its index 23 refers to position 24 in the paper.
-The additional proofs include the two exact contacts of
-Figure~\ref{fig:support} in \texttt{FigureSupport.lean}.
-The queue proof concerns the Lean implementation. Checks of
-the archived bytes, the Python execution and the plotted coordinates
-are separate reproducibility tests.
+The first equivalence quantifies over every pair \(m<n\) in
+\(\CA\), including tied maximizers, and compares the integer floors
+\(F(m)\le F(n)\). The present comparison has thirteen targets,
+including Corollaries~\ref{sign} and~\ref{hthree} and the first
+failure of doubling in Theorem~\ref{scaled}. Lean index 23 denotes
+position 24 here. None of the targets depends on the historical
+table. A separate Lean archive can therefore omit that table and
+the manuscript. The full repository also supplies the table proof,
+the two exact contacts in Figure~\ref{fig:support} and the proof
+for the executable Lean queue. Tests of archived bytes, Python
+execution and plotted coordinates are separate.
 
 \block{Provenance and use of AI}
 The \href{https://github.com/lefttosolve2/open-math-agents/pull/124977}{Lean statement}
@@ -251,6 +253,6 @@ Corollary~\ref{hthree} identifies its strength. The scaled sequence
 in Theorem~\ref{scaled} lies outside the catalogue statement.
 OpenAI Codex helped develop the arguments, generate and test the Lean
 and Python code, and write most of the English text. The revisions of
-21 and 22 December used \texttt{gpt-6.3-astra}. Chen Yanxi has checked and
+21, 22 and 24 December used \texttt{gpt-6.3-astra}. Chen Yanxi has checked and
 understood part of the manuscript. The remaining parts have not
 undergone human mathematical verification.

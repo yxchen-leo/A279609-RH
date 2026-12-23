@@ -1,6 +1,6 @@
 # Scope and provenance of the Lean project
 
-The [original Palomar entry](https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000023&version=1) records the [conjunction](https://github.com/yxchen-leo/A279609-RH/blob/0d578ed0f8abbd0e4b092d33cd9597bcd878ac56/lean/Challenge.lean) of the three equivalences in Theorem 1.1. The comparison described below is for the current GitHub release. Its twelve further targets are outside the original entry.
+The [original Palomar entry](https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000023&version=1) records the [conjunction](https://github.com/yxchen-leo/A279609-RH/blob/0d578ed0f8abbd0e4b092d33cd9597bcd878ac56/lean/Challenge.lean) of the three equivalences in Theorem 1.1. The comparison described below is for the present Lean snapshot. Its twelve further targets are outside the original entry.
 
 [Challenge.lean](Challenge.lean) uses Mathlib alone. Each of the thirteen statements has a deliberate `sorry` in the specification. [Solution.lean](Solution.lean) never imports the specification. It uses the integer translation law for the floor to identify the two formulas for each term. The [comparison configuration](comparator.json) lists the thirteen target names in order and the three permitted axioms.
 
@@ -12,7 +12,7 @@ Under RH the proof obtains Robin’s inequality at both endpoints of each suffic
 
 The scaled comparison uses rational numbers and quantifies over every exponent offset. For the sequence starting at position 1, its first decrease has Lean index 23. More generally, dropping `start` initial terms with `start ≤ 23` makes it index `23 - start`. This range keeps both terms of the counterexample. The ordinary unscaled criterion allows deletion of *any* finite prefix.
 
-See the [numbering table](../docs/theorem-map.md), the [manuscript](../output/A279609.pdf) and the [scope metadata](../formalization.yaml). The 205 proof modules include the arithmetic, indexing and [priority queue](../docs/priority-queue.md) proofs. The kernel checks all 22 signed differences for explicit data and both contacts in the figure. File provenance, rendering, Python execution and novelty lie outside the kernel check. The [Lean 4.33.1 archive](https://github.com/yxchen-leo/A279609-RH/tree/684a7afcbaf3cdcb6c90878c0b9fcc74439cb873/lean) concerns the earlier equivalences. Keep separate toolchains and build directories.
+See the [numbering table](https://github.com/yxchen-leo/A279609-RH/blob/3d02388e5425b7304b047733e0febdd7c00f11d2/docs/theorem-map.md), the [manuscript](https://github.com/yxchen-leo/A279609-RH/blob/3d02388e5425b7304b047733e0febdd7c00f11d2/output/A279609.pdf) and the [scope metadata](../formalization.yaml). The 204 proof modules include the arithmetic, indexing and [priority queue](https://github.com/yxchen-leo/A279609-RH/blob/3d02388e5425b7304b047733e0febdd7c00f11d2/docs/priority-queue.md) proofs. This snapshot covers both contacts in the figure. The separate check of 22 historical values stays in the companion repository. File provenance, rendering, Python execution and novelty lie outside the kernel check. The [Lean 4.33.1 archive](https://github.com/yxchen-leo/A279609-RH/tree/684a7afcbaf3cdcb6c90878c0b9fcc74439cb873/lean) concerns the earlier equivalences. Keep separate toolchains and build directories.
 
 ## Toolchain and sources
 
@@ -28,10 +28,11 @@ lake env lean Solution.lean
 ```
 
 The first command is optional. For a machine with limited RAM set
-`LEAN_NUM_THREADS` to a small number. See [README.txt](README.txt)
-for the detailed manuscript map and replay commands. From the repository
-root, `python -I scripts/verify_all.py --lean-only` replays the full proof,
-checks the axioms and compares the thirteen independent statements.
+`LEAN_NUM_THREADS` to a small number. See [README.txt](https://github.com/yxchen-leo/A279609-RH/blob/3d02388e5425b7304b047733e0febdd7c00f11d2/lean/README.txt)
+for the detailed manuscript map and replay commands. For a full replay and the separate arithmetic checks, run
+`python -I scripts/verify_all.py --lean-only` in the linked companion
+repository at the manuscript revision. That repository also includes the
+separate module for the comparison with the historical values.
 
 ## Adapted libraries
 
@@ -63,7 +64,7 @@ uses `abel`. No omitted declaration is supplied as an assumption. See
 
 Chen Yanxi directed the project. OpenAI Codex developed the mathematical
 arguments, wrote and tested the code, drafted most of the paper and
-performed this port. As reported in [Section 8](../paper/sections/08-formalization.tex),
+performed this port. As reported in [Section 8](https://github.com/yxchen-leo/A279609-RH/blob/3d02388e5425b7304b047733e0febdd7c00f11d2/paper/sections/08-formalization.tex),
 Chen Yanxi has checked and understood part of the manuscript. The rest
 has not undergone human mathematical verification. No independent peer
 review is claimed.

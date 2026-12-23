@@ -56,7 +56,6 @@ roots = [
   "OEISAudit",
   "Scaled",
   "FigureSupport",
-  "HistoricalRows",
   "QueueHeap",
   "QueueRun",
   "QueueInvariant",

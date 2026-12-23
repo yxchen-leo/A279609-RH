@@ -2,7 +2,6 @@ module
 
 public import Scaled
 public import FigureSupport
-public import HistoricalRows
 public import QueueCorrect
 
 /-!

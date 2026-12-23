@@ -1,13 +1,13 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
 version: v0.4
 project:
   name: The Riemann hypothesis and the Lagarias difference on colossally abundant numbers
-  description: We prove that nondecrease of OEIS A279609, even after deleting any fixed finite prefix,
-    is equivalent to the Riemann hypothesis (RH). The real Lagarias difference on the colossally abundant
-    numbers is bounded below exactly under RH. The stronger suggestion that the j-th floor divided by
-    two to the power j is nondecreasing is false. Its first decrease is from position 24 to 25. Neither
-    the unscaled conjecture nor RH is decided. We also verify the executable priority queue that
-    produces the finite enumeration, including its cutoff and each of its 6664 selections.
+  description: We prove that nondecrease of OEIS A279609, even after deleting any fixed finite prefix, is
+    equivalent to the Riemann hypothesis (RH). The real Lagarias difference on the colossally abundant numbers
+    is bounded below exactly under RH. The stronger suggestion that the j-th floor divided by two to the
+    power j is nondecreasing is false. Its first decrease is from position 24 to 25. Neither the unscaled
+    conjecture nor RH is decided. We also verify the executable priority queue that produces the finite
+    enumeration, including its cutoff and each of its 6664 selections.
   authors:
   - Chen Yanxi
   responsible_maintainers:
@@ -17,12 +17,13 @@ sources:
 - title: The Riemann hypothesis and the Lagarias difference on colossally abundant numbers
   authors:
   - Chen Yanxi
-  id: https://github.com/yxchen-leo/A279609-RH/blob/v1.1.1/output/A279609.pdf
+  id: https://github.com/yxchen-leo/A279609-RH/blob/3d02388e5425b7304b047733e0febdd7c00f11d2/output/A279609.pdf
   type: paper
   relationship: formalizes
   location: Sections 1 through 8, in particular Theorems 1.1 and 7.1 and Corollaries 1.2 and 3.3
-  note: 22 December 2026 manuscript. The preprint and its Lean development were prepared together. The
-    paper, PDF and TeX have separate copyright.
+  note: 24 December 2026 repository revision of the preprint at https://hexagonmath.org/2612.01228v7. The
+    paper and the Lean development were prepared together. The paper is cited separately and is not bundled
+    in this snapshot.
 - title: OEIS A279609
   authors:
   - Gene Ward Smith
@@ -93,8 +94,8 @@ related_formalizations:
     and PORTING.md for attribution and a description of the changes.
 - id: https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000023&version=1
   relationship: builds-on
-  note: The earlier manuscript and its single registered conjunction. The present project includes the
-    indexing, H3 equivalence, and scaled counterexample.
+  note: The earlier manuscript and its single registered conjunction. The present project includes the indexing,
+    H3 equivalence, and scaled counterexample.
 classification:
   arxiv:
   - math.NT
@@ -108,16 +109,19 @@ automation:
     framework: OpenAI Codex
     models:
     - gpt-6.3-astra
-    tool_setup: 21 and 22 December revisions. Lean 4.35.0, pinned Mathlib, Lean kernel replay, Python and TeX.
+    tool_setup: 21, 22 and 24 December revisions. Lean 4.35.0, pinned Mathlib, Lean kernel replay, Python
+      and TeX.
   notes: Chen Yanxi directed the project. OpenAI Codex helped develop the arguments, write and test the
-    Lean and Python code, port the project and draft most of the text. The model identifier refers to
-    the revisions of 21 and 22 December. Earlier editions credit OpenAI Codex without a verified variant here.
+    Lean and Python code, port the project and draft most of the text. The model identifier refers to the
+    revisions of 21, 22 and 24 December. Earlier editions credit OpenAI Codex without a verified variant
+    here.
 status:
   scope: Thirteen independent targets covering Theorem 1.1, its indexing and sign consequences, the Robin
-    condition, the negative excursions, the quantitative growth estimate, the unique exceptional pair
-    under RH, and the exact scaled counterexample in Theorem 7.1. The statement holes reside in Challenge
-    alone. Solution and its entire proof closure exclude Challenge. Further theorems cover Proposition
-    6.2, the two contacts in Figure 1 and all differences from the fixed 22 integers in Section 8.
+    condition, the negative excursions, the quantitative growth estimate, the unique exceptional pair under
+    RH, and the exact scaled counterexample in Theorem 7.1. The statement holes reside in Challenge alone.
+    Solution and its entire proof closure exclude Challenge. Additional Lean proofs include Proposition
+    6.2 and the two contacts in Figure 1. The companion repository holds the separate comparison with the
+    22 historical values. No target uses that comparison.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -219,17 +223,17 @@ status:
 fidelity:
   divergences: The catalogue quantifies over all ordered pairs of colossally abundant numbers, including
     ties. The proof translates the integer floor using the divisor sum and identifies the all-pairs statement
-    with monotonicity of the increasing enumeration. The scaled question in Smith’s comment is outside
-    that catalogue statement. Position 24 is Lean index 23. The H3 equivalence does not supply H3 unconditionally.
-    The priority queue in Lean uses a pairing heap. The appendix uses the Python binary heap. Both
-    compute the same path on the stated input. The historical data are absent from the premises of
-    the results about the formula.
-    The archive numbered the main result Theorem 1. Theorem 1.1 is the same equivalence.
+    with monotonicity of the increasing enumeration. The scaled question in Smith’s comment is outside that
+    catalogue statement. Position 24 is Lean index 23. The H3 equivalence does not supply H3 unconditionally.
+    The priority queue in Lean uses a pairing heap. The appendix uses the Python binary heap. A separate
+    check in the full repository compares both executions on the stated input. The historical data are absent
+    from the premises of the results about the formula. The archive numbered the main result Theorem 1.
+    Theorem 1.1 is the same equivalence.
 review:
   status: agent-reviewed
   notes: An automated audit compared the paper and sources. Chen Yanxi reports having checked and understood
-    part of the manuscript. The remaining parts have not undergone human mathematical verification. No
-    independent peer review or priority is claimed.
+    part of the manuscript. The remaining parts have not undergone human mathematical verification. No independent
+    peer review or priority is claimed.
 alignment:
   challenge: lean/Challenge.lean
   solution: lean/Solution.lean
@@ -835,10 +839,6 @@ alignment:
     lean: A279609Figure.strict_below
     module: lean/FigureSupport.lean
     status: proved
-  - source: Section 8. All 22 signed differences for the fixed data, including precisely which rows agree.
-    lean: A279609History.exact_rows
-    module: lean/HistoricalRows.lean
-    status: proved
   - source: Proposition 6.2. The root of any valid nonempty heap attains the maximum upper numerator.
     lean: A279609Queue.Heap.root_max
     module: lean/QueueHeap.lean
@@ -859,7 +859,8 @@ alignment:
     lean: A279609Queue.Heap.items_pairs
     module: lean/QueueHeap.lean
     status: proved
-  - source: Proposition 6.2. The initial heap represents the product 1 with one slot for each prime at most 65536.
+  - source: Proposition 6.2. The initial heap represents the product 1 with one slot for each prime at most
+      65536.
     lean: A279609Queue.initial_represents
     module: lean/QueueInvariant.lean
     status: proved
@@ -867,7 +868,8 @@ alignment:
     lean: A279609Queue.Represents.size
     module: lean/QueueInvariant.lean
     status: proved
-  - source: Proposition 6.2. At each positive product the prime factor sum in a slot divides the full divisor sum.
+  - source: Proposition 6.2. At each positive product the prime factor sum in a slot divides the full divisor
+      sum.
     lean: A279609Queue.slot_divides
     module: lean/QueueInvariant.lean
     status: proved
@@ -883,11 +885,13 @@ alignment:
     lean: A279609Queue.halt_of_stops
     module: lean/QueueInvariant.lean
     status: proved
-  - source: Proposition 6.2. A separated winner forces the corresponding emission and the correct gap and next state.
+  - source: Proposition 6.2. A separated winner forces the corresponding emission and the correct gap and
+      next state.
     lean: A279609Queue.emit_of_wins
     module: lean/QueueInvariant.lean
     status: proved
-  - source: Sections 6 and 7. The integer bounds enclose the rate for every integer base above one and positive sum.
+  - source: Sections 6 and 7. The integer bounds enclose the rate for every integer base above one and positive
+      sum.
     lean: A279609Queue.Rates.rate_bounds
     module: lean/QueueRates.lean
     status: proved
@@ -903,15 +907,18 @@ alignment:
     lean: A279609Queue.choose_sound
     module: lean/QueueRates.lean
     status: proved
-  - source: Proposition 6.2. From any represented positive product and its divisor sum a successful run has an exact path, product and divisor sum.
+  - source: Proposition 6.2. From any represented positive product and its divisor sum a successful run
+      has an exact path, product and divisor sum.
     lean: A279609Queue.run_sound
     module: lean/QueueRates.lean
     status: proved
-  - source: Proposition 6.2. Every successful enumeration from 1 has the same soundness guarantee without a trace hypothesis.
+  - source: Proposition 6.2. Every successful enumeration from 1 has the same soundness guarantee without
+      a trace hypothesis.
     lean: A279609Queue.enumerate_sound
     module: lean/QueueRates.lean
     status: proved
-  - source: Proposition 6.2. Kernel reduction checks valuations, adjacent bounds, cutoff inequalities and the final equality.
+  - source: Proposition 6.2. Kernel reduction checks valuations, adjacent bounds, cutoff inequalities and
+      the final equality.
     lean: A279609Queue.Audit.selected_order
     module: lean/QueueOrder.lean
     status: proved
@@ -931,25 +938,16 @@ alignment:
     lean: A279609Queue.run_spec
     module: lean/QueueCorrect.lean
     status: proved
-  - source: Proposition 6.2. Every fuel limit below 6664 gives failure and every larger or equal limit gives the stated list, product, sum and minimum.
+  - source: Proposition 6.2. Every fuel limit below 6664 gives failure and every larger or equal limit gives
+      the stated list, product, sum and minimum.
     lean: A279609Queue.execution
     module: lean/QueueCorrect.lean
     status: proved
-  - source: Proposition 6.2. The queue generates all 6664 prefix products in order, maintains the invariant and divisor sum at every step, compares against all primes and reports the exact least gap.
+  - source: Proposition 6.2. The queue generates all 6664 prefix products in order, maintains the invariant
+      and divisor sum at every step, compares against all primes and reports the exact least gap.
     lean: A279609Queue.correctness
     module: lean/QueueCorrect.lean
     status: proved
-  external_checks:
-  - scope: Dated OEIS bytes and the association of labels with the 22 fixed integers.
-    script: scripts/check_snapshot.py
-    note: The row theorem is about explicit integers. The historical observation is external.
-  - scope: Agreement of the Lean pairing heap with the Python heapq run in Appendix A.
-    script: scripts/check_queue.py
-    independent_order: computations/order.py
-    note: The Lean theorem concerns the executable Lean queue. It does not verify CPython.
-  - scope: Coordinates, rendering of Figure 1, file digests and the layout of the PDF.
-    script: scripts/verify_all.py
-    note: Scripts check the files and geometry. The mathematical contact statement is proved in Lean.
 acknowledgements: Gene Ward Smith posed the questions. The catalogue statement was contributed by rantech-za.
   This development adapts Robin1984 and PrimeNumberTheoremAnd. The source headers and porting notes give
   attribution.

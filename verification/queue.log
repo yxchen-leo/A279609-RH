@@ -1,8 +1,0 @@
-Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
-Lean and Python agree on 6664 selections from 6542 primes.
-Minimum separation 987584540354195445.
-Verified the 94624-bit product and its divisor sum from the prime powers.
-All 13326 bytes after the first selection agree with the proof data.
-SHA-256 fb0a6bbe4e119ce4751a633152baf87ac442bc6d6f9bec6deb2b84a611cd9060
-Queue code and general soundness exclude the recorded trace. The concrete proof uses it.
-The historical comparison uses the fixed values. The floor proof and 13 targets exclude them.

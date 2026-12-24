@@ -1,6 +1,6 @@
 # OEIS A279609 的单调不减性与黎曼猜想
 
-**Chen Yanxi** · [英文论文](output/A279609.pdf) · [Lean 证明](lean/Paper.lean) · [Hexagon v7](https://hexagonmath.org/2612.01228v7) · [Palomar v1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000023&version=1) · [发行版](https://github.com/yxchen-leo/A279609-RH/releases) · [English](README.md)
+**Chen Yanxi** · [英文论文](output/A279609.pdf) · [Lean 证明](lean/Paper.lean) · [Hexagon v7](https://hexagonmath.org/2612.01228v7) · [Palomar v2](https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000023&version=2) · [发行版](https://github.com/yxchen-leo/A279609-RH/releases) · [English](README.md)
 
 [OEIS A279609](https://oeis.org/A279609) 是否单调不减？论文证明，这个命题与黎曼猜想等价，两者的真值仍然未知。Gene Ward Smith 还提出一个更强的问题，将第 $j$ 项除以 $2^j$ 后，数列是否仍然单调不减？**这个加强版有反例，第一次下降发生在第 24 项到第 25 项。** 原数列在这里仍然增长。
 
@@ -99,7 +99,7 @@ $$
 
 [Palomar v1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000023&version=1) 登记了[提交 `0d578ed`](https://github.com/yxchen-leo/A279609-RH/tree/0d578ed0f8abbd0e4b092d33cd9597bcd878ac56/lean) 中的 `A279609Registry.criteria`。这一条声明包含定理 1.1（原定理 1）的全部三个等价式。GitHub v1.0.2 沿用了相同的 Lean 证明源码、对照目标和固定依赖。自 v1.1.0 起，13 项对照目标包括加强版的反例。Palomar v1 的记录仍只对应原声明。详见[迁移说明](lean/PORTING.md)。
 
-单独送审的 Lean 版本保留这 13 项声明和证明，也保留队列正确性与图中两个精确接触点的证明。第 8 节说明了为什么这 13 项都不依赖[历史表格的逐行核对](lean/HistoricalRows.lean)。论文、历史数据和外部复算程序留在完整仓库，分别遵循[各自的许可与署名说明](NOTICE.md)。
+[Palomar v2](https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000023&version=2) 登记了提交 [`1470cb02`](https://github.com/yxchen-leo/A279609-RH/tree/1470cb02f60207e90b4cd53a7900bd949346e756/lean) 的全部 [13 项对照目标](lean/comparator.json)，包括 RH 等价式、缩放加强式的反例和首次下降位置。队列正确性及图中两个精确接触点的证明也在该提交中，属于配套证明，未单列为登记目标。第 8 节说明了为什么这 13 项都不依赖[历史表格的逐行核对](lean/HistoricalRows.lean)。论文、历史数据和外部复算程序留在完整仓库，分别遵循[各自的许可与署名说明](NOTICE.md)。
 
 ## 如何核验
 
